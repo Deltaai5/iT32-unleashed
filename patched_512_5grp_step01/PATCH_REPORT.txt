@@ -1,0 +1,61 @@
+Godox iT32 V1.18 Patched Firmware Report (1/512 + 5-Group + 0.1-Stop Toggle V2)
+==============================================================================
+Source file  : iT32_V1.18.bin (Body MD5 fb7063e25ebc0803b3a3d6edc4afcdf6)
+Base version : patched_512_5grp/iT32_V1.18.bin (Body MD5 3a33e1a42a6ae93ba0cf1d0cef6dce00)
+Output file  : patched_512_5grp_step01/iT32_V1.18.bin
+File size    : 921640 bytes (body 921600 + 40B trailer)
+Body MD5     : 4dbfdb740a4e8e994c753e9c2f386216
+Full MD5     : b449636f700319e1c62a8441b384087a
+Total diffs  : 975 body bytes vs stock (168 bytes over 512+5GRP, 3 bytes in X5C)
+
+0.1-Stop Toggle V2 Design (Acceleration-Safe + Post-Toggle Latch):
+  Trigger       : 3 consecutive UP polling batches at 1/1 (immune to 0x08061fee accel LUT)
+  Latch         : cnt=0xFF after toggle (stays locked even under furious UP spinning until wheel DOWN)
+  Mode flag     : 0x20000115 (1 = 0.3-stop default, 0 = 0.1-stop fine; bidirectional toggle)
+  State SRAM    : 0x2001fe80 (+0=up_cnt, +1=batch_lock; boot zero-init to 0x2001fe84)
+  Stub Flash    : 0x0809d200..0x0809d287 (136 bytes)
+    STUB_BATCH_END = 0x0809d200
+    STUB_WHEEL_DN  = 0x0809d20e
+    STUB_WHEEL_UP  = 0x0809d222
+  Scope         : Physical wheel single/RX M + TX single-group M (ALL / +/- / S1-S2 untouched)
+
+Step-0.1 Patch Records:
+------------------------------------------------------------------------------
+0x0809d11c (file 0x09111c,   4B) | [STEP01] Extend boot zero-init end 0x2001FE80 -> 0x2001FE84 (clears up_cnt & batch_lock)
+    OLD: 80fe0120                          .word 0x2001fe80
+    NEW: 84fe0120                          .word 0x2001fe84
+0x0809d200 (file 0x091200, 136B) | [STEP01] Stubs: BATCH_END=0x0809d200, DN=0x0809d20e, UP=0x0809d222 + pool
+    NEW (136B): ldr.w ip, [pc, #0x7c]; movs r0, #0; strb.w r0, [ip, #1]; b.w #0x8020df0; ldr.w ip, [pc, #0x70]; movs r0, #0; strb.w r0, [ip]; movs r0, #1; strb.w r0, [ip, #1]; b.w #0x802e504; ldr.w ip, [pc, #0x5c]; cmp r1, #0; beq #0x809d23a; strb.w r0, [ip]; movs r0, #1; strb.w r0, [ip, #1]; movs r0, #0; b.w #0x802e504; ldrb.w r1, [ip, #1]; cmp r1, #0; bne #0x809d25a; movs r1, #1; strb.w r1, [ip, #1]; ldrb.w r1, [ip]; cmp r1, #0xff; beq #0x809d25a; adds r1, #1; cmp r1, #3; bhs #0x809d25c; strb.w r1, [ip]; bx lr; movs r1, #0xff; strb.w r1, [ip]; ldr.w ip, [pc, #0x20]; ldrb.w r1, [ip]; cmp r1, #0; ite eq; moveq r1, #1; movne r1, #0; strb.w r1, [ip]; push {r2, r3, lr}; bl #0x8059290; movs r0, #0; pop {r2, r3, pc}
+0x08014528 (file 0x008528,   4B) | [STEP01] Encoder polling batch end: clear batch_lock -> tail-call 0x08020DF0
+    OLD: 0cf062fc                          bl #0x8020df0
+    NEW: 88f06afe                          bl #0x809d200
+0x0801d96e (file 0x01196e,   4B) | [STEP01] TX single-group M wheel UP (0.3-stop branch)
+    OLD: 10f0c9fd                          bl #0x802e504
+    NEW: 7ff058fc                          bl #0x809d222
+0x0801d98c (file 0x01198c,   4B) | [STEP01] TX single-group M wheel UP (0.1-stop branch)
+    OLD: 10f0bafd                          bl #0x802e504
+    NEW: 7ff049fc                          bl #0x809d222
+0x0801db76 (file 0x011b76,   4B) | [STEP01] Single/RX M wheel UP (0.3-stop branch)
+    OLD: 10f0c5fc                          bl #0x802e504
+    NEW: 7ff054fb                          bl #0x809d222
+0x0801db96 (file 0x011b96,   4B) | [STEP01] Single/RX M wheel UP (0.1-stop branch)
+    OLD: 10f0b5fc                          bl #0x802e504
+    NEW: 7ff044fb                          bl #0x809d222
+0x08014a2e (file 0x008a2e,   4B) | [STEP01] TX single-group M wheel DOWN (0.3-stop branch)
+    OLD: 19f069fd                          bl #0x802e504
+    NEW: 88f0eefb                          bl #0x809d20e
+0x08014a4c (file 0x008a4c,   4B) | [STEP01] TX single-group M wheel DOWN (0.1-stop branch)
+    OLD: 19f05afd                          bl #0x802e504
+    NEW: 88f0dffb                          bl #0x809d20e
+0x08014b3c (file 0x008b3c,   4B) | [STEP01] Single/RX M wheel DOWN #1 (0.3-stop branch)
+    OLD: 19f0e2fc                          bl #0x802e504
+    NEW: 88f067fb                          bl #0x809d20e
+0x08014b54 (file 0x008b54,   4B) | [STEP01] Single/RX M wheel DOWN #1 (0.1-stop branch)
+    OLD: 19f0d6fc                          bl #0x802e504
+    NEW: 88f05bfb                          bl #0x809d20e
+0x08014c40 (file 0x008c40,   4B) | [STEP01] Single/RX M wheel DOWN #2 (0.3-stop branch)
+    OLD: 19f060fc                          bl #0x802e504
+    NEW: 88f0e5fa                          bl #0x809d20e
+0x08014c64 (file 0x008c64,   4B) | [STEP01] Single/RX M wheel DOWN #2 (0.1-stop branch)
+    OLD: 19f04efc                          bl #0x802e504
+    NEW: 88f0d3fa                          bl #0x809d20e

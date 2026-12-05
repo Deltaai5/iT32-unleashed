@@ -1,0 +1,15 @@
+# Local handoff / internal notes
+handoff.md
+
+# Python virtual environment & caches
+.venv/
+__pycache__/
+*.py[cod]
+*.egg-info/
+
+# OS / Editor junk
+.DS_Store
+Thumbs.db
+*.swp
+.vscode/
+.idea/

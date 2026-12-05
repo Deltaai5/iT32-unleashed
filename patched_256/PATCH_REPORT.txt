@@ -1,0 +1,104 @@
+Godox iT32 V1.18 -> 1/256 (0x50) Power Unlock Patch Report
+========================================================================
+Original file: iT32_V1.18.bin (921640 bytes)
+Original body MD5: fb7063e25ebc0803b3a3d6edc4afcdf6
+Total instruction patches: 88
+
+0x0802e694 (f:0x022694): [4629 -> 5029] cmp r1, #0x46  ==>  cmp r1, #0x50  | Power step helper: normal M lower-power clamp cmp #0x46 -> #0x50
+0x0802e69c (f:0x02269c): [4621 -> 5021] movs r1, #0x46  ==>  movs r1, #0x50  | Power step helper: normal M lower-power clamp movs #0x46 -> #0x50
+0x0802e6b6 (f:0x0226b6): [4629 -> 5029] cmp r1, #0x46  ==>  cmp r1, #0x50  | Power step helper: wireless TX HSS lower-power clamp cmp #0x46 -> #0x50
+0x08020028 (f:0x014028): [4628 -> 5028] cmp r0, #0x46  ==>  cmp r0, #0x50  | UI display: M power clamp cmp #0x46 -> #0x50
+0x08020030 (f:0x014030): [4620 -> 5020] movs r0, #0x46  ==>  movs r0, #0x50  | UI display: M power clamp movne #0x46 -> #0x50
+0x0801fd86 (f:0x013d86): [4ff0460e -> 4ff0500e] mov.w lr, #0x46  ==>  mov.w lr, #0x50  | Group clamp: clamp register lr #0x46 -> #0x50
+0x0801fde8 (f:0x013de8): [bcf1460f -> bcf1500f] cmp.w ip, #0x46  ==>  cmp.w ip, #0x50  | Group clamp: normal M group power cmp #0x46 -> #0x50
+0x0801fe5e (f:0x013e5e): [bcf1460f -> bcf1500f] cmp.w ip, #0x46  ==>  cmp.w ip, #0x50  | Group clamp: wireless TX HSS group power cmp #0x46 -> #0x50
+0x08023b4e (f:0x017b4e): [4629 -> 5029] cmp r1, #0x46  ==>  cmp r1, #0x50  | EEPROM restore: group M power cmp #0x46 -> #0x50
+0x08023b52 (f:0x017b52): [4621 -> 5021] movs r1, #0x46  ==>  movs r1, #0x50  | EEPROM restore: group M power movhi #0x46 -> #0x50
+0x08026dc4 (f:0x01adc4): [462a -> 502a] cmp r2, #0x46  ==>  cmp r2, #0x50  | Direct M power setter: cmp #0x46 -> #0x50
+0x08026dcc (f:0x01adcc): [4622 -> 5022] movs r2, #0x46  ==>  movs r2, #0x50  | Direct M power setter: movne #0x46 -> #0x50
+0x0802fac2 (f:0x023ac2): [4628 -> 5028] cmp r0, #0x46  ==>  cmp r0, #0x50  | TCM (TTL->M): clamp cmp #0x46 -> #0x50
+0x0802fac6 (f:0x023ac6): [4620 -> 5020] movs r0, #0x46  ==>  movs r0, #0x50  | TCM (TTL->M): clamp movhs #0x46 -> #0x50
+0x08014a80 (f:0x008a80): [4629 -> 5029] cmp r1, #0x46  ==>  cmp r1, #0x50  | S1/S2 dial dec 1: cmp #0x46 -> #0x50
+0x08014a84 (f:0x008a84): [4620 -> 5020] movs r0, #0x46  ==>  movs r0, #0x50  | S1/S2 dial dec 1: movs #0x46 -> #0x50
+0x08014a9a (f:0x008a9a): [4629 -> 5029] cmp r1, #0x46  ==>  cmp r1, #0x50  | S1/S2 dial dec 2: cmp #0x46 -> #0x50
+0x08014a9e (f:0x008a9e): [4620 -> 5020] movs r0, #0x46  ==>  movs r0, #0x50  | S1/S2 dial dec 2: movhs #0x46 -> #0x50
+0x0801d9d2 (f:0x0119d2): [4628 -> 5028] cmp r0, #0x46  ==>  cmp r0, #0x50  | S1/S2 dial inc 1: cmp #0x46 -> #0x50
+0x0801d9d6 (f:0x0119d6): [4620 -> 5020] movs r0, #0x46  ==>  movs r0, #0x50  | S1/S2 dial inc 1: movhi #0x46 -> #0x50
+0x0801da04 (f:0x011a04): [4628 -> 5028] cmp r0, #0x46  ==>  cmp r0, #0x50  | S1/S2 dial inc 2: cmp #0x46 -> #0x50
+0x0801da08 (f:0x011a08): [4620 -> 5020] movs r0, #0x46  ==>  movs r0, #0x50  | S1/S2 dial inc 2: movhi #0x46 -> #0x50
+0x08023f02 (f:0x017f02): [4629 -> 5029] cmp r1, #0x46  ==>  cmp r1, #0x50  | S1/S2 EEPROM restore: cmp #0x46 -> #0x50
+0x08023f06 (f:0x017f06): [4621 -> 5021] movs r1, #0x46  ==>  movs r1, #0x50  | S1/S2 EEPROM restore: movhi #0x46 -> #0x50
+0x080592c6 (f:0x04d2c6): [4ff04608 -> 4ff05008] mov.w r8, #0x46  ==>  mov.w r8, #0x50  | Slider refresh init: r8 (0.1-stop max) #0x46 -> #0x50
+0x080592ca (f:0x04d2ca): [4ff01509 -> 4ff01809] mov.w sb, #0x15  ==>  mov.w sb, #0x18  | Slider refresh init: sb (1/3-stop max) #0x15 -> #0x18
+0x080593fa (f:0x04d3fa): [4722 -> 5122] movs r2, #0x47  ==>  movs r2, #0x51  | Slider refresh blk1: visual bar max #0x47 -> #0x51
+0x08059408 (f:0x04d408): [c0f14600 -> c0f15000] rsb.w r0, r0, #0x46  ==>  rsb.w r0, r0, #0x50  | Slider refresh blk1: visual bar invert #0x46 -> #0x50
+0x08059426 (f:0x04d426): [1522 -> 1822] movs r2, #0x15  ==>  movs r2, #0x18  | Slider refresh blk1: 1/3-stop slider range #0x15 -> #0x18
+0x0805942e (f:0x04d42e): [1528 -> 1828] cmp r0, #0x15  ==>  cmp r0, #0x18  | Slider refresh blk1: 1/3-stop slider clamp #0x15 -> #0x18
+0x0805943c (f:0x04d43c): [4622 -> 5022] movs r2, #0x46  ==>  movs r2, #0x50  | Slider refresh blk1: 0.1-stop slider range #0x46 -> #0x50
+0x08059444 (f:0x04d444): [4628 -> 5028] cmp r0, #0x46  ==>  cmp r0, #0x50  | Slider refresh blk1: 0.1-stop slider clamp #0x46 -> #0x50
+0x08059574 (f:0x04d574): [4722 -> 5122] movs r2, #0x47  ==>  movs r2, #0x51  | Slider refresh blk2: visual bar max #0x47 -> #0x51
+0x08059582 (f:0x04d582): [c0f14600 -> c0f15000] rsb.w r0, r0, #0x46  ==>  rsb.w r0, r0, #0x50  | Slider refresh blk2: visual bar invert #0x46 -> #0x50
+0x080595a0 (f:0x04d5a0): [1522 -> 1822] movs r2, #0x15  ==>  movs r2, #0x18  | Slider refresh blk2: 1/3-stop slider range #0x15 -> #0x18
+0x080595a8 (f:0x04d5a8): [1528 -> 1828] cmp r0, #0x15  ==>  cmp r0, #0x18  | Slider refresh blk2: 1/3-stop slider clamp #0x15 -> #0x18
+0x080595ae (f:0x04d5ae): [4622 -> 5022] movs r2, #0x46  ==>  movs r2, #0x50  | Slider refresh blk2: 0.1-stop slider range #0x46 -> #0x50
+0x080595b6 (f:0x04d5b6): [4628 -> 5028] cmp r0, #0x46  ==>  cmp r0, #0x50  | Slider refresh blk2: 0.1-stop slider clamp #0x46 -> #0x50
+0x08059754 (f:0x04d754): [4722 -> 5122] movs r2, #0x47  ==>  movs r2, #0x51  | Slider refresh blk3: visual bar max #0x47 -> #0x51
+0x08059766 (f:0x04d766): [c0f14600 -> c0f15000] rsb.w r0, r0, #0x46  ==>  rsb.w r0, r0, #0x50  | Slider refresh blk3: visual bar invert #0x46 -> #0x50
+0x08059784 (f:0x04d784): [1522 -> 1822] movs r2, #0x15  ==>  movs r2, #0x18  | Slider refresh blk3: 1/3-stop slider range #0x15 -> #0x18
+0x0805978c (f:0x04d78c): [1528 -> 1828] cmp r0, #0x15  ==>  cmp r0, #0x18  | Slider refresh blk3: 1/3-stop slider clamp cmp #0x15 -> #0x18
+0x08059790 (f:0x04d790): [1520 -> 1820] movs r0, #0x15  ==>  movs r0, #0x18  | Slider refresh blk3: 1/3-stop slider clamp movhi #0x15 -> #0x18
+0x08059802 (f:0x04d802): [4622 -> 5022] movs r2, #0x46  ==>  movs r2, #0x50  | Slider refresh blk3: 0.1-stop slider range #0x46 -> #0x50
+0x0805980a (f:0x04d80a): [4628 -> 5028] cmp r0, #0x46  ==>  cmp r0, #0x50  | Slider refresh blk3: 0.1-stop slider clamp cmp #0x46 -> #0x50
+0x0805980e (f:0x04d80e): [4620 -> 5020] movs r0, #0x46  ==>  movs r0, #0x50  | Slider refresh blk3: 0.1-stop slider clamp movhi #0x46 -> #0x50
+0x0802589c (f:0x01989c): [c2f14602 -> c2f15002] rsb.w r2, r2, #0x46  ==>  rsb.w r2, r2, #0x50  | Slider cb1: pos_01 = 0x50 - power
+0x080258ae (f:0x0198ae): [1528 -> 1828] cmp r0, #0x15  ==>  cmp r0, #0x18  | Slider cb1: 1/3-stop edge check r0 #0x15 -> #0x18
+0x080258b2 (f:0x0198b2): [bbf1150f -> bbf1180f] cmp.w fp, #0x15  ==>  cmp.w fp, #0x18  | Slider cb1: 1/3-stop edge check fp #0x15 -> #0x18
+0x080258f2 (f:0x0198f2): [1528 -> 1828] cmp r0, #0x15  ==>  cmp r0, #0x18  | Slider cb1: 1/3-stop max check r0 #0x15 -> #0x18
+0x080258fa (f:0x0198fa): [baf1150f -> baf1180f] cmp.w sl, #0x15  ==>  cmp.w sl, #0x18  | Slider cb1: 1/3-stop max check sl #0x15 -> #0x18
+0x08025998 (f:0x019998): [4628 -> 5028] cmp r0, #0x46  ==>  cmp r0, #0x50  | Slider cb1: 0.1-stop max check r0 #0x46 -> #0x50
+0x080259a0 (f:0x0199a0): [bcf1460f -> bcf1500f] cmp.w ip, #0x46  ==>  cmp.w ip, #0x50  | Slider cb1: 0.1-stop max check ip #0x46 -> #0x50
+0x080259c6 (f:0x0199c6): [462a -> 502a] cmp r2, #0x46  ==>  cmp r2, #0x50  | Slider cb1: 0.1-stop clamp cmp #0x46 -> #0x50
+0x080259d6 (f:0x0199d6): [4622 -> 5022] movs r2, #0x46  ==>  movs r2, #0x50  | Slider cb1: 0.1-stop clamp movhi #0x46 -> #0x50
+0x080259d8 (f:0x0199d8): [c2f14600 -> c2f15000] rsb.w r0, r2, #0x46  ==>  rsb.w r0, r2, #0x50  | Slider cb1: 0.1-stop invert power = 0x50 - pos
+0x08025a76 (f:0x019a76): [152a -> 182a] cmp r2, #0x15  ==>  cmp r2, #0x18  | Slider cb1: 1/3-stop clamp cmp #0x15 -> #0x18
+0x08025a7a (f:0x019a7a): [1522 -> 1822] movs r2, #0x15  ==>  movs r2, #0x18  | Slider cb1: 1/3-stop clamp movhi #0x15 -> #0x18
+0x08025a7c (f:0x019a7c): [c2f11500 -> c2f11800] rsb.w r0, r2, #0x15  ==>  rsb.w r0, r2, #0x18  | Slider cb1: 1/3-stop invert #0x15 -> #0x18
+0x08025ab0 (f:0x019ab0): [c0f14600 -> c0f15000] rsb.w r0, r0, #0x46  ==>  rsb.w r0, r0, #0x50  | Slider cb1: visual bar invert #0x46 -> #0x50 (+1 at 0x08025ca6)
+0x080264f8 (f:0x01a4f8): [c0f14600 -> c0f15000] rsb.w r0, r0, #0x46  ==>  rsb.w r0, r0, #0x50  | Slider cb2: pos_01 = 0x50 - power
+0x08026508 (f:0x01a508): [152a -> 182a] cmp r2, #0x15  ==>  cmp r2, #0x18  | Slider cb2: 1/3-stop edge check r2 #0x15 -> #0x18
+0x0802650c (f:0x01a50c): [152f -> 182f] cmp r7, #0x15  ==>  cmp r7, #0x18  | Slider cb2: 1/3-stop edge check r7 #0x15 -> #0x18
+0x0802654c (f:0x01a54c): [152a -> 182a] cmp r2, #0x15  ==>  cmp r2, #0x18  | Slider cb2: 1/3-stop max check r2 #0x15 -> #0x18
+0x08026550 (f:0x01a550): [152f -> 182f] cmp r7, #0x15  ==>  cmp r7, #0x18  | Slider cb2: 1/3-stop max check r7 #0x15 -> #0x18
+0x08026562 (f:0x01a562): [1528 -> 1828] cmp r0, #0x15  ==>  cmp r0, #0x18  | Slider cb2: 1/3-stop clamp cmp #0x15 -> #0x18
+0x08026566 (f:0x01a566): [1520 -> 1820] movs r0, #0x15  ==>  movs r0, #0x18  | Slider cb2: 1/3-stop clamp movhi #0x15 -> #0x18
+0x08026568 (f:0x01a568): [c0f11500 -> c0f11800] rsb.w r0, r0, #0x15  ==>  rsb.w r0, r0, #0x18  | Slider cb2: 1/3-stop invert #0x15 -> #0x18
+0x0802659c (f:0x01a59c): [c0f14700 -> c0f15100] rsb.w r0, r0, #0x47  ==>  rsb.w r0, r0, #0x51  | Slider cb2: visual bar invert #0x47 -> #0x51
+0x080265b0 (f:0x01a5b0): [462a -> 502a] cmp r2, #0x46  ==>  cmp r2, #0x50  | Slider cb2: 0.1-stop max check r2 #0x46 -> #0x50
+0x080265b4 (f:0x01a5b4): [bcf1460f -> bcf1500f] cmp.w ip, #0x46  ==>  cmp.w ip, #0x50  | Slider cb2: 0.1-stop max check ip #0x46 -> #0x50
+0x080265ca (f:0x01a5ca): [4628 -> 5028] cmp r0, #0x46  ==>  cmp r0, #0x50  | Slider cb2: 0.1-stop clamp cmp #0x46 -> #0x50
+0x080265ce (f:0x01a5ce): [4620 -> 5020] movs r0, #0x46  ==>  movs r0, #0x50  | Slider cb2: 0.1-stop clamp movhi #0x46 -> #0x50
+0x080265d0 (f:0x01a5d0): [c0f14602 -> c0f15002] rsb.w r2, r0, #0x46  ==>  rsb.w r2, r0, #0x50  | Slider cb2: 0.1-stop invert power = 0x50 - pos
+0x0802aba4 (f:0x01eba4): [c0f14600 -> c0f15000] rsb.w r0, r0, #0x46  ==>  rsb.w r0, r0, #0x50  | Slider cb3: pos_01 = 0x50 - power
+0x0802abb4 (f:0x01ebb4): [152a -> 182a] cmp r2, #0x15  ==>  cmp r2, #0x18  | Slider cb3: 1/3-stop edge check r2 #0x15 -> #0x18
+0x0802abb8 (f:0x01ebb8): [152f -> 182f] cmp r7, #0x15  ==>  cmp r7, #0x18  | Slider cb3: 1/3-stop edge check r7 #0x15 -> #0x18
+0x0802abf8 (f:0x01ebf8): [152a -> 182a] cmp r2, #0x15  ==>  cmp r2, #0x18  | Slider cb3: 1/3-stop max check r2 #0x15 -> #0x18
+0x0802abfc (f:0x01ebfc): [152f -> 182f] cmp r7, #0x15  ==>  cmp r7, #0x18  | Slider cb3: 1/3-stop max check r7 #0x15 -> #0x18
+0x0802ac0e (f:0x01ec0e): [1528 -> 1828] cmp r0, #0x15  ==>  cmp r0, #0x18  | Slider cb3: 1/3-stop clamp cmp #0x15 -> #0x18
+0x0802ac12 (f:0x01ec12): [1520 -> 1820] movs r0, #0x15  ==>  movs r0, #0x18  | Slider cb3: 1/3-stop clamp movhi #0x15 -> #0x18
+0x0802ac14 (f:0x01ec14): [c0f11500 -> c0f11800] rsb.w r0, r0, #0x15  ==>  rsb.w r0, r0, #0x18  | Slider cb3: 1/3-stop invert #0x15 -> #0x18
+0x0802ac48 (f:0x01ec48): [c0f14700 -> c0f15100] rsb.w r0, r0, #0x47  ==>  rsb.w r0, r0, #0x51  | Slider cb3: visual bar invert #0x47 -> #0x51
+0x0802ac5c (f:0x01ec5c): [462a -> 502a] cmp r2, #0x46  ==>  cmp r2, #0x50  | Slider cb3: 0.1-stop max check r2 #0x46 -> #0x50
+0x0802ac60 (f:0x01ec60): [bcf1460f -> bcf1500f] cmp.w ip, #0x46  ==>  cmp.w ip, #0x50  | Slider cb3: 0.1-stop max check ip #0x46 -> #0x50
+0x0802ac76 (f:0x01ec76): [4628 -> 5028] cmp r0, #0x46  ==>  cmp r0, #0x50  | Slider cb3: 0.1-stop clamp cmp #0x46 -> #0x50
+0x0802ac7a (f:0x01ec7a): [4620 -> 5020] movs r0, #0x46  ==>  movs r0, #0x50  | Slider cb3: 0.1-stop clamp movhi #0x46 -> #0x50
+0x0802ac7c (f:0x01ec7c): [c0f14602 -> c0f15002] rsb.w r2, r0, #0x46  ==>  rsb.w r2, r0, #0x50  | Slider cb3: 0.1-stop invert power = 0x50 - pos
+
+========================================================================
+Verification PASSED:
+  - Body byte differences: 88 (100% matched 88 verified immediate bytes)
+  - Vector table (0x000000..0x000280): UNTOUCHED
+  - IGBT LUT tables (0x080628c0..0x08062da6): UNTOUCHED (all 81 entries 0..80 cover 1/256..1/1)
+  - All 8 X5 sub-firmwares (0x0A0000..0x0E1000): UNTOUCHED
+  - Output size: 921640 bytes (identical to original)
+  - New body MD5: 6811e2fe7a14c3f070bd59f0b3aaad50 (written & verified at 0x0E1000..0x0E100F)
+  - Trailer filename & magic: iT32_V1.18.bin + 0e00 + aa55669977882233 (UNCHANGED)

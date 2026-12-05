@@ -1,0 +1,738 @@
+Godox iT32 V1.18 Patched Firmware Report (1/512 + 5-Group Option A)
+========================================================================
+Source file : iT32_V1.18.bin (MD5 d0689bf9968972dd847922de628abbe7)
+Output file : patched_512_5grp/iT32_V1.18.bin
+File size   : 921640 bytes (body 921600 + 16B MD5 trailer)
+Body MD5    : 3a33e1a42a6ae93ba0cf1d0cef6dce00
+Full MD5    : 542cc483994f011901ae7e4e01d58435
+Total diffs : 808 body bytes changed (3 bytes in embedded X5C)
+
+Relocations:
+  Pogo group staging struct : 0x20001451 -> 0x2001fc00 (36B, 10 literal pools)
+  LVGL TX UI struct         : 0x200019e8 -> 0x2001fc40 (548B, 26 literal pools)
+  Boot zero-init stub       : 0x0809d100 (clears 0x2001fc00..0x2001fe80)
+
+Patch Records (244 total):
+------------------------------------------------------------------------
+0x0800dccb (file 0x001ccb,   2B) | [1/512] verified hunk (2B)
+    OLD: eb40                              (stock)
+    NEW: f100                              (verified 1/512)
+0x0800dcda (file 0x001cda,   1B) | [1/512] verified hunk (1B)
+    OLD: 50                                (stock)
+    NEW: 64                                (verified 1/512)
+0x0800dde6 (file 0x001de6,   1B) | [1/512] verified hunk (1B)
+    OLD: 50                                (stock)
+    NEW: 64                                (verified 1/512)
+0x0800de18 (file 0x001e18,   2B) | [1/512] verified hunk (2B)
+    OLD: c028                              (stock)
+    NEW: 042a                              (verified 1/512)
+0x0800dfbe (file 0x001fbe,   1B) | [1/512] verified hunk (1B)
+    OLD: 50                                (stock)
+    NEW: 64                                (verified 1/512)
+0x0800e058 (file 0x002058,   2B) | [1/512] verified hunk (2B)
+    OLD: 982b                              (stock)
+    NEW: 3a2c                              (verified 1/512)
+0x08014a80 (file 0x008a80,   1B) | [1/512] verified hunk (1B)
+    OLD: 46                                (stock)
+    NEW: 50                                (verified 1/512)
+0x08014a84 (file 0x008a84,   1B) | [1/512] verified hunk (1B)
+    OLD: 46                                (stock)
+    NEW: 50                                (verified 1/512)
+0x08014a9a (file 0x008a9a,   1B) | [1/512] verified hunk (1B)
+    OLD: 46                                (stock)
+    NEW: 50                                (verified 1/512)
+0x08014a9e (file 0x008a9e,   1B) | [1/512] verified hunk (1B)
+    OLD: 46                                (stock)
+    NEW: 50                                (verified 1/512)
+0x08017608 (file 0x00b608,   1B) | [1/512] verified hunk (1B)
+    OLD: 50                                (stock)
+    NEW: 64                                (verified 1/512)
+0x08017611 (file 0x00b611,   2B) | [1/512] verified hunk (2B)
+    OLD: eb42                              (stock)
+    NEW: f100                              (verified 1/512)
+0x08017842 (file 0x00b842,   1B) | [1/512] verified hunk (1B)
+    OLD: 50                                (stock)
+    NEW: 64                                (verified 1/512)
+0x0801786c (file 0x00b86c,   2B) | [1/512] verified hunk (2B)
+    OLD: c028                              (stock)
+    NEW: 042a                              (verified 1/512)
+0x08017a98 (file 0x00ba98,   1B) | [1/512] verified hunk (1B)
+    OLD: 50                                (stock)
+    NEW: 64                                (verified 1/512)
+0x08017b34 (file 0x00bb34,   2B) | [1/512] verified hunk (2B)
+    OLD: 982b                              (stock)
+    NEW: 3a2c                              (verified 1/512)
+0x08018d82 (file 0x00cd82,   1B) | [1/512] verified hunk (1B)
+    OLD: 50                                (stock)
+    NEW: 64                                (verified 1/512)
+0x08018da8 (file 0x00cda8,   2B) | [1/512] verified hunk (2B)
+    OLD: 982b                              (stock)
+    NEW: 3a2c                              (verified 1/512)
+0x08018e10 (file 0x00ce10,   1B) | [1/512] verified hunk (1B)
+    OLD: 50                                (stock)
+    NEW: 64                                (verified 1/512)
+0x08018e25 (file 0x00ce25,   2B) | [1/512] verified hunk (2B)
+    OLD: eb40                              (stock)
+    NEW: f100                              (verified 1/512)
+0x08018e40 (file 0x00ce40,   2B) | [1/512] verified hunk (2B)
+    OLD: c028                              (stock)
+    NEW: 042a                              (verified 1/512)
+0x08018e50 (file 0x00ce50,   1B) | [1/512] verified hunk (1B)
+    OLD: 50                                (stock)
+    NEW: 64                                (verified 1/512)
+0x08018e65 (file 0x00ce65,   2B) | [1/512] verified hunk (2B)
+    OLD: eb40                              (stock)
+    NEW: f100                              (verified 1/512)
+0x08018e80 (file 0x00ce80,   2B) | [1/512] verified hunk (2B)
+    OLD: c028                              (stock)
+    NEW: 042a                              (verified 1/512)
+0x0801d9d2 (file 0x0119d2,   1B) | [1/512] verified hunk (1B)
+    OLD: 46                                (stock)
+    NEW: 50                                (verified 1/512)
+0x0801d9d6 (file 0x0119d6,   1B) | [1/512] verified hunk (1B)
+    OLD: 46                                (stock)
+    NEW: 50                                (verified 1/512)
+0x0801da04 (file 0x011a04,   1B) | [1/512] verified hunk (1B)
+    OLD: 46                                (stock)
+    NEW: 50                                (verified 1/512)
+0x0801da08 (file 0x011a08,   1B) | [1/512] verified hunk (1B)
+    OLD: 46                                (stock)
+    NEW: 50                                (verified 1/512)
+0x0801e988 (file 0x012988,   1B) | [1/512] verified hunk (1B)
+    OLD: 50                                (stock)
+    NEW: 64                                (verified 1/512)
+0x0801e991 (file 0x012991,   2B) | [1/512] verified hunk (2B)
+    OLD: eb42                              (stock)
+    NEW: f100                              (verified 1/512)
+0x0801eb3c (file 0x012b3c,   1B) | [1/512] verified hunk (1B)
+    OLD: 50                                (stock)
+    NEW: 64                                (verified 1/512)
+0x0801eb64 (file 0x012b64,   2B) | [1/512] verified hunk (2B)
+    OLD: c028                              (stock)
+    NEW: 042a                              (verified 1/512)
+0x0801ed1a (file 0x012d1a,   1B) | [1/512] verified hunk (1B)
+    OLD: 50                                (stock)
+    NEW: 64                                (verified 1/512)
+0x0801edac (file 0x012dac,   2B) | [1/512] verified hunk (2B)
+    OLD: 982b                              (stock)
+    NEW: 3a2c                              (verified 1/512)
+0x0801fd88 (file 0x013d88,   1B) | [1/512] verified hunk (1B)
+    OLD: 46                                (stock)
+    NEW: 5a                                (verified 1/512)
+0x0801fdea (file 0x013dea,   1B) | [1/512] verified hunk (1B)
+    OLD: 46                                (stock)
+    NEW: 5a                                (verified 1/512)
+0x0801fe60 (file 0x013e60,   1B) | [1/512] verified hunk (1B)
+    OLD: 46                                (stock)
+    NEW: 5a                                (verified 1/512)
+0x08020028 (file 0x014028,   1B) | [1/512] verified hunk (1B)
+    OLD: 46                                (stock)
+    NEW: 5a                                (verified 1/512)
+0x08020030 (file 0x014030,   1B) | [1/512] verified hunk (1B)
+    OLD: 46                                (stock)
+    NEW: 5a                                (verified 1/512)
+0x080214b1 (file 0x0154b1,   2B) | [1/512] verified hunk (2B)
+    OLD: eb40                              (stock)
+    NEW: f100                              (verified 1/512)
+0x080214be (file 0x0154be,   1B) | [1/512] verified hunk (1B)
+    OLD: 50                                (stock)
+    NEW: 64                                (verified 1/512)
+0x080215d8 (file 0x0155d8,   1B) | [1/512] verified hunk (1B)
+    OLD: 50                                (stock)
+    NEW: 64                                (verified 1/512)
+0x080215f0 (file 0x0155f0,   2B) | [1/512] verified hunk (2B)
+    OLD: c028                              (stock)
+    NEW: 042a                              (verified 1/512)
+0x08021744 (file 0x015744,   1B) | [1/512] verified hunk (1B)
+    OLD: 50                                (stock)
+    NEW: 64                                (verified 1/512)
+0x080217dc (file 0x0157dc,   2B) | [1/512] verified hunk (2B)
+    OLD: 982b                              (stock)
+    NEW: 3a2c                              (verified 1/512)
+0x08021d34 (file 0x015d34,   1B) | [1/512] verified hunk (1B)
+    OLD: 50                                (stock)
+    NEW: 64                                (verified 1/512)
+0x08021d3d (file 0x015d3d,   2B) | [1/512] verified hunk (2B)
+    OLD: eb42                              (stock)
+    NEW: f100                              (verified 1/512)
+0x08021f24 (file 0x015f24,   1B) | [1/512] verified hunk (1B)
+    OLD: 50                                (stock)
+    NEW: 64                                (verified 1/512)
+0x08021f4c (file 0x015f4c,   2B) | [1/512] verified hunk (2B)
+    OLD: c028                              (stock)
+    NEW: 042a                              (verified 1/512)
+0x0802214c (file 0x01614c,   1B) | [1/512] verified hunk (1B)
+    OLD: 50                                (stock)
+    NEW: 64                                (verified 1/512)
+0x080221e8 (file 0x0161e8,   2B) | [1/512] verified hunk (2B)
+    OLD: 982b                              (stock)
+    NEW: 3a2c                              (verified 1/512)
+0x08023b4e (file 0x017b4e,   1B) | [1/512] verified hunk (1B)
+    OLD: 46                                (stock)
+    NEW: 5a                                (verified 1/512)
+0x08023b52 (file 0x017b52,   1B) | [1/512] verified hunk (1B)
+    OLD: 46                                (stock)
+    NEW: 5a                                (verified 1/512)
+0x08023f02 (file 0x017f02,   1B) | [1/512] verified hunk (1B)
+    OLD: 46                                (stock)
+    NEW: 50                                (verified 1/512)
+0x08023f06 (file 0x017f06,   1B) | [1/512] verified hunk (1B)
+    OLD: 46                                (stock)
+    NEW: 50                                (verified 1/512)
+0x0802589e (file 0x01989e,   1B) | [1/512] verified hunk (1B)
+    OLD: 46                                (stock)
+    NEW: 5a                                (verified 1/512)
+0x080258ae (file 0x0198ae,   1B) | [1/512] verified hunk (1B)
+    OLD: 15                                (stock)
+    NEW: 1b                                (verified 1/512)
+0x080258b4 (file 0x0198b4,   1B) | [1/512] verified hunk (1B)
+    OLD: 15                                (stock)
+    NEW: 1b                                (verified 1/512)
+0x080258f2 (file 0x0198f2,   1B) | [1/512] verified hunk (1B)
+    OLD: 15                                (stock)
+    NEW: 1b                                (verified 1/512)
+0x080258fc (file 0x0198fc,   1B) | [1/512] verified hunk (1B)
+    OLD: 15                                (stock)
+    NEW: 1b                                (verified 1/512)
+0x08025998 (file 0x019998,   1B) | [1/512] verified hunk (1B)
+    OLD: 46                                (stock)
+    NEW: 5a                                (verified 1/512)
+0x080259a2 (file 0x0199a2,   1B) | [1/512] verified hunk (1B)
+    OLD: 46                                (stock)
+    NEW: 5a                                (verified 1/512)
+0x080259c6 (file 0x0199c6,   1B) | [1/512] verified hunk (1B)
+    OLD: 46                                (stock)
+    NEW: 5a                                (verified 1/512)
+0x080259d6 (file 0x0199d6,   1B) | [1/512] verified hunk (1B)
+    OLD: 46                                (stock)
+    NEW: 5a                                (verified 1/512)
+0x080259da (file 0x0199da,   1B) | [1/512] verified hunk (1B)
+    OLD: 46                                (stock)
+    NEW: 5a                                (verified 1/512)
+0x08025a76 (file 0x019a76,   1B) | [1/512] verified hunk (1B)
+    OLD: 15                                (stock)
+    NEW: 1b                                (verified 1/512)
+0x08025a7a (file 0x019a7a,   1B) | [1/512] verified hunk (1B)
+    OLD: 15                                (stock)
+    NEW: 1b                                (verified 1/512)
+0x08025a7e (file 0x019a7e,   1B) | [1/512] verified hunk (1B)
+    OLD: 15                                (stock)
+    NEW: 1b                                (verified 1/512)
+0x08025ab2 (file 0x019ab2,   1B) | [1/512] verified hunk (1B)
+    OLD: 46                                (stock)
+    NEW: 5a                                (verified 1/512)
+0x080264fa (file 0x01a4fa,   1B) | [1/512] verified hunk (1B)
+    OLD: 46                                (stock)
+    NEW: 5a                                (verified 1/512)
+0x08026508 (file 0x01a508,   1B) | [1/512] verified hunk (1B)
+    OLD: 15                                (stock)
+    NEW: 1b                                (verified 1/512)
+0x0802650c (file 0x01a50c,   1B) | [1/512] verified hunk (1B)
+    OLD: 15                                (stock)
+    NEW: 1b                                (verified 1/512)
+0x0802654c (file 0x01a54c,   1B) | [1/512] verified hunk (1B)
+    OLD: 15                                (stock)
+    NEW: 1b                                (verified 1/512)
+0x08026550 (file 0x01a550,   1B) | [1/512] verified hunk (1B)
+    OLD: 15                                (stock)
+    NEW: 1b                                (verified 1/512)
+0x08026562 (file 0x01a562,   1B) | [1/512] verified hunk (1B)
+    OLD: 15                                (stock)
+    NEW: 1b                                (verified 1/512)
+0x08026566 (file 0x01a566,   1B) | [1/512] verified hunk (1B)
+    OLD: 15                                (stock)
+    NEW: 1b                                (verified 1/512)
+0x0802656a (file 0x01a56a,   1B) | [1/512] verified hunk (1B)
+    OLD: 15                                (stock)
+    NEW: 1b                                (verified 1/512)
+0x0802659e (file 0x01a59e,   1B) | [1/512] verified hunk (1B)
+    OLD: 47                                (stock)
+    NEW: 5b                                (verified 1/512)
+0x080265b0 (file 0x01a5b0,   1B) | [1/512] verified hunk (1B)
+    OLD: 46                                (stock)
+    NEW: 5a                                (verified 1/512)
+0x080265b6 (file 0x01a5b6,   1B) | [1/512] verified hunk (1B)
+    OLD: 46                                (stock)
+    NEW: 5a                                (verified 1/512)
+0x080265ca (file 0x01a5ca,   1B) | [1/512] verified hunk (1B)
+    OLD: 46                                (stock)
+    NEW: 5a                                (verified 1/512)
+0x080265ce (file 0x01a5ce,   1B) | [1/512] verified hunk (1B)
+    OLD: 46                                (stock)
+    NEW: 5a                                (verified 1/512)
+0x080265d2 (file 0x01a5d2,   1B) | [1/512] verified hunk (1B)
+    OLD: 46                                (stock)
+    NEW: 5a                                (verified 1/512)
+0x08026dc4 (file 0x01adc4,   1B) | [1/512] verified hunk (1B)
+    OLD: 46                                (stock)
+    NEW: 5a                                (verified 1/512)
+0x08026dcc (file 0x01adcc,   1B) | [1/512] verified hunk (1B)
+    OLD: 46                                (stock)
+    NEW: 5a                                (verified 1/512)
+0x080277be (file 0x01b7be,   1B) | [1/512] verified hunk (1B)
+    OLD: 50                                (stock)
+    NEW: 64                                (verified 1/512)
+0x080277c7 (file 0x01b7c7,   2B) | [1/512] verified hunk (2B)
+    OLD: eb42                              (stock)
+    NEW: f100                              (verified 1/512)
+0x08027a4a (file 0x01ba4a,   1B) | [1/512] verified hunk (1B)
+    OLD: 50                                (stock)
+    NEW: 64                                (verified 1/512)
+0x08027a70 (file 0x01ba70,   2B) | [1/512] verified hunk (2B)
+    OLD: c028                              (stock)
+    NEW: 042a                              (verified 1/512)
+0x08027ce0 (file 0x01bce0,   1B) | [1/512] verified hunk (1B)
+    OLD: 50                                (stock)
+    NEW: 64                                (verified 1/512)
+0x08027d7c (file 0x01bd7c,   2B) | [1/512] verified hunk (2B)
+    OLD: 982b                              (stock)
+    NEW: 3a2c                              (verified 1/512)
+0x0802aba6 (file 0x01eba6,   1B) | [1/512] verified hunk (1B)
+    OLD: 46                                (stock)
+    NEW: 5a                                (verified 1/512)
+0x0802abb4 (file 0x01ebb4,   1B) | [1/512] verified hunk (1B)
+    OLD: 15                                (stock)
+    NEW: 1b                                (verified 1/512)
+0x0802abb8 (file 0x01ebb8,   1B) | [1/512] verified hunk (1B)
+    OLD: 15                                (stock)
+    NEW: 1b                                (verified 1/512)
+0x0802abf8 (file 0x01ebf8,   1B) | [1/512] verified hunk (1B)
+    OLD: 15                                (stock)
+    NEW: 1b                                (verified 1/512)
+0x0802abfc (file 0x01ebfc,   1B) | [1/512] verified hunk (1B)
+    OLD: 15                                (stock)
+    NEW: 1b                                (verified 1/512)
+0x0802ac0e (file 0x01ec0e,   1B) | [1/512] verified hunk (1B)
+    OLD: 15                                (stock)
+    NEW: 1b                                (verified 1/512)
+0x0802ac12 (file 0x01ec12,   1B) | [1/512] verified hunk (1B)
+    OLD: 15                                (stock)
+    NEW: 1b                                (verified 1/512)
+0x0802ac16 (file 0x01ec16,   1B) | [1/512] verified hunk (1B)
+    OLD: 15                                (stock)
+    NEW: 1b                                (verified 1/512)
+0x0802ac4a (file 0x01ec4a,   1B) | [1/512] verified hunk (1B)
+    OLD: 47                                (stock)
+    NEW: 5b                                (verified 1/512)
+0x0802ac5c (file 0x01ec5c,   1B) | [1/512] verified hunk (1B)
+    OLD: 46                                (stock)
+    NEW: 5a                                (verified 1/512)
+0x0802ac62 (file 0x01ec62,   1B) | [1/512] verified hunk (1B)
+    OLD: 46                                (stock)
+    NEW: 5a                                (verified 1/512)
+0x0802ac76 (file 0x01ec76,   1B) | [1/512] verified hunk (1B)
+    OLD: 46                                (stock)
+    NEW: 5a                                (verified 1/512)
+0x0802ac7a (file 0x01ec7a,   1B) | [1/512] verified hunk (1B)
+    OLD: 46                                (stock)
+    NEW: 5a                                (verified 1/512)
+0x0802ac7e (file 0x01ec7e,   1B) | [1/512] verified hunk (1B)
+    OLD: 46                                (stock)
+    NEW: 5a                                (verified 1/512)
+0x0802e242 (file 0x022242,   1B) | [1/512] verified hunk (1B)
+    OLD: 50                                (stock)
+    NEW: 5a                                (verified 1/512)
+0x0802e536 (file 0x022536,   4B) | [1/512] verified hunk (4B)
+    OLD: 51293ad2                          (stock)
+    NEW: 6ef063bd                          (verified 1/512)
+0x0802e59c (file 0x02259c,   1B) | [1/512] verified hunk (1B)
+    OLD: 50                                (stock)
+    NEW: 5a                                (verified 1/512)
+0x0802e5a6 (file 0x0225a6,   4B) | [1/512] verified hunk (4B)
+    OLD: 51295cd2                          (stock)
+    NEW: 6ef04bbd                          (verified 1/512)
+0x0802e5b0 (file 0x0225b0,   1B) | [1/512] verified hunk (1B)
+    OLD: 60                                (stock)
+    NEW: 5c                                (verified 1/512)
+0x0802e668 (file 0x022668,  12B) | [1/512] verified hunk (12B)
+    OLD: 462998bf01f10a007ff65faf          (stock)
+    NEW: 6ef00abd5a2102e000bf00bf          (verified 1/512)
+0x0802e694 (file 0x022694,   1B) | [1/512] verified hunk (1B)
+    OLD: 46                                (stock)
+    NEW: 5a                                (verified 1/512)
+0x0802e69c (file 0x02269c,   1B) | [1/512] verified hunk (1B)
+    OLD: 46                                (stock)
+    NEW: 5a                                (verified 1/512)
+0x0802e6b6 (file 0x0226b6,   1B) | [1/512] verified hunk (1B)
+    OLD: 46                                (stock)
+    NEW: 5a                                (verified 1/512)
+0x0802fac2 (file 0x023ac2,   1B) | [1/512] verified hunk (1B)
+    OLD: 46                                (stock)
+    NEW: 5a                                (verified 1/512)
+0x0802fac6 (file 0x023ac6,   1B) | [1/512] verified hunk (1B)
+    OLD: 46                                (stock)
+    NEW: 5a                                (verified 1/512)
+0x080592c8 (file 0x04d2c8,   1B) | [1/512] verified hunk (1B)
+    OLD: 46                                (stock)
+    NEW: 5a                                (verified 1/512)
+0x080592cc (file 0x04d2cc,   1B) | [1/512] verified hunk (1B)
+    OLD: 15                                (stock)
+    NEW: 1b                                (verified 1/512)
+0x080593fa (file 0x04d3fa,   1B) | [1/512] verified hunk (1B)
+    OLD: 47                                (stock)
+    NEW: 5b                                (verified 1/512)
+0x0805940a (file 0x04d40a,   1B) | [1/512] verified hunk (1B)
+    OLD: 46                                (stock)
+    NEW: 5a                                (verified 1/512)
+0x08059426 (file 0x04d426,   1B) | [1/512] verified hunk (1B)
+    OLD: 15                                (stock)
+    NEW: 1b                                (verified 1/512)
+0x0805942e (file 0x04d42e,   1B) | [1/512] verified hunk (1B)
+    OLD: 15                                (stock)
+    NEW: 1b                                (verified 1/512)
+0x0805943c (file 0x04d43c,   1B) | [1/512] verified hunk (1B)
+    OLD: 46                                (stock)
+    NEW: 5a                                (verified 1/512)
+0x08059444 (file 0x04d444,   1B) | [1/512] verified hunk (1B)
+    OLD: 46                                (stock)
+    NEW: 5a                                (verified 1/512)
+0x08059574 (file 0x04d574,   1B) | [1/512] verified hunk (1B)
+    OLD: 47                                (stock)
+    NEW: 5b                                (verified 1/512)
+0x08059584 (file 0x04d584,   1B) | [1/512] verified hunk (1B)
+    OLD: 46                                (stock)
+    NEW: 5a                                (verified 1/512)
+0x080595a0 (file 0x04d5a0,   1B) | [1/512] verified hunk (1B)
+    OLD: 15                                (stock)
+    NEW: 1b                                (verified 1/512)
+0x080595a8 (file 0x04d5a8,   1B) | [1/512] verified hunk (1B)
+    OLD: 15                                (stock)
+    NEW: 1b                                (verified 1/512)
+0x080595ae (file 0x04d5ae,   1B) | [1/512] verified hunk (1B)
+    OLD: 46                                (stock)
+    NEW: 5a                                (verified 1/512)
+0x080595b6 (file 0x04d5b6,   1B) | [1/512] verified hunk (1B)
+    OLD: 46                                (stock)
+    NEW: 5a                                (verified 1/512)
+0x08059754 (file 0x04d754,   1B) | [1/512] verified hunk (1B)
+    OLD: 47                                (stock)
+    NEW: 5b                                (verified 1/512)
+0x08059768 (file 0x04d768,   1B) | [1/512] verified hunk (1B)
+    OLD: 46                                (stock)
+    NEW: 5a                                (verified 1/512)
+0x08059784 (file 0x04d784,   1B) | [1/512] verified hunk (1B)
+    OLD: 15                                (stock)
+    NEW: 1b                                (verified 1/512)
+0x0805978c (file 0x04d78c,   1B) | [1/512] verified hunk (1B)
+    OLD: 15                                (stock)
+    NEW: 1b                                (verified 1/512)
+0x08059790 (file 0x04d790,   1B) | [1/512] verified hunk (1B)
+    OLD: 15                                (stock)
+    NEW: 1b                                (verified 1/512)
+0x08059802 (file 0x04d802,   1B) | [1/512] verified hunk (1B)
+    OLD: 46                                (stock)
+    NEW: 5a                                (verified 1/512)
+0x0805980a (file 0x04d80a,   1B) | [1/512] verified hunk (1B)
+    OLD: 46                                (stock)
+    NEW: 5a                                (verified 1/512)
+0x0805980e (file 0x04d80e,   1B) | [1/512] verified hunk (1B)
+    OLD: 46                                (stock)
+    NEW: 5a                                (verified 1/512)
+0x0809d000 (file 0x091000,  42B) | [1/512] verified hunk (42B)
+    NEW (42B): (verified 1/512)
+0x0809d040 (file 0x091040,  32B) | [1/512] verified hunk (32B)
+    NEW (32B): (verified 1/512)
+0x0809d080 (file 0x091080,  18B) | [1/512] verified hunk (18B)
+    NEW (18B): (verified 1/512)
+0x0809d100 (file 0x091100,  36B) | [5GRP] Boot zero-init stub (0x2001fc00..0x2001fe80)
+    NEW (36B): ldr.w r0, [pc, #0x14]; ldr.w r1, [pc, #0x14]; movs r2, #0; str r2, [r0], #4; cmp r0, r1; blo #0x809d10a; ldr.w r0, [pc, #0xc]; bx r0
+0x0809d130 (file 0x091130,   8B) | [5GRP] color_dot load trampoline (+0x210 -> 0x0804fde0)
+    OLD: ffffffffffffffff                  (0xFF erased)
+    NEW: d5f81002b2f754be                  ldr.w r0, [r5, #0x210]; b.w #0x804fde0
+0x0809d138 (file 0x091138,   8B) | [5GRP] color_dot store trampoline (+0x210 -> 0x0804fed8)
+    OLD: ffffffffffffffff                  (0xFF erased)
+    NEW: c5f81002b2f7ccbe                  str.w r0, [r5, #0x210]; b.w #0x804fed8
+0x0800c2ac (file 0x0002ac,   4B) | [5GRP] Reset_Handler -> boot zero-init stub
+    OLD: 89c10008                          .word 0x0800c189
+    NEW: 01d10908                          .word 0x0809d101
+0x08019074 (file 0x00d074,   4B) | [5GRP] Relocate Pogo staging 0x20001451 -> 0x2001fc00
+    OLD: 51140020                          .word 0x20001451
+    NEW: 00fc0120                          .word 0x2001fc00
+0x0801d124 (file 0x011124,   4B) | [5GRP] Relocate Pogo staging 0x20001451 -> 0x2001fc00
+    OLD: 51140020                          .word 0x20001451
+    NEW: 00fc0120                          .word 0x2001fc00
+0x0801d4e0 (file 0x0114e0,   4B) | [5GRP] Relocate Pogo staging 0x20001451 -> 0x2001fc00
+    OLD: 51140020                          .word 0x20001451
+    NEW: 00fc0120                          .word 0x2001fc00
+0x0801d71c (file 0x01171c,   4B) | [5GRP] Relocate Pogo staging 0x20001451 -> 0x2001fc00
+    OLD: 51140020                          .word 0x20001451
+    NEW: 00fc0120                          .word 0x2001fc00
+0x08024014 (file 0x018014,   4B) | [5GRP] Relocate Pogo staging 0x20001451 -> 0x2001fc00
+    OLD: 51140020                          .word 0x20001451
+    NEW: 00fc0120                          .word 0x2001fc00
+0x08028960 (file 0x01c960,   4B) | [5GRP] Relocate Pogo staging 0x20001451 -> 0x2001fc00
+    OLD: 51140020                          .word 0x20001451
+    NEW: 00fc0120                          .word 0x2001fc00
+0x0802920c (file 0x01d20c,   4B) | [5GRP] Relocate Pogo staging 0x20001451 -> 0x2001fc00
+    OLD: 51140020                          .word 0x20001451
+    NEW: 00fc0120                          .word 0x2001fc00
+0x0802963c (file 0x01d63c,   4B) | [5GRP] Relocate Pogo staging 0x20001451 -> 0x2001fc00
+    OLD: 51140020                          .word 0x20001451
+    NEW: 00fc0120                          .word 0x2001fc00
+0x08029b0c (file 0x01db0c,   4B) | [5GRP] Relocate Pogo staging 0x20001451 -> 0x2001fc00
+    OLD: 51140020                          .word 0x20001451
+    NEW: 00fc0120                          .word 0x2001fc00
+0x0803e6a4 (file 0x0326a4,   4B) | [5GRP] Relocate Pogo staging 0x20001451 -> 0x2001fc00
+    OLD: 51140020                          .word 0x20001451
+    NEW: 00fc0120                          .word 0x2001fc00
+0x08015b40 (file 0x009b40,   4B) | [5GRP] Relocate LVGL TX UI 0x200019e8 -> 0x2001fc40
+    OLD: e8190020                          .word 0x200019e8
+    NEW: 40fc0120                          .word 0x2001fc40
+0x08022954 (file 0x016954,   4B) | [5GRP] Relocate LVGL TX UI 0x200019e8 -> 0x2001fc40
+    OLD: e8190020                          .word 0x200019e8
+    NEW: 40fc0120                          .word 0x2001fc40
+0x08024594 (file 0x018594,   4B) | [5GRP] Relocate LVGL TX UI 0x200019e8 -> 0x2001fc40
+    OLD: e8190020                          .word 0x200019e8
+    NEW: 40fc0120                          .word 0x2001fc40
+0x08024c2c (file 0x018c2c,   4B) | [5GRP] Relocate LVGL TX UI 0x200019e8 -> 0x2001fc40
+    OLD: e8190020                          .word 0x200019e8
+    NEW: 40fc0120                          .word 0x2001fc40
+0x08024e54 (file 0x018e54,   4B) | [5GRP] Relocate LVGL TX UI 0x200019e8 -> 0x2001fc40
+    OLD: e8190020                          .word 0x200019e8
+    NEW: 40fc0120                          .word 0x2001fc40
+0x08024fb0 (file 0x018fb0,   4B) | [5GRP] Relocate LVGL TX UI 0x200019e8 -> 0x2001fc40
+    OLD: e8190020                          .word 0x200019e8
+    NEW: 40fc0120                          .word 0x2001fc40
+0x08025080 (file 0x019080,   4B) | [5GRP] Relocate LVGL TX UI 0x200019e8 -> 0x2001fc40
+    OLD: e8190020                          .word 0x200019e8
+    NEW: 40fc0120                          .word 0x2001fc40
+0x08025390 (file 0x019390,   4B) | [5GRP] Relocate LVGL TX UI 0x200019e8 -> 0x2001fc40
+    OLD: e8190020                          .word 0x200019e8
+    NEW: 40fc0120                          .word 0x2001fc40
+0x08025654 (file 0x019654,   4B) | [5GRP] Relocate LVGL TX UI 0x200019e8 -> 0x2001fc40
+    OLD: e8190020                          .word 0x200019e8
+    NEW: 40fc0120                          .word 0x2001fc40
+0x080256d4 (file 0x0196d4,   4B) | [5GRP] Relocate LVGL TX UI 0x200019e8 -> 0x2001fc40
+    OLD: e8190020                          .word 0x200019e8
+    NEW: 40fc0120                          .word 0x2001fc40
+0x08025adc (file 0x019adc,   4B) | [5GRP] Relocate LVGL TX UI 0x200019e8 -> 0x2001fc40
+    OLD: e8190020                          .word 0x200019e8
+    NEW: 40fc0120                          .word 0x2001fc40
+0x0802c608 (file 0x020608,   4B) | [5GRP] Relocate LVGL TX UI 0x200019e8 -> 0x2001fc40
+    OLD: e8190020                          .word 0x200019e8
+    NEW: 40fc0120                          .word 0x2001fc40
+0x0802c788 (file 0x020788,   4B) | [5GRP] Relocate LVGL TX UI 0x200019e8 -> 0x2001fc40
+    OLD: e8190020                          .word 0x200019e8
+    NEW: 40fc0120                          .word 0x2001fc40
+0x0802c810 (file 0x020810,   4B) | [5GRP] Relocate LVGL TX UI 0x200019e8 -> 0x2001fc40
+    OLD: e8190020                          .word 0x200019e8
+    NEW: 40fc0120                          .word 0x2001fc40
+0x0802d9b4 (file 0x0219b4,   4B) | [5GRP] Relocate LVGL TX UI 0x200019e8 -> 0x2001fc40
+    OLD: e8190020                          .word 0x200019e8
+    NEW: 40fc0120                          .word 0x2001fc40
+0x0802e864 (file 0x022864,   4B) | [5GRP] Relocate LVGL TX UI 0x200019e8 -> 0x2001fc40
+    OLD: e8190020                          .word 0x200019e8
+    NEW: 40fc0120                          .word 0x2001fc40
+0x0802ebb0 (file 0x022bb0,   4B) | [5GRP] Relocate LVGL TX UI 0x200019e8 -> 0x2001fc40
+    OLD: e8190020                          .word 0x200019e8
+    NEW: 40fc0120                          .word 0x2001fc40
+0x0802ec14 (file 0x022c14,   4B) | [5GRP] Relocate LVGL TX UI 0x200019e8 -> 0x2001fc40
+    OLD: e8190020                          .word 0x200019e8
+    NEW: 40fc0120                          .word 0x2001fc40
+0x0803e1c8 (file 0x0321c8,   4B) | [5GRP] Relocate LVGL TX UI 0x200019e8 -> 0x2001fc40
+    OLD: e8190020                          .word 0x200019e8
+    NEW: 40fc0120                          .word 0x2001fc40
+0x08054acc (file 0x048acc,   4B) | [5GRP] Relocate LVGL TX UI 0x200019e8 -> 0x2001fc40
+    OLD: e8190020                          .word 0x200019e8
+    NEW: 40fc0120                          .word 0x2001fc40
+0x080553cc (file 0x0493cc,   4B) | [5GRP] Relocate LVGL TX UI 0x200019e8 -> 0x2001fc40
+    OLD: e8190020                          .word 0x200019e8
+    NEW: 40fc0120                          .word 0x2001fc40
+0x08058f98 (file 0x04cf98,   4B) | [5GRP] Relocate LVGL TX UI 0x200019e8 -> 0x2001fc40
+    OLD: e8190020                          .word 0x200019e8
+    NEW: 40fc0120                          .word 0x2001fc40
+0x080590b0 (file 0x04d0b0,   4B) | [5GRP] Relocate LVGL TX UI 0x200019e8 -> 0x2001fc40
+    OLD: e8190020                          .word 0x200019e8
+    NEW: 40fc0120                          .word 0x2001fc40
+0x080596b8 (file 0x04d6b8,   4B) | [5GRP] Relocate LVGL TX UI 0x200019e8 -> 0x2001fc40
+    OLD: e8190020                          .word 0x200019e8
+    NEW: 40fc0120                          .word 0x2001fc40
+0x0805a6c0 (file 0x04e6c0,   4B) | [5GRP] Relocate LVGL TX UI 0x200019e8 -> 0x2001fc40
+    OLD: e8190020                          .word 0x200019e8
+    NEW: 40fc0120                          .word 0x2001fc40
+0x0805e038 (file 0x052038,   4B) | [5GRP] Relocate LVGL TX UI 0x200019e8 -> 0x2001fc40
+    OLD: e8190020                          .word 0x200019e8
+    NEW: 40fc0120                          .word 0x2001fc40
+0x08025010 (file 0x019010,   2B) | [5GRP] UI offset left_btn +0x14->+0x18 (0x08024fd0 #1)
+    OLD: 6869                              ldr r0, [r5, #0x14]
+    NEW: a869                              ldr r0, [r5, #0x18]
+0x08025052 (file 0x019052,   2B) | [5GRP] UI offset left_btn +0x14->+0x18 (0x08024fd0 #2)
+    OLD: 6869                              ldr r0, [r5, #0x14]
+    NEW: a869                              ldr r0, [r5, #0x18]
+0x080251da (file 0x0191da,   2B) | [5GRP] UI offset left_btn +0x14->+0x18 (BAR creator str)
+    OLD: 6861                              str r0, [r5, #0x14]
+    NEW: a861                              str r0, [r5, #0x18]
+0x080252e0 (file 0x0192e0,   2B) | [5GRP] UI offset left_btn +0x14->+0x18 (BAR creator ldr #1)
+    OLD: 6969                              ldr r1, [r5, #0x14]
+    NEW: a969                              ldr r1, [r5, #0x18]
+0x0802534a (file 0x01934a,   2B) | [5GRP] UI offset left_btn +0x14->+0x18 (BAR creator ldr #2)
+    OLD: 6969                              ldr r1, [r5, #0x14]
+    NEW: a969                              ldr r1, [r5, #0x18]
+0x0805df96 (file 0x051f96,   2B) | [5GRP] UI offset left_btn +0x14->+0x18 (event bind)
+    OLD: 6869                              ldr r0, [r5, #0x14]
+    NEW: a869                              ldr r0, [r5, #0x18]
+0x08025020 (file 0x019020,   2B) | [5GRP] UI offset mode_badge +0x24->+0x2c (0x08024fd0 #1)
+    OLD: 686a                              ldr r0, [r5, #0x24]
+    NEW: e86a                              ldr r0, [r5, #0x2c]
+0x08025060 (file 0x019060,   2B) | [5GRP] UI offset mode_badge +0x24->+0x2c (0x08024fd0 #2)
+    OLD: 686a                              ldr r0, [r5, #0x24]
+    NEW: e86a                              ldr r0, [r5, #0x2c]
+0x08025266 (file 0x019266,   2B) | [5GRP] UI offset mode_badge +0x24->+0x2c (BAR creator str)
+    OLD: 6862                              str r0, [r5, #0x24]
+    NEW: e862                              str r0, [r5, #0x2c]
+0x0802502a (file 0x01902a,   2B) | [5GRP] UI offset label +0x34->+0x40 (0x08024fd0 #1)
+    OLD: 686b                              ldr r0, [r5, #0x34]
+    NEW: 286c                              ldr r0, [r5, #0x40]
+0x0802506a (file 0x01906a,   2B) | [5GRP] UI offset label +0x34->+0x40 (0x08024fd0 #2)
+    OLD: 686b                              ldr r0, [r5, #0x34]
+    NEW: 286c                              ldr r0, [r5, #0x40]
+0x080252ba (file 0x0192ba,   2B) | [5GRP] UI offset label +0x34->+0x40 (BAR creator str)
+    OLD: 6863                              str r0, [r5, #0x34]
+    NEW: 2864                              str r0, [r5, #0x40]
+0x08025234 (file 0x019234,   4B) | [5GRP] UI offset extra1 +0xc4->+0x1c0 (BAR creator arg r3)
+    OLD: 00f1c403                          add.w r3, r0, #0xc4
+    NEW: 00f2c013                          addw r3, r0, #0x1c0
+0x08025410 (file 0x019410,   4B) | [5GRP] UI offset extra1 +0xc4->+0x1c0 (redraw #1)
+    OLD: d5f8c400                          ldr.w r0, [r5, #0xc4]
+    NEW: d5f8c001                          ldr.w r0, [r5, #0x1c0]
+0x08025470 (file 0x019470,   4B) | [5GRP] UI offset extra1 +0xc4->+0x1c0 (redraw #2)
+    OLD: d5f8c400                          ldr.w r0, [r5, #0xc4]
+    NEW: d5f8c001                          ldr.w r0, [r5, #0x1c0]
+0x0805dfb4 (file 0x051fb4,   4B) | [5GRP] UI offset extra1 +0xc4->+0x1c0 (event bind)
+    OLD: d5f8c400                          ldr.w r0, [r5, #0xc4]
+    NEW: d5f8c001                          ldr.w r0, [r5, #0x1c0]
+0x08025238 (file 0x019238,   4B) | [5GRP] UI offset extra2 +0xe4->+0x1e8 (BAR creator arg r2)
+    OLD: 00f1e402                          add.w r2, r0, #0xe4
+    NEW: 00f2e812                          addw r2, r0, #0x1e8
+0x0802541a (file 0x01941a,   4B) | [5GRP] UI offset extra2 +0xe4->+0x1e8 (redraw #1)
+    OLD: d5f8e400                          ldr.w r0, [r5, #0xe4]
+    NEW: d5f8e801                          ldr.w r0, [r5, #0x1e8]
+0x0802547a (file 0x01947a,   4B) | [5GRP] UI offset extra2 +0xe4->+0x1e8 (redraw #2)
+    OLD: d5f8e400                          ldr.w r0, [r5, #0xe4]
+    NEW: d5f8e801                          ldr.w r0, [r5, #0x1e8]
+0x0805dfa6 (file 0x051fa6,   4B) | [5GRP] UI offset extra2 +0xe4->+0x1e8 (event bind)
+    OLD: d5f8e400                          ldr.w r0, [r5, #0xe4]
+    NEW: d5f8e801                          ldr.w r0, [r5, #0x1e8]
+0x08025034 (file 0x019034,   6B) | [5GRP] UI color_dot +0x44->+0x210 (0x08024fd0 #1 -> trampoline)
+    OLD: 686c2af0d3fe                      ldr r0, [r5, #0x44]; bl #0x804fde0
+    NEW: 78f07cf800bf                      bl #0x809d130; nop
+0x08025074 (file 0x019074,   4B) | [5GRP] UI color_dot +0x44->+0x210 (0x08024fd0 #2 -> share #1)
+    OLD: 686cdee7                          ldr r0, [r5, #0x44]; b #0x8025036
+    NEW: dee700bf                          b #0x8025034; nop
+0x08025300 (file 0x019300,   6B) | [5GRP] UI color_dot +0x44->+0x210 (BAR creator -> trampoline)
+    OLD: 68642af0e9fd                      str r0, [r5, #0x44]; bl #0x804fed8
+    NEW: 77f01aff00bf                      bl #0x809d138; nop
+0x0802573a (file 0x01973a,  54B) | [5GRP] Slider cb1 unrolled[0..3] -> 5-BAR loop
+    NEW (54B): movs r3, #0; add.w r2, r6, #0x64; ldr ip, [r2], #0x1c; cmp ip, sl; beq #0x8025750; adds r3, #1; cmp r3, #5; blo #0x8025740; b #0x8025770; strb.w r3, [r8]; b #0x8025770; nop; nop; nop; nop; nop; nop; nop; nop; nop; nop; nop; nop; nop
+0x08025cfe (file 0x019cfe,  54B) | [5GRP] Slider long-press unrolled[0..3] -> 5-BAR loop
+    NEW (54B): movs r3, #0; add.w r2, r6, #0x64; ldr ip, [r2], #0x1c; cmp ip, sl; beq #0x8025d14; adds r3, #1; cmp r3, #5; blo #0x8025d04; b #0x8025d34; strb.w r3, [r8]; b #0x8025d34; nop; nop; nop; nop; nop; nop; nop; nop; nop; nop; nop; nop; nop
+0x08024e90 (file 0x018e90,   4B) | [5GRP] +/- cb: nop initial extra1[0] load
+    OLD: d3f8c490                          ldr.w sb, [r3, #0xc4]
+    NEW: 00bf00bf                          nop; nop
+0x08024e9e (file 0x018e9e, 104B) | [5GRP] +/- cb unrolled[0..3] -> 5-BAR loop (+0x1c0/+0x1e8)
+    NEW (104B): mov.w ip, #0; ldr.w sb, [r3, #0x1c0]; cmp sb, r0; beq #0x8024ec0; ldr.w sb, [r3, #0x1e8]; cmp sb, r0; beq #0x8024ec6; adds r3, #8; add.w ip, ip, #1; cmp.w ip, #5; blo #0x8024ea2; b #0x8024f06; strb.w ip, [r4]; b #0x8024f06; strb.w ip, [r4]; ldrb.w r0, [r8]; cmp r0, #3; bne #0x8024f84; b #0x8024f50; nop; nop; nop; nop; nop; nop; nop; nop; nop; nop; nop; nop; nop; nop; nop; nop; nop; nop; nop; nop; nop; nop; nop; nop; nop
+0x0802c4c2 (file 0x0204c2,  38B) | [5GRP] Card click cb unrolled[0..3] -> 5-BAR loop
+    NEW (38B): movs r2, #0; adds r0, #4; ldr r1, [r0], #4; cmp r1, r4; beq #0x802c4d6; adds r2, #1; cmp r2, #5; blo #0x802c4c6; b #0x802c53a; strb.w r2, [r8]; b #0x802c4e8; nop; nop; nop; nop; nop; nop
+0x0802c57a (file 0x02057a,  36B) | [5GRP] Card long-press cb unrolled[0..3] -> 5-BAR loop
+    NEW (36B): movs r2, #0; add.w r3, r7, #4; ldr ip, [r3], #4; cmp ip, r4; beq #0x802c590; adds r2, #1; cmp r2, #5; blo #0x802c580; b #0x802c5ee; strb.w r2, [r8]; b #0x802c59e; nop; nop; nop; nop
+0x08015a82 (file 0x009a82,   2B) | [5GRP] UI scroll/focus loop #1 (r4 < 5)
+    OLD: 042c                              cmp r4, #4
+    NEW: 052c                              cmp r4, #5
+0x08015ab4 (file 0x009ab4,   2B) | [5GRP] UI scroll/focus loop #2 (r4 < 5)
+    OLD: 042c                              cmp r4, #4
+    NEW: 052c                              cmp r4, #5
+0x0802453e (file 0x01853e,   2B) | [5GRP] UI bar color reset loop (r4 < 5)
+    OLD: 042c                              cmp r4, #4
+    NEW: 052c                              cmp r4, #5
+0x0802503e (file 0x01903e,   2B) | [5GRP] UI style/visibility loop (r4 < 5)
+    OLD: 042c                              cmp r4, #4
+    NEW: 052c                              cmp r4, #5
+0x08025354 (file 0x019354,   2B) | [5GRP] UI BAR creator loop (r4 < 5 -> creates 5th BAR at y=284)
+    OLD: 042c                              cmp r4, #4
+    NEW: 052c                              cmp r4, #5
+0x08025426 (file 0x019426,   2B) | [5GRP] UI redraw loop #1 (r4 < 5)
+    OLD: 042c                              cmp r4, #4
+    NEW: 052c                              cmp r4, #5
+0x080255f2 (file 0x0195f2,   2B) | [5GRP] UI redraw loop #2 (r4 < 5)
+    OLD: 042c                              cmp r4, #4
+    NEW: 052c                              cmp r4, #5
+0x0802c6fc (file 0x0206fc,   2B) | [5GRP] UI deselect all BARs loop (r4 < 5)
+    OLD: 042c                              cmp r4, #4
+    NEW: 052c                              cmp r4, #5
+0x0803e170 (file 0x032170,   2B) | [5GRP] UI focus group add loop (r4 < 5)
+    OLD: 042c                              cmp r4, #4
+    NEW: 052c                              cmp r4, #5
+0x08054894 (file 0x048894,   2B) | [5GRP] UI TX dirty refresh loop (r5 < 5)
+    OLD: 042d                              cmp r5, #4
+    NEW: 052d                              cmp r5, #5
+0x0805516c (file 0x04916c,   2B) | [5GRP] UI highlight reset loop #1 (r5 < 5)
+    OLD: 042d                              cmp r5, #4
+    NEW: 052d                              cmp r5, #5
+0x080552d2 (file 0x0492d2,   2B) | [5GRP] UI highlight reset loop #2 (r5 < 5)
+    OLD: 042d                              cmp r5, #4
+    NEW: 052d                              cmp r5, #5
+0x080597f8 (file 0x04d7f8,   2B) | [5GRP] UI LVGL slider refresh Block 3 (r6 < 5)
+    OLD: 042e                              cmp r6, #4
+    NEW: 052e                              cmp r6, #5
+0x0805dfc0 (file 0x051fc0,   2B) | [5GRP] UI event binding loop (r4 < 5)
+    OLD: 042c                              cmp r4, #4
+    NEW: 052c                              cmp r4, #5
+0x0802e1d2 (file 0x0221d2,   2B) | [5GRP] ALL-group M+ sync loop (r0 < 5)
+    OLD: 0428                              cmp r0, #4
+    NEW: 0528                              cmp r0, #5
+0x0802e234 (file 0x022234,   2B) | [5GRP] ALL-group TTL+ sync loop (r4 < 5)
+    OLD: 042c                              cmp r4, #4
+    NEW: 052c                              cmp r4, #5
+0x0802e24e (file 0x02224e,   2B) | [5GRP] ALL-group M- sync loop (r0 < 5)
+    OLD: 0428                              cmp r0, #4
+    NEW: 0528                              cmp r0, #5
+0x0802e2b0 (file 0x0222b0,   2B) | [5GRP] ALL-group TTL- sync loop (r4 < 5)
+    OLD: 042c                              cmp r4, #4
+    NEW: 052c                              cmp r4, #5
+0x0803579c (file 0x02979c,   2B) | [5GRP] Brand-switch array sync loop (r0 < 5)
+    OLD: 0428                              cmp r0, #4
+    NEW: 0528                              cmp r0, #5
+0x080293e2 (file 0x01d3e2,   2B) | [5GRP] Zoom-ALL array fill loop (r0 < 5)
+    OLD: 0428                              cmp r0, #4
+    NEW: 0528                              cmp r0, #5
+0x0801d08c (file 0x01108c,   2B) | [5GRP] Pogo RX 24B packet unpack loop (r2 < 5)
+    OLD: 042a                              cmp r2, #4
+    NEW: 052a                              cmp r2, #5
+0x0801d3cc (file 0x0113cc,   2B) | [5GRP] Pogo RX staging->RAM commit loop (r0 < 5)
+    OLD: 0428                              cmp r0, #4
+    NEW: 0528                              cmp r0, #5
+0x0801d654 (file 0x011654,   2B) | [5GRP] Pogo TX modeling lamp bitmask loop (r0 < 5)
+    OLD: 0428                              cmp r0, #4
+    NEW: 0528                              cmp r0, #5
+0x0801d6d2 (file 0x0116d2,   2B) | [5GRP] Pogo TX RAM->staging fill loop (r0 < 5)
+    OLD: 0428                              cmp r0, #4
+    NEW: 0528                              cmp r0, #5
+0x080285e4 (file 0x01c5e4,   2B) | [5GRP] Pogo TX TTL group count loop (r0 < 5)
+    OLD: 0428                              cmp r0, #4
+    NEW: 0528                              cmp r0, #5
+0x080287de (file 0x01c7de,   2B) | [5GRP] Pogo TX 24B packet pack loop (r2 < 5 -> bytes 0x0d..0x16)
+    OLD: 042a                              cmp r2, #4
+    NEW: 052a                              cmp r2, #5
+0x0803e666 (file 0x032666,   2B) | [5GRP] Pogo staging dirty-flag init loop (r0 < 5)
+    OLD: 0428                              cmp r0, #4
+    NEW: 0528                              cmp r0, #5
+0x08023f6e (file 0x017f6e,   2B) | [5GRP] Init/Reset: stop forcing Group E/D to OFF
+    OLD: 28d0                              beq #0x8023fc2
+    NEW: 10e0                              b #0x8023f92
+0x080287e2 (file 0x01c7e2,   2B) | [5GRP] Pogo 24B pack: stop forcing Canon Group E to OFF
+    OLD: 5e48                              ldr r0, [pc, #0x178]
+    NEW: 07e0                              b #0x80287f4
+0x08055946 (file 0x049946,   4B) | [5GRP] Canon brand init: WIRELESS_GROUP_COUNT 4 -> 5 (preserves sl=4)
+    OLD: 80f814a0                          strb.w sl, [r0, #0x14]
+    NEW: 05230375                          movs r3, #5; strb r3, [r0, #0x14]
+0x0805583c (file 0x04983c,  22B) | [5GRP] Non-Canon brand init: WIRELESS_GROUP_COUNT 3 -> 4 (preserves M=0,A=1,B=2,C=3,D=4)
+    NEW (22B): movs r2, #4; strb r2, [r0, #0x14]; strb r2, [r0, #0x11]; movs r3, #3; strb r3, [r0, #0x10]; movs r1, #2; strb r1, [r0, #0xf]; strb.w sb, [r0, #0xd]; strb.w fp, [r0, #0xe]
+0x08006772 (file 0x0bc772,   2B) | [5GRP] X5C 2.4G RF mode sync loop (A..E)
+    OLD: 042c                              cmp r4, #4
+    NEW: 052c                              cmp r4, #5
+0x080067cc (file 0x0bc7cc,   2B) | [5GRP] X5C 2.4G RF M-power sync loop (A..E)
+    OLD: 042c                              cmp r4, #4
+    NEW: 052c                              cmp r4, #5
+0x08006f44 (file 0x0bcf44,   2B) | [5GRP] X5C 2.4G RF TTL power firing loop (A..E)
+    OLD: 042c                              cmp r4, #4
+    NEW: 052c                              cmp r4, #5

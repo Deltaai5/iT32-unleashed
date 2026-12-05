@@ -1,0 +1,206 @@
+Godox iT32 V1.18 -> 1/512 (0x5A) Power Unlock Patch Report
+============================================================================
+Original file:     iT32_V1.18.bin (921640 bytes)
+Original body MD5: fb7063e25ebc0803b3a3d6edc4afcdf6
+Factory LUT check: M0==M1, TTL0==TTL1, TTL0[20:101]==M0[0:81], HSS_TTL[20:101]==HSS_M[0:81] PASSED
+1/512..1/256 IGBT: TTL0[10..20] = [19, 19, 20, 20, 21, 21, 21, 22, 22, 23, 23] (factory-calibrated)
+
+--- [A] Immediate-Byte Patches (111 instructions) ---
+0x0802e59c: [5029->5a29] cmp r1, #0x50 => cmp r1, #0x5a | Power step helper: 0.1-stop DOWN limit cmp #0x50 -> #0x5a
+0x0802e694: [4629->5a29] cmp r1, #0x46 => cmp r1, #0x5a | Power step helper: normal M lower-power clamp cmp #0x46 -> #0x5a
+0x0802e69c: [4621->5a21] movs r1, #0x46 => movs r1, #0x5a | Power step helper: normal M lower-power clamp movs #0x46 -> #0x5a
+0x0802e6b6: [4629->5a29] cmp r1, #0x46 => cmp r1, #0x5a | Power step helper: wireless TX HSS lower-power clamp cmp #0x46 -> #0x5a
+0x0802e240: [b9f1500f->b9f15a0f] cmp.w sb, #0x50 => cmp.w sb, #0x5a | ALL-groups sync adjust: M lower-power stop cmp.w sb, #0x50 -> #0x5a
+0x08020028: [4628->5a28] cmp r0, #0x46 => cmp r0, #0x5a | UI display: M power clamp cmp #0x46 -> #0x5a
+0x08020030: [4620->5a20] movs r0, #0x46 => movs r0, #0x5a | UI display: M power clamp movne #0x46 -> #0x5a
+0x0801fd86: [4ff0460e->4ff05a0e] mov.w lr, #0x46 => mov.w lr, #0x5a | Group clamp: clamp register lr #0x46 -> #0x5a
+0x0801fde8: [bcf1460f->bcf15a0f] cmp.w ip, #0x46 => cmp.w ip, #0x5a | Group clamp: normal M group power cmp #0x46 -> #0x5a
+0x0801fe5e: [bcf1460f->bcf15a0f] cmp.w ip, #0x46 => cmp.w ip, #0x5a | Group clamp: wireless TX HSS group power cmp #0x46 -> #0x5a
+0x08023b4e: [4629->5a29] cmp r1, #0x46 => cmp r1, #0x5a | EEPROM restore: group M power cmp #0x46 -> #0x5a
+0x08023b52: [4621->5a21] movs r1, #0x46 => movs r1, #0x5a | EEPROM restore: group M power movhi #0x46 -> #0x5a
+0x08026dc4: [462a->5a2a] cmp r2, #0x46 => cmp r2, #0x5a | Direct M power setter: cmp #0x46 -> #0x5a
+0x08026dcc: [4622->5a22] movs r2, #0x46 => movs r2, #0x5a | Direct M power setter: movne #0x46 -> #0x5a
+0x0802fac2: [4628->5a28] cmp r0, #0x46 => cmp r0, #0x5a | TCM (TTL->M): clamp cmp #0x46 -> #0x5a
+0x0802fac6: [4620->5a20] movs r0, #0x46 => movs r0, #0x5a | TCM (TTL->M): clamp movhs #0x46 -> #0x5a
+0x08014a80: [4629->5029] cmp r1, #0x46 => cmp r1, #0x50 | S1/S2 dial dec 1: cmp #0x46 -> #0x50 (LUT 0x08062d04 safe max)
+0x08014a84: [4620->5020] movs r0, #0x46 => movs r0, #0x50 | S1/S2 dial dec 1: movs #0x46 -> #0x50
+0x08014a9a: [4629->5029] cmp r1, #0x46 => cmp r1, #0x50 | S1/S2 dial dec 2: cmp #0x46 -> #0x50
+0x08014a9e: [4620->5020] movs r0, #0x46 => movs r0, #0x50 | S1/S2 dial dec 2: movhs #0x46 -> #0x50
+0x0801d9d2: [4628->5028] cmp r0, #0x46 => cmp r0, #0x50 | S1/S2 dial inc 1: cmp #0x46 -> #0x50
+0x0801d9d6: [4620->5020] movs r0, #0x46 => movs r0, #0x50 | S1/S2 dial inc 1: movhi #0x46 -> #0x50
+0x0801da04: [4628->5028] cmp r0, #0x46 => cmp r0, #0x50 | S1/S2 dial inc 2: cmp #0x46 -> #0x50
+0x0801da08: [4620->5020] movs r0, #0x46 => movs r0, #0x50 | S1/S2 dial inc 2: movhi #0x46 -> #0x50
+0x08023f02: [4629->5029] cmp r1, #0x46 => cmp r1, #0x50 | S1/S2 EEPROM restore: cmp #0x46 -> #0x50
+0x08023f06: [4621->5021] movs r1, #0x46 => movs r1, #0x50 | S1/S2 EEPROM restore: movhi #0x46 -> #0x50
+0x080592c6: [4ff04608->4ff05a08] mov.w r8, #0x46 => mov.w r8, #0x5a | Slider refresh init: r8 (0.1-stop max) #0x46 -> #0x5a
+0x080592ca: [4ff01509->4ff01b09] mov.w sb, #0x15 => mov.w sb, #0x1b | Slider refresh init: sb (1/3-stop max) #0x15 -> #0x1b
+0x080593fa: [4722->5b22] movs r2, #0x47 => movs r2, #0x5b | Slider refresh blk1: visual bar max #0x47 -> #0x5b
+0x08059408: [c0f14600->c0f15a00] rsb.w r0, r0, #0x46 => rsb.w r0, r0, #0x5a | Slider refresh blk1: visual bar invert #0x46 -> #0x5a
+0x08059426: [1522->1b22] movs r2, #0x15 => movs r2, #0x1b | Slider refresh blk1: 1/3-stop slider range #0x15 -> #0x1b
+0x0805942e: [1528->1b28] cmp r0, #0x15 => cmp r0, #0x1b | Slider refresh blk1: 1/3-stop slider clamp #0x15 -> #0x1b
+0x0805943c: [4622->5a22] movs r2, #0x46 => movs r2, #0x5a | Slider refresh blk1: 0.1-stop slider range #0x46 -> #0x5a
+0x08059444: [4628->5a28] cmp r0, #0x46 => cmp r0, #0x5a | Slider refresh blk1: 0.1-stop slider clamp #0x46 -> #0x5a
+0x08059574: [4722->5b22] movs r2, #0x47 => movs r2, #0x5b | Slider refresh blk2: visual bar max #0x47 -> #0x5b
+0x08059582: [c0f14600->c0f15a00] rsb.w r0, r0, #0x46 => rsb.w r0, r0, #0x5a | Slider refresh blk2: visual bar invert #0x46 -> #0x5a
+0x080595a0: [1522->1b22] movs r2, #0x15 => movs r2, #0x1b | Slider refresh blk2: 1/3-stop slider range #0x15 -> #0x1b
+0x080595a8: [1528->1b28] cmp r0, #0x15 => cmp r0, #0x1b | Slider refresh blk2: 1/3-stop slider clamp #0x15 -> #0x1b
+0x080595ae: [4622->5a22] movs r2, #0x46 => movs r2, #0x5a | Slider refresh blk2: 0.1-stop slider range #0x46 -> #0x5a
+0x080595b6: [4628->5a28] cmp r0, #0x46 => cmp r0, #0x5a | Slider refresh blk2: 0.1-stop slider clamp #0x46 -> #0x5a
+0x08059754: [4722->5b22] movs r2, #0x47 => movs r2, #0x5b | Slider refresh blk3: visual bar max #0x47 -> #0x5b
+0x08059766: [c0f14600->c0f15a00] rsb.w r0, r0, #0x46 => rsb.w r0, r0, #0x5a | Slider refresh blk3: visual bar invert #0x46 -> #0x5a
+0x08059784: [1522->1b22] movs r2, #0x15 => movs r2, #0x1b | Slider refresh blk3: 1/3-stop slider range #0x15 -> #0x1b
+0x0805978c: [1528->1b28] cmp r0, #0x15 => cmp r0, #0x1b | Slider refresh blk3: 1/3-stop slider clamp cmp #0x15 -> #0x1b
+0x08059790: [1520->1b20] movs r0, #0x15 => movs r0, #0x1b | Slider refresh blk3: 1/3-stop slider clamp movhi #0x15 -> #0x1b
+0x08059802: [4622->5a22] movs r2, #0x46 => movs r2, #0x5a | Slider refresh blk3: 0.1-stop slider range #0x46 -> #0x5a
+0x0805980a: [4628->5a28] cmp r0, #0x46 => cmp r0, #0x5a | Slider refresh blk3: 0.1-stop slider clamp cmp #0x46 -> #0x5a
+0x0805980e: [4620->5a20] movs r0, #0x46 => movs r0, #0x5a | Slider refresh blk3: 0.1-stop slider clamp movhi #0x46 -> #0x5a
+0x0802589c: [c2f14602->c2f15a02] rsb.w r2, r2, #0x46 => rsb.w r2, r2, #0x5a | Slider cb1: pos_01 = 0x5a - power
+0x080258ae: [1528->1b28] cmp r0, #0x15 => cmp r0, #0x1b | Slider cb1: 1/3-stop edge check r0 #0x15 -> #0x1b
+0x080258b2: [bbf1150f->bbf11b0f] cmp.w fp, #0x15 => cmp.w fp, #0x1b | Slider cb1: 1/3-stop edge check fp #0x15 -> #0x1b
+0x080258f2: [1528->1b28] cmp r0, #0x15 => cmp r0, #0x1b | Slider cb1: 1/3-stop max check r0 #0x15 -> #0x1b
+0x080258fa: [baf1150f->baf11b0f] cmp.w sl, #0x15 => cmp.w sl, #0x1b | Slider cb1: 1/3-stop max check sl #0x15 -> #0x1b
+0x08025998: [4628->5a28] cmp r0, #0x46 => cmp r0, #0x5a | Slider cb1: 0.1-stop max check r0 #0x46 -> #0x5a
+0x080259a0: [bcf1460f->bcf15a0f] cmp.w ip, #0x46 => cmp.w ip, #0x5a | Slider cb1: 0.1-stop max check ip #0x46 -> #0x5a
+0x080259c6: [462a->5a2a] cmp r2, #0x46 => cmp r2, #0x5a | Slider cb1: 0.1-stop clamp cmp #0x46 -> #0x5a
+0x080259d6: [4622->5a22] movs r2, #0x46 => movs r2, #0x5a | Slider cb1: 0.1-stop clamp movhi #0x46 -> #0x5a
+0x080259d8: [c2f14600->c2f15a00] rsb.w r0, r2, #0x46 => rsb.w r0, r2, #0x5a | Slider cb1: 0.1-stop invert power = 0x5a - pos
+0x08025a76: [152a->1b2a] cmp r2, #0x15 => cmp r2, #0x1b | Slider cb1: 1/3-stop clamp cmp #0x15 -> #0x1b
+0x08025a7a: [1522->1b22] movs r2, #0x15 => movs r2, #0x1b | Slider cb1: 1/3-stop clamp movhi #0x15 -> #0x1b
+0x08025a7c: [c2f11500->c2f11b00] rsb.w r0, r2, #0x15 => rsb.w r0, r2, #0x1b | Slider cb1: 1/3-stop invert #0x15 -> #0x1b
+0x08025ab0: [c0f14600->c0f15a00] rsb.w r0, r0, #0x46 => rsb.w r0, r0, #0x5a | Slider cb1: visual bar invert #0x46 -> #0x5a (+1 at 0x08025ca6)
+0x080264f8: [c0f14600->c0f15a00] rsb.w r0, r0, #0x46 => rsb.w r0, r0, #0x5a | Slider cb2: pos_01 = 0x5a - power
+0x08026508: [152a->1b2a] cmp r2, #0x15 => cmp r2, #0x1b | Slider cb2: 1/3-stop edge check r2 #0x15 -> #0x1b
+0x0802650c: [152f->1b2f] cmp r7, #0x15 => cmp r7, #0x1b | Slider cb2: 1/3-stop edge check r7 #0x15 -> #0x1b
+0x0802654c: [152a->1b2a] cmp r2, #0x15 => cmp r2, #0x1b | Slider cb2: 1/3-stop max check r2 #0x15 -> #0x1b
+0x08026550: [152f->1b2f] cmp r7, #0x15 => cmp r7, #0x1b | Slider cb2: 1/3-stop max check r7 #0x15 -> #0x1b
+0x08026562: [1528->1b28] cmp r0, #0x15 => cmp r0, #0x1b | Slider cb2: 1/3-stop clamp cmp #0x15 -> #0x1b
+0x08026566: [1520->1b20] movs r0, #0x15 => movs r0, #0x1b | Slider cb2: 1/3-stop clamp movhi #0x15 -> #0x1b
+0x08026568: [c0f11500->c0f11b00] rsb.w r0, r0, #0x15 => rsb.w r0, r0, #0x1b | Slider cb2: 1/3-stop invert #0x15 -> #0x1b
+0x0802659c: [c0f14700->c0f15b00] rsb.w r0, r0, #0x47 => rsb.w r0, r0, #0x5b | Slider cb2: visual bar invert #0x47 -> #0x5b
+0x080265b0: [462a->5a2a] cmp r2, #0x46 => cmp r2, #0x5a | Slider cb2: 0.1-stop max check r2 #0x46 -> #0x5a
+0x080265b4: [bcf1460f->bcf15a0f] cmp.w ip, #0x46 => cmp.w ip, #0x5a | Slider cb2: 0.1-stop max check ip #0x46 -> #0x5a
+0x080265ca: [4628->5a28] cmp r0, #0x46 => cmp r0, #0x5a | Slider cb2: 0.1-stop clamp cmp #0x46 -> #0x5a
+0x080265ce: [4620->5a20] movs r0, #0x46 => movs r0, #0x5a | Slider cb2: 0.1-stop clamp movhi #0x46 -> #0x5a
+0x080265d0: [c0f14602->c0f15a02] rsb.w r2, r0, #0x46 => rsb.w r2, r0, #0x5a | Slider cb2: 0.1-stop invert power = 0x5a - pos
+0x0802aba4: [c0f14600->c0f15a00] rsb.w r0, r0, #0x46 => rsb.w r0, r0, #0x5a | Slider cb3: pos_01 = 0x5a - power
+0x0802abb4: [152a->1b2a] cmp r2, #0x15 => cmp r2, #0x1b | Slider cb3: 1/3-stop edge check r2 #0x15 -> #0x1b
+0x0802abb8: [152f->1b2f] cmp r7, #0x15 => cmp r7, #0x1b | Slider cb3: 1/3-stop edge check r7 #0x15 -> #0x1b
+0x0802abf8: [152a->1b2a] cmp r2, #0x15 => cmp r2, #0x1b | Slider cb3: 1/3-stop max check r2 #0x15 -> #0x1b
+0x0802abfc: [152f->1b2f] cmp r7, #0x15 => cmp r7, #0x1b | Slider cb3: 1/3-stop max check r7 #0x15 -> #0x1b
+0x0802ac0e: [1528->1b28] cmp r0, #0x15 => cmp r0, #0x1b | Slider cb3: 1/3-stop clamp cmp #0x15 -> #0x1b
+0x0802ac12: [1520->1b20] movs r0, #0x15 => movs r0, #0x1b | Slider cb3: 1/3-stop clamp movhi #0x15 -> #0x1b
+0x0802ac14: [c0f11500->c0f11b00] rsb.w r0, r0, #0x15 => rsb.w r0, r0, #0x1b | Slider cb3: 1/3-stop invert #0x15 -> #0x1b
+0x0802ac48: [c0f14700->c0f15b00] rsb.w r0, r0, #0x47 => rsb.w r0, r0, #0x5b | Slider cb3: visual bar invert #0x47 -> #0x5b
+0x0802ac5c: [462a->5a2a] cmp r2, #0x46 => cmp r2, #0x5a | Slider cb3: 0.1-stop max check r2 #0x46 -> #0x5a
+0x0802ac60: [bcf1460f->bcf15a0f] cmp.w ip, #0x46 => cmp.w ip, #0x5a | Slider cb3: 0.1-stop max check ip #0x46 -> #0x5a
+0x0802ac76: [4628->5a28] cmp r0, #0x46 => cmp r0, #0x5a | Slider cb3: 0.1-stop clamp cmp #0x46 -> #0x5a
+0x0802ac7a: [4620->5a20] movs r0, #0x46 => movs r0, #0x5a | Slider cb3: 0.1-stop clamp movhi #0x46 -> #0x5a
+0x0802ac7c: [c0f14602->c0f15a02] rsb.w r2, r0, #0x46 => rsb.w r2, r0, #0x5a | Slider cb3: 0.1-stop invert power = 0x5a - pos
+0x0800dcd8: [c1f15001->c1f16401] rsb.w r1, r1, #0x50 => rsb.w r1, r1, #0x64 | IGBT M LUT idx (fn1): rsb #0x50 -> #0x64 (TTL0)
+0x0800dde4: [c1f15001->c1f16401] rsb.w r1, r1, #0x50 => rsb.w r1, r1, #0x64 | IGBT Multi LUT idx (fn1): rsb #0x50 -> #0x64 (TTL0)
+0x08017606: [c6f15005->c6f16405] rsb.w r5, r6, #0x50 => rsb.w r5, r6, #0x64 | IGBT M LUT idx (fn2): rsb #0x50 -> #0x64 (TTL0)
+0x08017840: [c0f15000->c0f16400] rsb.w r0, r0, #0x50 => rsb.w r0, r0, #0x64 | IGBT Multi LUT idx (fn2): rsb #0x50 -> #0x64 (TTL0)
+0x08018e0e: [c0f15000->c0f16400] rsb.w r0, r0, #0x50 => rsb.w r0, r0, #0x64 | IGBT M LUT idx (fn3): rsb #0x50 -> #0x64 (TTL0)
+0x08018e4e: [c0f15000->c0f16400] rsb.w r0, r0, #0x50 => rsb.w r0, r0, #0x64 | IGBT Multi LUT idx (fn4): rsb #0x50 -> #0x64 (TTL0)
+0x0801e986: [c5f15004->c5f16404] rsb.w r4, r5, #0x50 => rsb.w r4, r5, #0x64 | IGBT M LUT idx (fn5): rsb #0x50 -> #0x64 (TTL0)
+0x0801eb3a: [c0f15000->c0f16400] rsb.w r0, r0, #0x50 => rsb.w r0, r0, #0x64 | IGBT Multi LUT idx (fn5): rsb #0x50 -> #0x64 (TTL0)
+0x080214bc: [c1f15001->c1f16401] rsb.w r1, r1, #0x50 => rsb.w r1, r1, #0x64 | IGBT M LUT idx (fn6): rsb #0x50 -> #0x64 (TTL0)
+0x080215d6: [c1f15001->c1f16401] rsb.w r1, r1, #0x50 => rsb.w r1, r1, #0x64 | IGBT Multi LUT idx (fn6): rsb #0x50 -> #0x64 (TTL0)
+0x08021d32: [c5f15004->c5f16404] rsb.w r4, r5, #0x50 => rsb.w r4, r5, #0x64 | IGBT M LUT idx (fn7): rsb #0x50 -> #0x64 (TTL0)
+0x08021f22: [c0f15000->c0f16400] rsb.w r0, r0, #0x50 => rsb.w r0, r0, #0x64 | IGBT Multi LUT idx (fn7): rsb #0x50 -> #0x64 (TTL0)
+0x080277bc: [c4f15003->c4f16403] rsb.w r3, r4, #0x50 => rsb.w r3, r4, #0x64 | IGBT M LUT idx (fn8): rsb #0x50 -> #0x64 (TTL0)
+0x08027a48: [c0f15000->c0f16400] rsb.w r0, r0, #0x50 => rsb.w r0, r0, #0x64 | IGBT Multi LUT idx (fn8): rsb #0x50 -> #0x64 (TTL0)
+0x0800dfbc: [c0f15000->c0f16400] rsb.w r0, r0, #0x50 => rsb.w r0, r0, #0x64 | IGBT HSS M LUT idx (fn1): rsb #0x50 -> #0x64 (HSS_TTL)
+0x08017a96: [c0f15000->c0f16400] rsb.w r0, r0, #0x50 => rsb.w r0, r0, #0x64 | IGBT HSS M LUT idx (fn2): rsb #0x50 -> #0x64 (HSS_TTL)
+0x08018d80: [c0f15000->c0f16400] rsb.w r0, r0, #0x50 => rsb.w r0, r0, #0x64 | IGBT HSS M LUT idx (fn3): rsb #0x50 -> #0x64 (HSS_TTL)
+0x0801ed18: [c0f15000->c0f16400] rsb.w r0, r0, #0x50 => rsb.w r0, r0, #0x64 | IGBT HSS M LUT idx (fn4): rsb #0x50 -> #0x64 (HSS_TTL)
+0x08021742: [c0f15000->c0f16400] rsb.w r0, r0, #0x50 => rsb.w r0, r0, #0x64 | IGBT HSS M LUT idx (fn5): rsb #0x50 -> #0x64 (HSS_TTL)
+0x0802214a: [c0f15000->c0f16400] rsb.w r0, r0, #0x50 => rsb.w r0, r0, #0x64 | IGBT HSS M LUT idx (fn6): rsb #0x50 -> #0x64 (HSS_TTL)
+0x08027cde: [c0f15000->c0f16400] rsb.w r0, r0, #0x50 => rsb.w r0, r0, #0x64 | IGBT HSS M LUT idx (fn7): rsb #0x50 -> #0x64 (HSS_TTL)
+
+--- [B] IGBT LUT Literal Pool Redirections (15 pools) ---
+0x0800de18: 0x080628c0 => 0x08062a04 | IGBT M/Multi LUT pool (fn1): M0 -> TTL0
+0x0801786c: 0x080628c0 => 0x08062a04 | IGBT M/Multi LUT pool (fn2): M0 -> TTL0
+0x08018e40: 0x080628c0 => 0x08062a04 | IGBT M LUT pool (fn3): M0 -> TTL0
+0x08018e80: 0x080628c0 => 0x08062a04 | IGBT Multi LUT pool (fn4): M0 -> TTL0
+0x0801eb64: 0x080628c0 => 0x08062a04 | IGBT M/Multi LUT pool (fn5): M0 -> TTL0
+0x080215f0: 0x080628c0 => 0x08062a04 | IGBT M/Multi LUT pool (fn6): M0 -> TTL0
+0x08021f4c: 0x080628c0 => 0x08062a04 | IGBT M/Multi LUT pool (fn7): M0 -> TTL0
+0x08027a70: 0x080628c0 => 0x08062a04 | IGBT M/Multi LUT pool (fn8): M0 -> TTL0
+0x0800e058: 0x08062b98 => 0x08062c3a | IGBT HSS M LUT pool (fn1): HSS_M -> HSS_TTL
+0x08017b34: 0x08062b98 => 0x08062c3a | IGBT HSS M LUT pool (fn2): HSS_M -> HSS_TTL
+0x08018da8: 0x08062b98 => 0x08062c3a | IGBT HSS M LUT pool (fn3): HSS_M -> HSS_TTL
+0x0801edac: 0x08062b98 => 0x08062c3a | IGBT HSS M LUT pool (fn4): HSS_M -> HSS_TTL
+0x080217dc: 0x08062b98 => 0x08062c3a | IGBT HSS M LUT pool (fn5): HSS_M -> HSS_TTL
+0x080221e8: 0x08062b98 => 0x08062c3a | IGBT HSS M LUT pool (fn6): HSS_M -> HSS_TTL
+0x08027d7c: 0x08062b98 => 0x08062c3a | IGBT HSS M LUT pool (fn7): HSS_M -> HSS_TTL
+
+--- [C] IGBT M-LUT Row-Offset Zeroing (8 instructions) ---
+0x0800dcca: [0ceb4000->0cf10000] add.w r0, ip, r0, lsl #1 => add.w r0, ip, #0
+0x08017610: [09eb4202->09f10002] add.w r2, sb, r2, lsl #1 => add.w r2, sb, #0
+0x08018e24: [02eb4000->02f10000] add.w r0, r2, r0, lsl #1 => add.w r0, r2, #0
+0x08018e64: [02eb4000->02f10000] add.w r0, r2, r0, lsl #1 => add.w r0, r2, #0
+0x0801e990: [09eb4202->09f10002] add.w r2, sb, r2, lsl #1 => add.w r2, sb, #0
+0x080214b0: [01eb4000->01f10000] add.w r0, r1, r0, lsl #1 => add.w r0, r1, #0
+0x08021d3c: [09eb4202->09f10002] add.w r2, sb, r2, lsl #1 => add.w r2, sb, #0
+0x080277c6: [08eb4202->08f10002] add.w r2, r8, r2, lsl #1 => add.w r2, r8, #0
+
+--- [D] Central Power Stepper (0x0802e504) Hooks & Trampolines ---
+0x0802e536: [51293ad2->6ef063bd] cmp r1, #0x51; bhs #0x802e5b0 => b.w #0x809d000 | Stepper 1/3-stop UP hook -> trampoline
+0x0802e5a6: [51295cd2->6ef04bbd] cmp r1, #0x51; bhs #0x802e664 => b.w #0x809d040 | Stepper 1/3-stop DOWN hook -> trampoline
+0x0802e5b0: [60e0->5ce0] b #0x802e674 => b #0x802e66c | Stepper OFF->UP exit -> 1/512 (0x5a) stub (leaving 0x0802e674 untouched for tbb_down)
+0x0802e668: [462998bf01f10a007ff65faf->6ef00abd5a2102e000bf00bf] cmp r1, #0x46; it ls; addls.w r0, r1, #0xa; bls.w #0x802e532 => b.w #0x809d080; movs r1, #0x5a; b #0x802e676; nop; nop | Stepper 1.0-stop DOWN hook + OFF->UP 0x5a stub
+
+  Trampoline 1: 1/3-stop UP (0x51..0x5a) @ 0x0809d000 (42 bytes):
+    0x0809d000: 5129     cmp        r1, #0x51
+    0x0809d002: d1f49a8a blo.w      #0x802e53a
+    0x0809d006: 5329     cmp        r1, #0x53
+    0x0809d008: 02d8     bhi        #0x809d010
+    0x0809d00a: 5021     movs       r1, #0x50
+    0x0809d00c: 91f733bb b.w        #0x802e676
+    0x0809d010: 5729     cmp        r1, #0x57
+    0x0809d012: 02d8     bhi        #0x809d01a
+    0x0809d014: 5321     movs       r1, #0x53
+    0x0809d016: 91f72ebb b.w        #0x802e676
+    0x0809d01a: 5a29     cmp        r1, #0x5a
+    0x0809d01c: 02d8     bhi        #0x809d024
+    0x0809d01e: 5721     movs       r1, #0x57
+    0x0809d020: 91f729bb b.w        #0x802e676
+    0x0809d024: 5a21     movs       r1, #0x5a
+    0x0809d026: 91f726bb b.w        #0x802e676
+
+  Trampoline 2: 1/3-stop DOWN (0x50..0x5a) @ 0x0809d040 (32 bytes):
+    0x0809d040: 5029     cmp        r1, #0x50
+    0x0809d042: d1f4b68a blo.w      #0x802e5b2
+    0x0809d046: 5329     cmp        r1, #0x53
+    0x0809d048: 02d2     bhs        #0x809d050
+    0x0809d04a: 5321     movs       r1, #0x53
+    0x0809d04c: 91f713bb b.w        #0x802e676
+    0x0809d050: 5729     cmp        r1, #0x57
+    0x0809d052: 02d2     bhs        #0x809d05a
+    0x0809d054: 5721     movs       r1, #0x57
+    0x0809d056: 91f70ebb b.w        #0x802e676
+    0x0809d05a: 5a21     movs       r1, #0x5a
+    0x0809d05c: 91f70bbb b.w        #0x802e676
+
+  Trampoline 3: 1.0-stop DOWN (<=0x50 -> +10, else 0x5a) @ 0x0809d080 (18 bytes):
+    0x0809d080: 5029     cmp        r1, #0x50
+    0x0809d082: 98bf     it         ls
+    0x0809d084: 01f10a00 addls.w    r0, r1, #0xa
+    0x0809d088: 51f6538a bls.w      #0x802e532
+    0x0809d08c: 5a21     movs       r1, #0x5a
+    0x0809d08e: 91f7f2ba b.w        #0x802e676
+
+============================================================================
+Build & Static Verification PASSED:
+  - Immediate-byte patches:       111
+  - LUT literal pool redirects:   15
+  - M-LUT row-offset zeroing:     8
+  - Stepper hooks + trampolines:  4 hooks + 3 trampolines (92 bytes in free Flash 0x0809D000)
+  - Total body byte differences:  270 bytes
+  - Vector table (0x000000..0x000280):   UNTOUCHED
+  - IGBT LUT tables (0x080628c0..0x08062da6): UNTOUCHED
+  - All 8 X5 sub-firmwares (0x0A0000..0x0E1000): UNTOUCHED
+  - Output size: 921640 bytes (identical to original)
+  - New body MD5: fcfa61935411546370b5c944d69f2428 (written & verified at 0x0E1000..0x0E100F)
+  - Trailer filename & magic: iT32_V1.18.bin + 0e00 + aa55669977882233 (UNCHANGED)
