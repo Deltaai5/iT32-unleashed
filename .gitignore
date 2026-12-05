@@ -1,6 +1,3 @@
-# Local handoff / internal notes
-handoff.md
-
 # Python virtual environment & caches
 .venv/
 __pycache__/
