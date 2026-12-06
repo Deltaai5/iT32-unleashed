@@ -1,0 +1,104 @@
+==========================================================================
+Godox iT32 V1.18 Patch Report: 1/512 + 5-Group + 0.1-Stop V2 + TX Rear-Sync (Phase 2 / V3)
+==========================================================================
+Source stock firmware  : C:\Users\aizhi\Documents\Antigravity\it32\iT32_V1.18.bin
+  Stock Body MD5       : fb7063e25ebc0803b3a3d6edc4afcdf6
+Base step01 firmware   : C:\Users\aizhi\Documents\Antigravity\it32\patched_512_5grp_step01\iT32_V1.18.bin
+  Base Body MD5        : 4dbfdb740a4e8e994c753e9c2f386216
+Output firmware        : C:\Users\aizhi\Documents\Antigravity\it32\patched_512_5grp_step01_rear\iT32_V1.18.bin
+  New Body MD5         : 62506085c66f6b91ef7c01222a450de2
+  New Full MD5         : 80badc7bd6dfdf4c8f8b947efb032292
+Total changed bytes    : 1213 B vs stock (+238 B vs step01)
+
+Embedded X5 Sub-Firmware Byte-Sums (Auto-Push Checksums):
+  X5C  (Canon, 36KB)   : 0x00369ef2 -> 0x00366ff7 (auto-updates on attach)
+  X5C2 (Canon2, 38KB)  : 0x003b596f -> 0x003b2ab1 (MCU2 18KB untouched)
+  X5N  (Nikon, 32KB)   : 0x00355975 -> 0x0035595e (auto-updates on attach)
+  X5S / X5F / X5O / X5L: 100% UNCHANGED (stock)
+
+Incremental Rear-Curtain Sync Patches (28 sites):
+--------------------------------------------------------------------------
+  VA 0x08015c48 (file 0x009c48) [ 6B] [REAR iT32] Allow Canon TX (sys_mode==3) to cycle 1st->HSS->Rear; keep RX (4) capped at 1
+    OLD: 032918bf0429   ; cmp r1, #3; it ne; cmpne r1, #4
+    NEW: 042900bf00bf   ; cmp r1, #4; nop; nop
+  VA 0x0809d300 (file 0x091300) [28B] [REAR iT32] Attached TX Pogo 0xB7 -> 0x2A rear-curtain fire_cmd stub (28B)
+    OLD: ffffffffffffffffffffffffffffffffffffffffffffffffffffffff   ; (0xFF erased)
+    NEW: 044a127812f0080f1cbf27227047024a12787047f90a0020590b0020   ; ldr r2, [pc, #0x10]; ldrb r2, [r2]; tst.w r2, #8; itt ne; movne r2, #0x27; bxne lr; ldr r2, [pc, #8]; ldrb r2, [r2]; bx lr
+  VA 0x08029960 (file 0x01d960) [ 4B] [REAR iT32] Hook attached Canon Pogo 0xB7 arming -> bl 0x0809d300
+    OLD: 664a1278   ; ldr r2, [pc, #0x198]; ldrb r2, [r2]
+    NEW: 73f0cefc   ; bl #0x809d300
+  VA 0x080080a6 (file 0x0be0a6) [ 2B] [X5C] Menu write #1: preserve rear-curtain bit 3 in 0x20000142 during TX menu sync
+    OLD: 0370   ; strb r3, [r0]
+    NEW: 00bf   ; nop
+  VA 0x08008980 (file 0x0be980) [ 2B] [X5C] Menu write #2: preserve rear-curtain bit 3 in 0x20000142 during wireless menu write
+    OLD: 0370   ; strb r3, [r0]
+    NEW: 00bf   ; nop
+  VA 0x08008c70 (file 0x0bec70) [ 2B] [X5C] Menu read: allow reporting rear-curtain bit (0x08) in TX mode
+    OLD: 06d1   ; bne #0x8008c80
+    NEW: 00bf   ; nop
+  VA 0x08008c78 (file 0x0bec78) [ 8B] [X5C] Menu read: when Rear ON, report pure 0x08|mode (clear 0x40 wireless / 0x06 GR conflict)
+    OLD: f07b08210843f073   ; ldrb r0, [r6, #0xf]; movs r1, #8; orrs r0, r1; strb r0, [r6, #0xf]
+    NEW: 0820f07309e000bf   ; movs r0, #8; strb r0, [r6, #0xf]; b #0x8008c92; nop
+  VA 0x0800ab50 (file 0x0c0b50) [12B] [X5C] Detach sync-preserve stub (12B): preserve 0x08 if Rear active, else stock 0x10 HSS
+    OLD: ffffffffffffffffffffffff   ; (0xFF erased)
+    NEW: 0b0700d50822c907c90f7047   ; lsls r3, r1, #0x1c; bpl #0x800ab56; movs r2, #8; lsls r1, r1, #0x1f; lsrs r1, r1, #0x1f; bx lr
+  VA 0x080061f8 (file 0x0bc1f8) [ 4B] [X5C] Detach handler hook -> bl 0x0800ab50
+    OLD: c907c90f   ; lsls r1, r1, #0x1f; lsrs r1, r1, #0x1f
+    NEW: 04f0aafc   ; bl #0x800ab50
+  VA 0x0800ab60 (file 0x0c0b60) [20B] [X5C] Canon SPI single-flash disguise stub (20B): mask wireless flags on wire when Rear ON
+    OLD: ffffffffffffffffffffffffffffffffffffffff   ; (0xFF erased)
+    NEW: 1b7802780298000703d5002204920a920c927047   ; ldrb r3, [r3]; ldrb r2, [r0]; ldr r0, [sp, #8]; lsls r0, r0, #0x1c; bpl #0x800ab72; movs r2, #0; str r2, [sp, #0x10]; str r2, [sp, #0x28]; str r2, [sp, #0x30]; bx lr
+  VA 0x08002a9c (file 0x0b8a9c) [ 4B] [X5C] Canon SPI prologue hook -> bl 0x0800ab60
+    OLD: 1b780278   ; ldrb r3, [r3]; ldrb r2, [r0]
+    NEW: 08f060f8   ; bl #0x800ab60
+  VA 0x0800ab78 (file 0x0c0b78) [18B] [X5C] Canon SPI fire-dispatch single-flash route stub (18B): handle 0x05 pre-flash & 0x2A main when Rear ON
+    OLD: ffffffffffffffffffffffffffffffffffff   ; (0xFF erased)
+    NEW: c278417833300078000701d5002100227047   ; ldrb r2, [r0, #3]; ldrb r1, [r0, #1]; adds r0, #0x33; ldrb r0, [r0]; lsls r0, r0, #0x1c; bpl #0x800ab88; movs r1, #0; movs r2, #0; bx lr
+  VA 0x08008f38 (file 0x0bef38) [ 4B] [X5C] Canon SPI fire-dispatch hook -> bl 0x0800ab78
+    OLD: c2784178   ; ldrb r2, [r0, #3]; ldrb r1, [r0, #1]
+    NEW: 01f01efe   ; bl #0x800ab78
+  VA 0x0800ab8c (file 0x0c0b8c) [20B] [X5C] Canon multi-byte SPI single-flash disguise stub (20B): return 0x5C (not 0x5D) when Rear ON
+    OLD: ffffffffffffffffffffffffffffffffffffffff   ; (0xFF erased)
+    NEW: 1b780593089b1b0703d50023059307930e937047   ; ldrb r3, [r3]; str r3, [sp, #0x14]; ldr r3, [sp, #0x20]; lsls r3, r3, #0x1c; bpl #0x800ab9e; movs r3, #0; str r3, [sp, #0x14]; str r3, [sp, #0x1c]; str r3, [sp, #0x38]; bx lr
+  VA 0x08007c8e (file 0x0bdc8e) [ 4B] [X5C] Canon multi-byte SPI prologue hook -> bl 0x0800ab8c
+    OLD: 1b780593   ; ldrb r3, [r3]; str r3, [sp, #0x14]
+    NEW: 02f07dff   ; bl #0x800ab8c
+  VA 0x080081a2 (file 0x0d91a2) [ 2B] [X5C2] Menu write #1: preserve rear-curtain bit 3 in 0x20000142 during TX menu sync
+    OLD: 0370   ; strb r3, [r0]
+    NEW: 00bf   ; nop
+  VA 0x08008a7c (file 0x0d9a7c) [ 2B] [X5C2] Menu write #2: preserve rear-curtain bit 3 in 0x20000142 during wireless menu write
+    OLD: 0370   ; strb r3, [r0]
+    NEW: 00bf   ; nop
+  VA 0x08008d6c (file 0x0d9d6c) [ 2B] [X5C2] Menu read: allow reporting rear-curtain bit (0x08) in TX mode
+    OLD: 06d1   ; bne #0x8008d7c
+    NEW: 00bf   ; nop
+  VA 0x08008d74 (file 0x0d9d74) [ 8B] [X5C2] Menu read: when Rear ON, report pure 0x08|mode (clear 0x40 wireless / 0x06 GR conflict)
+    OLD: f07b08210843f073   ; ldrb r0, [r6, #0xf]; movs r1, #8; orrs r0, r1; strb r0, [r6, #0xf]
+    NEW: 0820f07309e000bf   ; movs r0, #8; strb r0, [r6, #0xf]; b #0x8008d8e; nop
+  VA 0x0800b040 (file 0x0dc040) [12B] [X5C2] Detach sync-preserve stub (12B, MCU1 free tail): preserve 0x08 if Rear active, else stock 0x10 HSS
+    OLD: ffffffffffffffffffffffff   ; (0xFF erased)
+    NEW: 030700d50822c007c00f7047   ; lsls r3, r0, #0x1c; bpl #0x800b046; movs r2, #8; lsls r0, r0, #0x1f; lsrs r0, r0, #0x1f; bx lr
+  VA 0x08006324 (file 0x0d7324) [ 4B] [X5C2] Detach handler hook -> bl 0x0800b040
+    OLD: c007c00f   ; lsls r0, r0, #0x1f; lsrs r0, r0, #0x1f
+    NEW: 04f08cfe   ; bl #0x800b040
+  VA 0x0800b050 (file 0x0dc050) [20B] [X5C2] Canon SPI single-flash disguise stub (20B, MCU1 free tail): mask wireless flags on wire when Rear ON
+    OLD: ffffffffffffffffffffffffffffffffffffffff   ; (0xFF erased)
+    NEW: 1b7802780298000703d5002204920a920c927047   ; ldrb r3, [r3]; ldrb r2, [r0]; ldr r0, [sp, #8]; lsls r0, r0, #0x1c; bpl #0x800b062; movs r2, #0; str r2, [sp, #0x10]; str r2, [sp, #0x28]; str r2, [sp, #0x30]; bx lr
+  VA 0x08002a9c (file 0x0d3a9c) [ 4B] [X5C2] Canon SPI prologue hook -> bl 0x0800b050
+    OLD: 1b780278   ; ldrb r3, [r3]; ldrb r2, [r0]
+    NEW: 08f0d8fa   ; bl #0x800b050
+  VA 0x0800b068 (file 0x0dc068) [18B] [X5C2] Canon SPI fire-dispatch single-flash route stub (18B, MCU1 free tail): handle 0x05 pre-flash & 0x2A main when Rear ON
+    OLD: ffffffffffffffffffffffffffffffffffff   ; (0xFF erased)
+    NEW: c278417833300078000701d5002100227047   ; ldrb r2, [r0, #3]; ldrb r1, [r0, #1]; adds r0, #0x33; ldrb r0, [r0]; lsls r0, r0, #0x1c; bpl #0x800b078; movs r1, #0; movs r2, #0; bx lr
+  VA 0x08009034 (file 0x0da034) [ 4B] [X5C2] Canon SPI fire-dispatch hook -> bl 0x0800b068
+    OLD: c2784178   ; ldrb r2, [r0, #3]; ldrb r1, [r0, #1]
+    NEW: 02f018f8   ; bl #0x800b068
+  VA 0x0800b07c (file 0x0dc07c) [20B] [X5C2] Canon multi-byte SPI single-flash disguise stub (20B, MCU1 tail): return 0x5C (not 0x5D) when Rear ON
+    OLD: ffffffffffffffffffffffffffffffffffffffff   ; (0xFF erased)
+    NEW: 1b780593089b1b0703d50023059307930e937047   ; ldrb r3, [r3]; str r3, [sp, #0x14]; ldr r3, [sp, #0x20]; lsls r3, r3, #0x1c; bpl #0x800b08e; movs r3, #0; str r3, [sp, #0x14]; str r3, [sp, #0x1c]; str r3, [sp, #0x38]; bx lr
+  VA 0x08007d8a (file 0x0d8d8a) [ 4B] [X5C2] Canon multi-byte SPI prologue hook -> bl 0x0800b07c
+    OLD: 1b780593   ; ldrb r3, [r3]; str r3, [sp, #0x14]
+    NEW: 03f077f9   ; bl #0x800b07c
+  VA 0x08007aea (file 0x0a5aea) [ 2B] [X5N] Allow Nikon body REAR sync flag (0x08) in TX mode (Multi still safely excluded)
+    OLD: 05d1   ; bne #0x8007af8
+    NEW: 00bf   ; nop
