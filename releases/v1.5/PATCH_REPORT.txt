@@ -1,0 +1,106 @@
+Godox iT32 V1.18 Patch Report — Modeling Lamp Edition V3 (3-Row UI + Back Button)
+==============================================================================
+Base firmware : patched_512_5grp_step01_rear/iT32_V1.18.bin (Body MD5: 62506085c66f6b91ef7c01222a450de2)
+Output file   : C:\Users\aizhi\Documents\Antigravity\it32\patched_512_5grp_step01_rear_modlamp_v3\iT32_V1.18.bin
+Body MD5      : f1688878bef505be2722616f52a9c069
+Full MD5      : d36b27014e52ac8c3910724017f6ea71
+Changed bytes : 3157 B vs stock (+1952 B vs rear V3), 32 incremental patches
+X5 sub-FWs    : 100% identical to patched_512_5grp_step01_rear (0 B modified)
+
+Incremental Patches Applied:
+  0x0809d11c (  4 B) | Expand boot SRAM zero-stub end 0x2001FE84 -> 0x2001FF00
+      OLD: 84fe0120
+      NEW: 00ff0120
+  0x0809dbd0 ( 13 B) | CN popup format "%c 造型灯"
+      OLD: 0xFF free Flash
+      NEW: data(13B): 256320e980a0e59e8be781af00
+  0x0809dbe0 (  9 B) | EN popup format "%c Model"
+      OLD: 0xFF free Flash
+      NEW: data(9B): 2563204d6f64656c00
+  0x0809dbec (  3 B) | Brightness format "%d"
+      OLD: 0xFF free Flash
+      NEW: data(3B): 256400
+  0x0809dbf0 (  4 B) | Official Back Icon U+E692 (font 0x08087910)
+      OLD: 0xFF free Flash
+      NEW: data(4B): ee9a9200
+  0x0809dbf8 (  1 B) | Empty initial label ""
+      OLD: 0xFF free Flash
+      NEW: data(1B): 00
+  0x0809d400 ( 48 B) | STUB_MENU_LONG_ISR
+      OLD: 0xFF free Flash
+      NEW: cmp r1, #0x32; blo #0x809d422; cmp r0, #0; bne #0x809d422; strb r3, [r7, #1]; ldrb r0, [r5]; tst.w r0, #2; beq #0x809d42
+  0x0809d440 ( 80 B) | STUB_KEY_RELEASE
+      OLD: 0xFF free Flash
+      NEW: cmp.w sl, #4; beq #0x809d44c; cmp.w sl, #1; bx lr; push {r4, lr}; cmp r0, #0; bne #0x809d47c; ldrb r2, [r5]; tst.w r2, #
+  0x0809d4a0 ( 64 B) | STUB_MAIN_POLL
+      OLD: 0xFF free Flash
+      NEW: ldr.w r0, [pc, #0x38]; ldrb r1, [r0]; ldrb r2, [r0, #1]; cmp r1, #0; bne #0x809d4b4; cmp r2, #0; bne #0x809d4b4; b.w #0x
+  0x0809d500 ( 60 B) | HELPER_IS_GRP_ACTIVE
+      OLD: 0xFF free Flash
+      NEW: ldr.w r1, [pc, #0x2c]; ldrb r2, [r1]; and r2, r2, #3; cmp r2, #2; beq #0x809d51c; ldr.w r1, [pc, #0x24]; ldrb r2, [r1, r
+  0x0809d550 ( 24 B) | HELPER_SET_LOCAL_LED
+      OLD: 0xFF free Flash
+      NEW: ldr.w r1, [pc, #0xc]; strb r0, [r1]; ldr.w r1, [pc, #0xc]; strb r0, [r1, #0x11]; bx lr
+  0x0809d580 (228 B) | HELPER_MENU_EXEC
+      OLD: 0xFF free Flash
+      NEW: push.w {r4, r5, r6, r7, r8, sb, sl, lr}; ldr.w r0, [pc, #0xc8]; ldrb r0, [r0]; cmp r0, #3; beq #0x809d5a6; ldr.w r1, [pc
+  0x0809dc00 (620 B) | STUB_POPUP_INIT (3-row card + back btn + slider)
+      OLD: 0xFF free Flash
+      NEW: push {r4, r5, r6, r7, lr}; sub sp, #0x14; movs r7, #0; ldr.w r0, [pc, #0x228]; strb r7, [r0]; ldr.w r6, [pc, #0x224]; st
+  0x0809dea0 (192 B) | HELPER_POPUP_SYNC_SW
+      OLD: 0xFF free Flash
+      NEW: push.w {r4, r5, r6, r7, r8, lr}; ldr.w r4, [pc, #0xa0]; ldr r5, [r4, #0x1c]; cmp r5, #0; beq #0x809df42; mov r0, r5; bl 
+  0x0809dfa0 (132 B) | HELPER_POPUP_OPEN
+      OLD: 0xFF free Flash
+      NEW: push.w {r4, r5, r6, r7, r8, lr}; mov r5, r0; ldr.w r4, [pc, #0x64]; ldr r6, [r4, #0x10]; cmp r6, #0; beq #0x809e008; mov
+  0x0809e040 ( 40 B) | HELPER_POPUP_HIDE
+      OLD: 0xFF free Flash
+      NEW: push {r4, r5, r6, lr}; ldr.w r4, [pc, #0x20]; movs r0, #0; strb r0, [r4, #2]; ldr r5, [r4, #0x10]; cmp r5, #0; beq #0x80
+  0x0809e080 ( 36 B) | CB_POPUP_BG
+      OLD: 0xFF free Flash
+      NEW: push {r4, r5, r6, lr}; mov r4, r0; bl #0x8047854; cmp r0, #4; bne #0x809e0a2; mov r0, r4; bl #0x804785c; mov r5, r0; mov
+  0x0809e0c0 ( 16 B) | CB_POPUP_BACK (Back button dismiss)
+      OLD: 0xFF free Flash
+      NEW: push {r4, lr}; bl #0x8047854; cmp r0, #4; bne #0x809e0ce; bl #0x809e040; pop {r4, pc}
+  0x0809e0f0 ( 88 B) | CB_POPUP_SW
+      OLD: 0xFF free Flash
+      NEW: push {r4, r5, r6, lr}; mov r4, r0; bl #0x8047854; cmp r0, #0x1c; bne #0x809e13c; mov r0, r4; bl #0x80478cc; movs r1, #1;
+  0x0809e170 (124 B) | CB_POPUP_SLD
+      OLD: 0xFF free Flash
+      NEW: push {r4, r5, r6, lr}; mov r4, r0; bl #0x8047854; cmp r0, #0x1c; bne #0x809e1d4; mov r0, r4; bl #0x80478cc; bl #0x804191
+  0x0809e220 (100 B) | HELPER_DOUBLE_TAP
+      OLD: 0xFF free Flash
+      NEW: push {r4, r5, r6, lr}; mov r4, r0; cmp r4, #5; bhs #0x809e272; ldr.w r0, [pc, #0x48]; ldrb r0, [r0]; cmp r0, #3; bne #0x
+  0x0809e290 ( 18 B) | STUB_CARD_TAP
+      OLD: 0xFF free Flash
+      NEW: push {r2, r3, r4, lr}; ldr.w r0, [sl]; cmp r5, r0; bne #0x809e2a0; mov r0, r2; bl #0x809e220; pop {r2, r3, r4, pc}
+  0x0809e2c0 ( 22 B) | STUB_SLIDER_CLICK
+      OLD: 0xFF free Flash
+      NEW: ldrb r1, [r0]; cmp r1, #0; bne #0x809e2d2; ldrb.w r0, [r8]; bl #0x809e220; b.w #0x8025e2c; b.w #0x8025ce0
+  0x0809e2f0 ( 20 B) | STUB_PM_RESET_TAP
+      OLD: 0xFF free Flash
+      NEW: strb.w ip, [r1, #0x1c]; ldr.w r2, [pc, #8]; strb.w ip, [r2]; bx lr
+  0x0801e28e (  8 B) | MENU key-down: defer short-press to key-release
+      OLD: pop.w {r4, r5, r6, r7, r8, sb, sl, fp, ip, lr}; b.w #0x80209f8
+      NEW: pop.w {r4, r5, r6, r7, r8, sb, sl, fp, ip, pc}; nop; nop
+  0x0801e172 ( 12 B) | MENU key-hold -> STUB_MENU_LONG_ISR
+      OLD: cmp r1, #0x32; it hs; cmphs r0, #0; itt eq; strbeq r3, [r7, #1]; ldrbeq r0, [r5]
+      NEW: b.w #0x809d400; nop; nop; nop; nop
+  0x0801e188 (  4 B) | Key release -> STUB_KEY_RELEASE
+      OLD: cmp.w sl, #1
+      NEW: bl #0x809d440
+  0x08055d6e (  4 B) | Main loop -> STUB_MAIN_POLL
+      OLD: bl #0x80273d0
+      NEW: bl #0x809d4a0
+  0x0805e00a (  4 B) | TX screen init tail -> STUB_POPUP_INIT (V3 3-row UI)
+      OLD: ldr r0, [pc, #0x68]; strb r7, [r0]
+      NEW: bl #0x809dc00
+  0x0802c4da (  6 B) | TX BAR card short-click -> STUB_CARD_TAP
+      OLD: b #0x802c4e8; nop; nop
+      NEW: bl #0x809e290; b #0x802c4e8
+  0x08025776 (  4 B) | TX BAR slider SHORT_CLICKED -> STUB_SLIDER_CLICK
+      OLD: beq.w #0x8025cda
+      NEW: beq.w #0x809e2c0
+  0x08024e8c (  4 B) | TX BAR +/- button -> STUB_PM_RESET_TAP
+      OLD: strb.w ip, [r1, #0x1c]
+      NEW: bl #0x809e2f0
