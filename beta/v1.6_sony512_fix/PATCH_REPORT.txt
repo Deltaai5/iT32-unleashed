@@ -1,0 +1,19 @@
+Godox iT32 V1.18 Beta Patch Report — v1.6 + Sony X5S 1/512 Reboot Fix
+==============================================================================
+Base firmware:        releases/v1.6/iT32_V1.18.bin (Body MD5: d11f3abfa19bf932bc287b11da7344d3)
+Output firmware:      beta/v1.6_sony512_fix/iT32_V1.18.bin (921640 bytes)
+New Body MD5:         c610801449084a9abe948de0e1b0e9f4
+New Full MD5:         58b9eedd540621a69fbd021acbdbfde2
+Byte diffs vs v1.6:   18 bytes (all inside X5S 0x0C1000..0x0CAFFF)
+Byte diffs vs stock:  5813 bytes
+X5S 32-bit byte-sum:  0x003930b5 -> 0x003928ee (auto-updates X5S on first dock)
+
+--- Patch Records (2 sites, Cortex-M0+ / ARMv6-M, identical to verified v1.5 fix) ---
+1) [X5S] VA 0x0800a264 (file 0x0c9264, 4B): [f8f738f8 -> 01f084fd] bl #0x80022d8 => bl #0x800bd70
+2) [X5S] VA 0x0800bd70 (file 0x0cad70, 14B): [0xFF*14 -> 08b5502800d95020f6f7aefa08bd] push {r3, lr}; cmp r0, #0x50; bls #0x800bd78; movs r0, #0x50; bl #0x80022d8; pop {r3, pc}
+
+Safety & Scope Guarantees:
+  - iT32 main app (0x000000..0x09FFFF): 100% identical to verified releases/v1.6
+  - X5N / X5O / X5F / X5C / X5L / X5C2: 100% identical to verified releases/v1.6
+  - X5S image: 100% identical to Sony-verified beta/v1.5_sony512_fix
+  - Real iT32 1/512 IGBT firing & 2.4G RF output remain 100% intact
