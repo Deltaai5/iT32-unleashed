@@ -1,0 +1,90 @@
+Godox iT32 V1.18 Beta Firmware Report — v1.6 (Remote Zoom Picker + Global TX TCM)
+==============================================================================
+Base release : releases/v1.5/iT32_V1.18.bin (Body MD5 f1688878bef505be2722616f52a9c069)
+Output file  : beta/v1.6_zoom_tcm/iT32_V1.18.bin
+Body MD5     : d11f3abfa19bf932bc287b11da7344d3
+Full MD5     : bd84169bd1a1d4b97370675f8e22e574
+Diff vs orig : 5795 body bytes
+Diff vs v1.5 : +2660 body bytes (0 B in X5 sub-firmwares)
+Custom font  : VA 0x0809e490 (516 B, '变'+'焦' 4bpp, fallback=0x0806FFD0)
+SRAM v1.6    : 0x2001feb8..0x2001ff08 (cleared to 0x2001ff20)
+
+Patch Records (37 total):
+------------------------------------------------------------------------------
+0x0809d11c (file 0x09111c,    4B) | [V16] Boot zero-clear end 0x2001FF00 -> 0x2001FF20 (covers v1.6 SRAM)
+    OLD: .word 0x2001ff00
+    NEW: .word 0x2001ff20
+0x0809e400 (file 0x092400,    7B) | [V16] Str '变焦'
+    OLD: <0xFF>
+    NEW: <data 7B>
+0x0809e408 (file 0x092408,    5B) | [V16] Str 'Zoom'
+    OLD: <0xFF>
+    NEW: <data 5B>
+0x0809e410 (file 0x092410,   10B) | [V16] Str '%c 变焦'
+    OLD: <0xFF>
+    NEW: <data 10B>
+0x0809e41c (file 0x09241c,    8B) | [V16] Str '%c Zoom'
+    OLD: <0xFF>
+    NEW: <data 8B>
+0x0809e424 (file 0x092424,   10B) | [V16] 0.3-stop snap LUT
+    OLD: <0xFF>
+    NEW: <data 10B>
+0x0809e430 (file 0x092430,   88B) | [V16] 11x8B Zoom option strings
+0x0809e490 (file 0x092490,  516B) | [V16] Custom 4bpp lv_font_t ('变','焦' + fallback 0x0806FFD0)
+0x0809e740 (file 0x092740,  248B) | [V16] STUB_ZOOM_INIT_TAIL (Row 3 btn only)
+0x0809f180 (file 0x093180,  572B) | [V16] HELPER_ZOOM_BUILD_OVERLAY (lazy build)
+0x0809ea80 (file 0x092a80,  164B) | [V16] HELPER_POPUP_SYNC_ZOOM
+0x0809eb30 (file 0x092b30,   12B) | [V16] HELPER_POPUP_SYNC_ALL
+    OLD: <0xFF>
+    NEW: push {r4, lr}; bl #0x809dea0; bl #0x809ea80; pop {r4, pc}
+0x0809eb50 (file 0x092b50,   96B) | [V16] HELPER_ZOOM_SYNC_HL
+0x0809ebd0 (file 0x092bd0,  152B) | [V16] HELPER_ZOOM_OPEN
+0x0809ec80 (file 0x092c80,   56B) | [V16] HELPER_ZOOM_HIDE
+0x0809ecd0 (file 0x092cd0,   28B) | [V16] STUB_MENU_CLOSE_V16
+0x0809ed00 (file 0x092d00,   28B) | [V16] STUB_POPUP_HIDE_TAIL
+0x0809ed30 (file 0x092d30,   16B) | [V16] CB_ZOOM_BTN_CLICK
+    OLD: <0xFF>
+    NEW: push {r4, lr}; bl #0x8047854; cmp r0, #4; bne #0x809ed3e; bl #0x809ebd0; pop {r4, pc}
+0x0809ed60 (file 0x092d60,   36B) | [V16] CB_ZOOM_BG
+0x0809eda0 (file 0x092da0,   16B) | [V16] CB_ZOOM_BACK
+    OLD: <0xFF>
+    NEW: push {r4, lr}; bl #0x8047854; cmp r0, #4; bne #0x809edae; bl #0x809ec80; pop {r4, pc}
+0x0809edd0 (file 0x092dd0,  108B) | [V16] CB_ZOOM_OPT
+0x0809ee80 (file 0x092e80,   88B) | [V16] STUB_RF_SYNC_ZOOM
+0x0809ef00 (file 0x092f00,  124B) | [V16] STUB_TCM_CAPTURE_RF
+0x0809efb0 (file 0x092fb0,  104B) | [V16] STUB_TCM_CAPTURE_LOCAL
+0x0809f040 (file 0x093040,  132B) | [V16] STUB_TCM_ON_MODE_SWITCH
+0x0809f100 (file 0x093100,   76B) | [V16] STUB_POLL_V16_TAIL (deferred lv_obj_del)
+0x0809de2a (file 0x091e2a,    4B) | [V16] Hook v1.5 STUB_POPUP_INIT tail -> create Row 3 Zoom btn only (lazy overlay)
+    OLD: add sp, #0x14; pop {r4, r5, r6, r7, pc}
+    NEW: b.w #0x809e740
+0x0809dffc (file 0x091ffc,    4B) | [V16] Hook v1.5 HELPER_POPUP_OPEN -> sync switch/slider + Row 3 Zoom btn
+    OLD: bl #0x809dea0
+    NEW: bl #0x809eb30
+0x0809d4c2 (file 0x0914c2,    4B) | [V16] Hook v1.5 STUB_MAIN_POLL MENU close -> close Zoom overlay first
+    OLD: bl #0x809e040
+    NEW: bl #0x809ecd0
+0x0809d4b0 (file 0x0914b0,    4B) | [V16] Hook v1.5 STUB_MAIN_POLL fast exit -> deferred lv_obj_del(zoom_bg)
+    OLD: b.w #0x80273d0
+    NEW: b.w #0x809f100
+0x0809d4d8 (file 0x0914d8,    4B) | [V16] Hook v1.5 STUB_MAIN_POLL slow exit -> deferred lv_obj_del(zoom_bg)
+    OLD: b.w #0x80273d0
+    NEW: b.w #0x809f100
+0x0809e05e (file 0x09205e,    4B) | [V16] Hook v1.5 HELPER_POPUP_HIDE -> also hide Zoom overlay if open
+    OLD: bl #0x804b792
+    NEW: bl #0x809ed00
+0x08019048 (file 0x00d048,   12B) | [V16] Hook stock 0x08019048 -> per-group 0xB2 Zoom sync (skip '--' groups!)
+    OLD: ldr r0, [pc, #0x40]; movs r1, #0xb2; ldrb r2, [r0]; movs r0, #0x50; bl #0x8022dbc
+    NEW: bl #0x809ee80; nop; nop; nop; nop
+0x08029c1e (file 0x01dc1e,    4B) | [V16] Hook TX per-group 0xB9 RF send -> capture metered TTL power
+    OLD: bl #0x8022dbc
+    NEW: bl #0x809ef00
+0x08018a4e (file 0x00ca4e,    4B) | [V16] Hook local flash shared exit -> capture Non-Canon BAR 0 M-group TTL
+    OLD: b.w #0x801f190
+    NEW: b.w #0x809efb0
+0x0802c5d4 (file 0x0205d4,    4B) | [V16] Hook Card Long-Press mode store -> apply TX TCM on TTL->M
+    OLD: strb.w r1, [ip, r0]
+    NEW: bl #0x809f040
+0x08025d6c (file 0x019d6c,    4B) | [V16] Hook Slider Long-Press mode store -> apply TX TCM on TTL->M
+    OLD: strb.w r1, [ip, r0]
+    NEW: bl #0x809f040
