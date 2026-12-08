@@ -1,0 +1,13 @@
+Godox iT32 V1.18 Beta Patch Report — v1.6_sony512_fix_step5
+================================================================
+Base Firmware : beta/v1.6_sony512_fix/iT32_V1.18.bin
+Base Body MD5 : c610801449084a9abe948de0e1b0e9f4
+Out Firmware  : beta/v1.6_sony512_fix_step5\iT32_V1.18.bin
+Out Body MD5  : cff71cc10cc813808f087018e0afb696
+Out Full MD5  : c47db3e4ab8eef8d431751dfbb54fdd8
+
+Change Summary:
+  - VA 0x08099252 (file 0x091252): 0329 (cmp r1, #3) -> 0529 (cmp r1, #5)
+  - 1/1 wheel-UP consecutive clicks to toggle 0.1/0.3 EV step: 3 -> 5
+  - Body diff: strictly 1 byte (0x091252) + 16-byte Body MD5 footer
+  - X5S Sony 1/512 fix & all v1.6 features: 100% bit-for-bit unchanged
