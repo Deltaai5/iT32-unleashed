@@ -605,8 +605,8 @@ def build_helper_sync_grp_label() -> tuple[bytes, int]:
     a.mov(0, 6)
     a.bl(FN_LV_OBJ_ALIGN_TO)
 
-    # Restore color_dot[grp] to stock (LV_ALIGN_BOTTOM_LEFT=4, x=13, y=-12)
-    a.movs(2, 13)     # x_ofs = 13
+    # Restore color_dot[grp] to default y=-12 while keeping dead-center x=16
+    a.movs(2, 16)     # x_ofs = 16
     a.mvn_imm(7, 11)  # r7 = -12
 
     a.label("align_dot")

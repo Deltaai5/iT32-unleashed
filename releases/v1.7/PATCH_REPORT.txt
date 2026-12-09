@@ -2,8 +2,8 @@ Godox iT32 V1.18 — Beta v1.7 (P0: TX Group Letter Chinese Alias 4x3 Picker)
 ==============================================================================
 Base     : releases/v1.6.1/iT32_V1.18.bin (Body MD5: cff71cc10cc813808f087018e0afb696)
 Output   : beta/v1.7_grp_alias/iT32_V1.18.bin
-Body MD5 : 394633947cc307c2f57a798b12581adf
-Full MD5 : c5496763e3a746233ecaf879f7aa11a1
+Body MD5 : 173cad985183d95ea19ba5adf21d268c
+Full MD5 : f15a4e10855211d5b5406ab1d07fdebe
 Diff vs v1.6.1: +5744 B (X5 sub-firmwares: 0 B)
 Diff vs stock : 11549 B
 
