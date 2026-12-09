@@ -1,0 +1,30 @@
+Godox iT32 V1.18 — Beta v1.7 (P0: TX Group Letter Chinese Alias 4x3 Picker)
+==============================================================================
+Base     : releases/v1.6.1/iT32_V1.18.bin (Body MD5: cff71cc10cc813808f087018e0afb696)
+Output   : beta/v1.7_grp_alias/iT32_V1.18.bin
+Body MD5 : 394633947cc307c2f57a798b12581adf
+Full MD5 : c5496763e3a746233ecaf879f7aa11a1
+Diff vs v1.6.1: +5744 B (X5 sub-firmwares: 0 B)
+Diff vs stock : 11549 B
+
+Patch Log:
+  [DATA] 0x0809F400 (  10 B): Title format '%c 灯位'
+  [DATA] 0x0809F40C (   3 B): Default letter format '%c'
+  [DATA] 0x0809F410 (  96 B): 12x8B popup option strings
+  [DATA] 0x0809F470 (  96 B): 12x8B vertical main-screen strings
+  [DATA] 0x0809F500 (5292 B): FONT_ALIAS_CN (22 CN glyphs, 4bpp, fallback=0x0806FFD0)
+  [DATA] 0x080A0C00 ( 252 B): HELPER_SYNC_GRP_LABEL (code=222B, total=252B)
+  [DATA] 0x080A0D40 (  72 B): HELPER_ALIAS_SYNC_HL (code=60B, total=72B)
+  [DATA] 0x080A0DC0 ( 648 B): HELPER_ALIAS_BUILD (code=602B, total=648B)
+  [DATA] 0x080A1100 ( 100 B): HELPER_ALIAS_OPEN (code=88B, total=100B)
+  [DATA] 0x080A11C0 (  44 B): HELPER_ALIAS_HIDE (code=38B, total=44B)
+  [DATA] 0x080A1210 (  64 B): CB_LEFT_BTN_ALIAS (code=60B, total=64B)
+  [DATA] 0x080A1280 (  36 B): CB_ALIAS_BG (code=36B, total=36B)
+  [DATA] 0x080A12C0 (  16 B): CB_ALIAS_BACK (code=16B, total=16B)
+  [DATA] 0x080A12F0 (  72 B): CB_ALIAS_OPT (code=66B, total=72B)
+  [DATA] 0x080A13A0 (  76 B): STUB_POLL_V17_TAIL (code=66B, total=76B)
+  [HOOK] 0x0809D11C ( 4 B): 20ff0120 -> 58ff0120 | Extend boot-clear SRAM end to 0x2001FF58
+  [HOOK] 0x080252BC ( 8 B): 99f80000012856d0 -> 20467bf09ffc10e0 | Hook BAR label init -> HELPER_SYNC_GRP_LABEL(r4)
+  [HOOK] 0x0805E064 ( 4 B): 51c80208 -> 11120a08 | Hook left_btn[0..4] callback -> CB_LEFT_BTN_ALIAS
+  [HOOK] 0x0809F108 ( 4 B): 08f46289 -> 02f04a81 | Chain V16 poll fast-exit -> STUB_POLL_V17_TAIL
+  [HOOK] 0x0809F13E ( 4 B): 88f747b9 -> 02f02fb9 | Chain V16 poll slow-exit -> STUB_POLL_V17_TAIL
