@@ -2,12 +2,13 @@ Godox iT32 V1.18 Beta v1.9.1 — Plain Modeling Lamp & Min Power Popup Titles
 ============================================================================
 Base:     releases/v1.9/iT32_V1.18.bin (Body MD5: 1847cb227d2bf5bce36724b13a9dc4c7)
 Output:   beta/v1.9.1_modlamp_title/iT32_V1.18.bin
-Body MD5: 0238f8736c179e9fa0e29e4309f96c93
-Full MD5: 2c3559c78baf0ca459de2703c922a17d
+Body MD5: c6ad5a755e36feaaecb765eae7bdf7d9
+Full MD5: 076769063d206d59a263041069512349
 Changes:
   - 0x0809DBD0 (CN fmt):   "%c 造型灯"   -> "造型灯"
   - 0x0809DBE0 (EN fmt):   "%c Model"    -> "Model"
   - 0x080A4414 (MINP fmt): "%c 最低功率" -> "最低功率"
-Delta vs v1.9: 38 B changed inside 0x0809DBD0..0x0809DBEB and 0x080A4414..0x080A4423
-Delta vs orig: 26165 B
+  - FONT_PRESET_20 gid=7 ('预'): 18x19 ofs=(1,-4) adv=20 -> 21x20 ofs=(0,-2) adv=22 (bmp @ 0x080A5A1C, 210 B)
+Delta vs v1.9: 216 B changed
+Delta vs orig: 26337 B
 X5 sub-fw delta vs v1.9: 0 B

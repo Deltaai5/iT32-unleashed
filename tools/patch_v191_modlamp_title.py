@@ -13,8 +13,10 @@ Godox iT32 V1.18 Beta Patcher — v1.9.1 (Remove Group Letter from Modeling Lamp
       displays plain "造型灯" / "Model" / "最低功率" regardless of brand/group index.
 """
 
+import ctypes
 import hashlib
 import os
+import struct
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 SRC_ORIG_BIN = os.path.join(ROOT, "iT32_V1.18.bin")
@@ -43,6 +45,62 @@ VA_STR_MINP_CN = 0x080A4414
 OLD_MINP = b"%c \xe6\x9c\x80\xe4\xbd\x8e\xe5\x8a\x9f\xe7\x8e\x87\x00"  # 16 B
 NEW_MINP = b"\xe6\x9c\x80\xe4\xbd\x8e\xe5\x8a\x9f\xe7\x8e\x87\x00\xff\xff\xff"  # 16 B
 
+VA_FONT_PRESET_20 = 0x080A5480
+VA_STUB_V19_EEPROM_PACK = 0x080A5B00
+VA_NEW_YU_BMP = 0x080A5A1C  # inside free 0xFF tail of FONT_PRESET_20 (before 0x080A5B00)
+
+
+def render_yu_22px_4bpp() -> tuple[int, int, bytes]:
+    """Rasterize '预' with Windows GDI Microsoft YaHei px_height=22, weight=400 -> (bw, bh, 4bpp bytes)."""
+    gdi32 = ctypes.windll.gdi32
+    user32 = ctypes.windll.user32
+
+    class FIXED(ctypes.Structure):
+        _fields_ = [("fract", ctypes.c_ushort), ("value", ctypes.c_short)]
+
+    class MAT2(ctypes.Structure):
+        _fields_ = [("eM11", FIXED), ("eM12", FIXED), ("eM21", FIXED), ("eM22", FIXED)]
+
+    class POINT(ctypes.Structure):
+        _fields_ = [("x", ctypes.c_long), ("y", ctypes.c_long)]
+
+    class GLYPHMETRICS(ctypes.Structure):
+        _fields_ = [
+            ("gmBlackBoxX", ctypes.c_uint),
+            ("gmBlackBoxY", ctypes.c_uint),
+            ("gmptGlyphOrigin", POINT),
+            ("gmCellIncX", ctypes.c_short),
+            ("gmCellIncY", ctypes.c_short),
+        ]
+
+    hdc = user32.GetDC(0)
+    memdc = gdi32.CreateCompatibleDC(hdc)
+    hfont = gdi32.CreateFontW(-22, 0, 0, 0, 400, 0, 0, 0, 134, 0, 0, 4, 0, "Microsoft YaHei")
+    oldf = gdi32.SelectObject(memdc, hfont)
+    mat = MAT2(FIXED(0, 1), FIXED(0, 0), FIXED(0, 0), FIXED(0, 1))
+    gm = GLYPHMETRICS()
+    sz = gdi32.GetGlyphOutlineW(memdc, ord("预"), 6, ctypes.byref(gm), 0, None, ctypes.byref(mat))
+    assert sz > 0
+    raw_buf = ctypes.create_string_buffer(sz)
+    gdi32.GetGlyphOutlineW(memdc, ord("预"), 6, ctypes.byref(gm), sz, raw_buf, ctypes.byref(mat))
+    bw, bh = int(gm.gmBlackBoxX), int(gm.gmBlackBoxY)
+    stride = (bw + 3) & ~3
+    pixels = []
+    for y in range(bh):
+        for x in range(bw):
+            v = raw_buf.raw[y * stride + x]
+            pixels.append(min(15, (v * 15 + 32) // 64))
+    if len(pixels) & 1:
+        pixels.append(0)
+    packed = bytearray()
+    for i in range(0, len(pixels), 2):
+        packed.append((pixels[i] << 4) | pixels[i + 1])
+    gdi32.SelectObject(memdc, oldf)
+    gdi32.DeleteObject(hfont)
+    gdi32.DeleteDC(memdc)
+    user32.ReleaseDC(0, hdc)
+    return bw, bh, bytes(packed)
+
 
 def main():
     with open(SRC_ORIG_BIN, "rb") as f:
@@ -70,6 +128,25 @@ def main():
     assert bytes(out[off_minp:off_minp + len(OLD_MINP)]) == OLD_MINP, f"Unexpected MINP string: {out[off_minp:off_minp+len(OLD_MINP)]!r}"
     out[off_minp:off_minp + len(NEW_MINP)] = NEW_MINP
 
+    # Align '预' glyph (gid=7 in FONT_PRESET_20 @ 0x080A5480) to match stock '设' (22x20, ofs_y=-2, adv=22)
+    yu_bw, yu_bh, yu_bmp = render_yu_22px_4bpp()
+    assert yu_bw == 21 and yu_bh == 20 and len(yu_bmp) == 210, f"Unexpected '预' metrics: {yu_bw}x{yu_bh}, {len(yu_bmp)} B"
+    assert VA_NEW_YU_BMP + len(yu_bmp) <= VA_STUB_V19_EEPROM_PACK
+    new_yu_off = VA_NEW_YU_BMP - FLASH_BASE
+    assert all(b == 0xFF for b in out[new_yu_off:new_yu_off + len(yu_bmp)]), "New '预' bmp region not 0xFF!"
+    out[new_yu_off:new_yu_off + len(yu_bmp)] = yu_bmp
+
+    dsc_va = struct.unpack_from("<I", out, VA_FONT_PRESET_20 - FLASH_BASE + 16)[0]
+    va_bmp, va_gdsc = struct.unpack_from("<II", out, dsc_va - FLASH_BASE)
+    gdsc_yu_off = (va_gdsc - FLASH_BASE) + 7 * 16  # gid=7 ('预')
+    old_bi, old_adv, old_bw, old_bh, old_ox, old_oy = struct.unpack_from("<IIHHhh", out, gdsc_yu_off)
+    assert (old_bw, old_bh, old_ox, old_oy) == (18, 19, 1, -4), (
+        f"Unexpected original '预' dsc: {(old_bw, old_bh, old_ox, old_oy)}"
+    )
+    new_bi = VA_NEW_YU_BMP - va_bmp
+    # Match stock '设' (0x0806FFD0): box=22x20, ofs=(0,-2), adv=22.0, y=[-2,18]
+    struct.pack_into("<IIHHhh", out, gdsc_yu_off, new_bi, 22 * 16, yu_bw, yu_bh, 0, -2)
+
     # Recompute 16-byte Body MD5 trailer at 0x0E1000..0x0E100F
     body_md5 = hashlib.md5(out[:BODY_SIZE]).digest()
     out[BODY_SIZE:BODY_SIZE + 16] = body_md5
@@ -78,7 +155,10 @@ def main():
     # Verify diffs
     changed_offsets = [i for i in range(BODY_SIZE) if v19[i] != out[i]]
     assert all(
-        (off_cn <= i < off_en + len(NEW_EN)) or (off_minp <= i < off_minp + len(NEW_MINP))
+        (off_cn <= i < off_en + len(NEW_EN))
+        or (off_minp <= i < off_minp + len(NEW_MINP))
+        or (gdsc_yu_off <= i < gdsc_yu_off + 16)
+        or (new_yu_off <= i < new_yu_off + len(yu_bmp))
         for i in changed_offsets
     ), f"Unexpected diff offsets: {changed_offsets}"
     x5_diff = sum(1 for a, b in zip(v19[0x0A0000:BODY_SIZE], out[0x0A0000:BODY_SIZE]) if a != b)
@@ -105,7 +185,8 @@ def main():
         f"  - 0x0809DBD0 (CN fmt):   \"%c 造型灯\"   -> \"造型灯\"\n"
         f"  - 0x0809DBE0 (EN fmt):   \"%c Model\"    -> \"Model\"\n"
         f"  - 0x080A4414 (MINP fmt): \"%c 最低功率\" -> \"最低功率\"\n"
-        f"Delta vs v1.9: {len(changed_offsets)} B changed inside 0x0809DBD0..0x0809DBEB and 0x080A4414..0x080A4423\n"
+        f"  - FONT_PRESET_20 gid=7 ('预'): 18x19 ofs=(1,-4) adv=20 -> 21x20 ofs=(0,-2) adv=22 (bmp @ 0x{VA_NEW_YU_BMP:08X}, {len(yu_bmp)} B)\n"
+        f"Delta vs v1.9: {len(changed_offsets)} B changed\n"
         f"Delta vs orig: {diff_vs_orig} B\n"
         f"X5 sub-fw delta vs v1.9: {x5_diff} B\n"
     )
