@@ -1,0 +1,118 @@
+#!/usr/bin/env python3
+"""
+Godox iT32 V1.18 Beta Patcher — v1.9.1 (Remove Group Letter from Modeling Lamp & Min Power Popup Titles):
+  Builds cleanly on top of verified read-only `releases/v1.9/iT32_V1.18.bin`
+  and outputs ONLY to `beta/v1.9.1_modlamp_title/iT32_V1.18.bin`.
+
+  Change:
+    - VA_STR_FMT_CN   (0x0809DBD0, 16 B): "%c 造型灯\0"   -> "造型灯\0"   (0xFF padded)
+    - VA_STR_FMT_EN   (0x0809DBE0, 12 B): "%c Model\0"    -> "Model\0"    (0xFF padded)
+    - VA_STR_MINP_CN  (0x080A4414, 16 B): "%c 最低功率\0" -> "最低功率\0" (0xFF padded)
+    - 0 B code changes, 0 B X5 sub-firmware changes, 0 B SRAM changes.
+    - When `lv_label_set_text_fmt(lbl, fmt, ch)` is called without `%c `, it simply
+      displays plain "造型灯" / "Model" / "最低功率" regardless of brand/group index.
+"""
+
+import hashlib
+import os
+
+ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
+SRC_ORIG_BIN = os.path.join(ROOT, "iT32_V1.18.bin")
+SRC_V19_BIN = os.path.join(ROOT, "releases", "v1.9", "iT32_V1.18.bin")
+OUT_DIR = os.path.join(ROOT, "beta", "v1.9.1_modlamp_title")
+OUT_BIN = os.path.join(OUT_DIR, "iT32_V1.18.bin")
+REPORT_PATH = os.path.join(OUT_DIR, "PATCH_REPORT.txt")
+
+ORIG_BODY_MD5 = "fb7063e25ebc0803b3a3d6edc4afcdf6"
+V19_BODY_MD5 = "1847cb227d2bf5bce36724b13a9dc4c7"
+V19_FULL_MD5 = "e44c8ab0538dd6319f7bc5b49d472e42"
+
+FLASH_BASE = 0x0800C000
+BODY_SIZE = 0x0E1000
+TOTAL_SIZE = 921640
+
+VA_STR_FMT_CN = 0x0809DBD0
+OLD_CN = b"%c \xe9\x80\xa0\xe5\x9e\x8b\xe7\x81\xaf\x00\xff\xff\xff"  # 16 B
+NEW_CN = b"\xe9\x80\xa0\xe5\x9e\x8b\xe7\x81\xaf\x00\xff\xff\xff\xff\xff\xff"  # 16 B
+
+VA_STR_FMT_EN = 0x0809DBE0
+OLD_EN = b"%c Model\x00\xff\xff\xff"  # 12 B
+NEW_EN = b"Model\x00\xff\xff\xff\xff\xff\xff"  # 12 B
+
+VA_STR_MINP_CN = 0x080A4414
+OLD_MINP = b"%c \xe6\x9c\x80\xe4\xbd\x8e\xe5\x8a\x9f\xe7\x8e\x87\x00"  # 16 B
+NEW_MINP = b"\xe6\x9c\x80\xe4\xbd\x8e\xe5\x8a\x9f\xe7\x8e\x87\x00\xff\xff\xff"  # 16 B
+
+
+def main():
+    with open(SRC_ORIG_BIN, "rb") as f:
+        orig = f.read()
+    assert len(orig) == TOTAL_SIZE
+    assert hashlib.md5(orig[:BODY_SIZE]).hexdigest() == ORIG_BODY_MD5
+
+    with open(SRC_V19_BIN, "rb") as f:
+        v19 = f.read()
+    assert len(v19) == TOTAL_SIZE
+    assert hashlib.md5(v19[:BODY_SIZE]).hexdigest() == V19_BODY_MD5
+    assert hashlib.md5(v19).hexdigest() == V19_FULL_MD5
+
+    out = bytearray(v19)
+
+    off_cn = VA_STR_FMT_CN - FLASH_BASE
+    assert bytes(out[off_cn:off_cn + len(OLD_CN)]) == OLD_CN, f"Unexpected CN string: {out[off_cn:off_cn+len(OLD_CN)]!r}"
+    out[off_cn:off_cn + len(NEW_CN)] = NEW_CN
+
+    off_en = VA_STR_FMT_EN - FLASH_BASE
+    assert bytes(out[off_en:off_en + len(OLD_EN)]) == OLD_EN, f"Unexpected EN string: {out[off_en:off_en+len(OLD_EN)]!r}"
+    out[off_en:off_en + len(NEW_EN)] = NEW_EN
+
+    off_minp = VA_STR_MINP_CN - FLASH_BASE
+    assert bytes(out[off_minp:off_minp + len(OLD_MINP)]) == OLD_MINP, f"Unexpected MINP string: {out[off_minp:off_minp+len(OLD_MINP)]!r}"
+    out[off_minp:off_minp + len(NEW_MINP)] = NEW_MINP
+
+    # Recompute 16-byte Body MD5 trailer at 0x0E1000..0x0E100F
+    body_md5 = hashlib.md5(out[:BODY_SIZE]).digest()
+    out[BODY_SIZE:BODY_SIZE + 16] = body_md5
+    full_md5 = hashlib.md5(out).hexdigest()
+
+    # Verify diffs
+    changed_offsets = [i for i in range(BODY_SIZE) if v19[i] != out[i]]
+    assert all(
+        (off_cn <= i < off_en + len(NEW_EN)) or (off_minp <= i < off_minp + len(NEW_MINP))
+        for i in changed_offsets
+    ), f"Unexpected diff offsets: {changed_offsets}"
+    x5_diff = sum(1 for a, b in zip(v19[0x0A0000:BODY_SIZE], out[0x0A0000:BODY_SIZE]) if a != b)
+    assert x5_diff == 0, f"X5 sub-firmwares unexpectedly modified ({x5_diff} B)!"
+
+    # Verify trailing strings untouched (VAL/ICON/EMPTY)
+    assert bytes(out[0x0809DBEC - FLASH_BASE:0x0809DBF0 - FLASH_BASE]) == b"%d\x00\xff"
+    assert bytes(out[0x0809DBF0 - FLASH_BASE:0x0809DBF8 - FLASH_BASE]) == b"\xee\x9a\x92\x00\xff\xff\xff\xff"
+    assert bytes(out[0x0809DBF8 - FLASH_BASE:0x0809DC00 - FLASH_BASE]) == b"\x00\xff\xff\xff\xff\xff\xff\xff"
+
+    os.makedirs(OUT_DIR, exist_ok=True)
+    with open(OUT_BIN, "wb") as f:
+        f.write(out)
+
+    diff_vs_orig = sum(1 for a, b in zip(orig[:BODY_SIZE], out[:BODY_SIZE]) if a != b)
+    report = (
+        f"Godox iT32 V1.18 Beta v1.9.1 — Plain Modeling Lamp & Min Power Popup Titles\n"
+        f"============================================================================\n"
+        f"Base:     releases/v1.9/iT32_V1.18.bin (Body MD5: {V19_BODY_MD5})\n"
+        f"Output:   beta/v1.9.1_modlamp_title/iT32_V1.18.bin\n"
+        f"Body MD5: {body_md5.hex()}\n"
+        f"Full MD5: {full_md5}\n"
+        f"Changes:\n"
+        f"  - 0x0809DBD0 (CN fmt):   \"%c 造型灯\"   -> \"造型灯\"\n"
+        f"  - 0x0809DBE0 (EN fmt):   \"%c Model\"    -> \"Model\"\n"
+        f"  - 0x080A4414 (MINP fmt): \"%c 最低功率\" -> \"最低功率\"\n"
+        f"Delta vs v1.9: {len(changed_offsets)} B changed inside 0x0809DBD0..0x0809DBEB and 0x080A4414..0x080A4423\n"
+        f"Delta vs orig: {diff_vs_orig} B\n"
+        f"X5 sub-fw delta vs v1.9: {x5_diff} B\n"
+    )
+    with open(REPORT_PATH, "w", encoding="utf-8") as f:
+        f.write(report)
+    print(report)
+
+
+if __name__ == "__main__":
+    main()
