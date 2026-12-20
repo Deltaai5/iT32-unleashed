@@ -59,7 +59,9 @@ it32/
 │   ├── v1.6/                      # 1/512 + 5 组 + 0.1 步长 + 佳能后帘 + 造型灯 + 第 3 行远程变焦 + TX 全局 TCM
 │   ├── v1.6.1/                    # 【推荐稳定版】v1.6 + 索尼 X5S 1/512 重启修复 + 0.1/0.3 步长切换改为 5 格防误触
 │   ├── v1.7/                      # v1.6.1 + TX 组别字母长按切换竖排汉字别名
-│   └── v1.8/                      # v1.7 + 上划全局控制台抽屉 + 光比锁 + 长按全体OFF + 每组最低功率 + 全掉电记忆
+│   ├── v1.8/                      # v1.7 + 上划全局控制台抽屉 + 光比锁 + 长按全体OFF + 每组最低功率 + 全掉电记忆
+│   ├── v1.8.2/                    # v1.8 + TX 切屏 UI 错位修复 + P0-1 静态 SRAM/EEPROM 资源腾挪基线
+│   └── v1.9/                      # 【最新全功能正式版】v1.8.2 + 6 组全参数预设管理器 + TX 造型灯掉电记忆 + 下边缘触控修复
 ├── beta/                          # 新功能开发与测试版固件专用目录（严禁污染 releases/）
 │   └── README.md                  # Beta 开发目录使用规范与转正流程
 └── tools/
@@ -76,14 +78,24 @@ it32/
     ├── patch_512_5grp_step01_rear_modlamp_v3.py  # 构建 v1.5 (+ 造型灯三行弹窗/亮度滑块)
     ├── verify_512_5grp_step01_rear_modlamp_v3.py # v1.5 机器码验证（3 大套件）
     ├── patch_v16_zoom_tcm.py      # 构建 v1.6 (+ 远程变焦 + TX 全局 TCM)
-    └── verify_v16_zoom_tcm.py     # v1.6 机器码验证（5 大套件，含真实 64 KB CCM TLSF 压测）
+    ├── verify_v16_zoom_tcm.py     # v1.6 机器码验证（5 大套件，含真实 64 KB CCM TLSF 压测）
+    ├── patch_v16_sony512_fix.py / patch_v16_sony512_step5.py  # 构建 v1.6.1（索尼 X5S 修复 + 5 格防误触）
+    ├── verify_v16_sony512_fix.py  # v1.6.1 索尼 M0+ 机器码验证
+    ├── patch_v17_grp_alias.py     # 构建 v1.7 (+ TX 组别字母竖排汉字别名十二宫格)
+    ├── verify_v17_grp_alias.py    # v1.7 机器码与字库 ABI 验证（4 大套件）
+    ├── patch_v18_global_drawer.py # 构建 v1.8 (+ 上划全局控制台 + 光比锁 + 全体OFF + 每组最低功率)
+    ├── verify_v18_global_drawer.py# v1.8 机器码与 64 KB CCM 压测验证（6 大套件）
+    ├── patch_v181_ui_fix.py / verify_v181_ui_fix.py           # v1.8.1 TX 切屏 UI 错位修复与复现验证
+    ├── patch_v182_p0_infra.py / verify_v182_p0_infra.py       # v1.8.2 P0-1 SRAM/EEPROM 资源腾挪与验证
+    ├── patch_v19_preset.py        # 构建 v1.9 (+ 6 组全参数预设管理器 + 造型灯掉电记忆 + 下边缘触控修复)
+    └── verify_v19_preset.py       # v1.9 机器码与 64 KB CCM 压测验证（5 大套件）
 ```
 
 运行环境（Windows PowerShell）：
 ```powershell
-# 构建与验证最新全功能稳定版 v1.6（1/512 + 5 组 + 0.1 步长 + 佳能后帘 + 造型灯 + 远程变焦 + TX 全局 TCM）
-.venv\Scripts\python.exe tools\patch_v16_zoom_tcm.py
-.venv\Scripts\python.exe tools\verify_v16_zoom_tcm.py
+# 构建与验证最新全功能稳定版 v1.9（含 6 组全参数预设、造型灯掉电记忆与下边缘触控修复）
+.venv\Scripts\python.exe tools\patch_v19_preset.py
+.venv\Scripts\python.exe tools\verify_v19_preset.py
 ```
 
 ---
