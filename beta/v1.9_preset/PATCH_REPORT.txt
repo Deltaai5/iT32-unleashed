@@ -1,0 +1,11 @@
+Godox iT32 V1.18 Beta v1.9 — 6-Preset Manager + TX Modlamp Persistence + Bottom-Edge Touch Fix
+==============================================================================================
+Base:     releases/v1.8.2/iT32_V1.18.bin (Body MD5: 84e11959a67dd89102bc5de089573a3e)
+Output:   beta/v1.9_preset/iT32_V1.18.bin
+Body MD5: 1847cb227d2bf5bce36724b13a9dc4c7
+Full MD5: e44c8ab0538dd6319f7bc5b49d472e42
+Delta vs v1.8.2: +4463 B (incl. 7-glyph 4bpp font 1436 B)
+Delta vs orig:   26174 B
+X5 sub-fw diff:  0 B
+Boot SRAM clear ceiling: 0x2001FF78 (UNCHANGED)
+Free Flash remaining:    21760 B (21.25 KB, from 0x080A6B00)

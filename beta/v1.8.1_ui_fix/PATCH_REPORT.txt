@@ -1,0 +1,10 @@
+Godox iT32 V1.18 Beta v1.8.1 — TX UI Layout Corruption Fix
+==========================================================
+Base:     releases/v1.8/iT32_V1.18.bin (Body MD5: 512a5af969fca51978cf1e9b6c872fd9)
+Output:   beta/v1.8.1_ui_fix/iT32_V1.18.bin
+Body MD5: dee34bf829684816c231ba40f2825f13
+Full MD5: f361755b3e998be173e985db09790fc7
+Delta vs v1.8: +60 B (Hook 4 B @ 0x080250B0 + Stub 60 B @ 0x080A5200)
+Delta vs orig: 21404 B
+X5 sub-fw delta vs v1.8: 0 B
+Free Flash remaining: 28100 B
