@@ -2,6 +2,17 @@
 
 本目录专用于存放**正在开发、实验或尚未完成实机验收的测试版固件**，与根目录官方原版 `iT32_V1.18.bin` 及 `releases/` 中所有已验证稳定版严格物理隔离。
 
+## 当前活跃 Beta 测试版（未转正）
+
+以下 4 个阶段构建均为 **Beta 测试版**，尚未完成全部实机验收；日常拍摄请优先使用 `releases/v1.6.1` 或 `releases/v1.9.1`。
+
+| 目录 | 阶段 / 特性摘要 | Body MD5 | Full MD5 | 当前状态 |
+| :--- | :--- | :--- | :--- | :--- |
+| `v1.9.2_x5c_ttl_fix/` | **Stage 1**：佳能分体 TTL FEC 显示同步（`0xBB`）+ A 组 `OFF` 闪退修复 + 差分残余 FEC 实验补丁 | `554181ec613341bde5c292760f62d6a8` | `b858a83ea13ddaec92ce253fee4eba28` | **Beta**：同步与 A 组 OFF 正常；**佳能分体 TTL 亮度暴增仍未解决** |
+| `v2.0_solo_hold/` | **Stage 2**：可滚动三行抽屉 + 无损 `Solo / HOLD` + 零图层无卡顿变灰 + 滑块修复 + Pogo `0xB0` 半按快门守卫 | `a244faa3f6bb0bba74dc144c56df5a49` | `da13780aabb1aa0875870c1c73baa54d` | **Beta**：Pogo `0xB0` 修复仿真 4/4 PASS，待实机复测 |
+| `v2.0_solo_lock/` | **Stage 3**：三击 BAR 单组 `LOCK` + EEPROM bits `25..29` 持久化 + 强制解锁（含 Pogo `0xB0` 保护） | `b6ea1d46ace014708033ccc044a7774b` | `3302497ba6bc8f88460f2178358a1107` | **Beta**：仿真 3/3 PASS，待实机复测 |
+| `v2.0_full/` | **Stage 4**：抽屉右下角 `Undo/Redo` 全 6 参数快门快照 + 完整 TX 快门触发捕获（继承 Stage 1–3） | `f38f108fde782b861802b1e3e9d6cd75` | `f218dc2f87fe41f381d30385dbd3483e` | **Beta**：仿真 3/3 PASS，待实机复测（含 Stage 1 未解 TTL 亮度问题） |
+
 ## 使用规范
 
 1. **新功能开发输出位置**：

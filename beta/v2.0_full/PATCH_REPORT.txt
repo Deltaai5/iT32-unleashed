@@ -1,0 +1,27 @@
+Godox iT32 V1.18 Patch Report — Stage 4: v2.0_full
+Base: beta/v2.0_solo_lock/iT32_V1.18.bin (Body MD5: b6ea1d46ace014708033ccc044a7774b)
+  VA 0x080a9000 (   4B) STR_UNDO_GLYPH
+  VA 0x080a9004 (   4B) STR_REDO_GLYPH
+  VA 0x080a9008 (   5B) STR_UNDO_TXT
+  VA 0x080a9010 (   5B) STR_REDO_TXT
+  VA 0x080a9020 ( 660B) FONT_UNDO_ICON (U+E692 + mirrored U+E693)
+  VA 0x080a9300 (  72B) STUB_RF_D5_HOOK (HOLD gate + shutter_pending)
+  VA 0x080a9380 ( 144B) HELPER_UNDO_CAPTURE
+  VA 0x080a9480 ( 436B) HELPER_UNDO_RESTORE
+  VA 0x080a9780 ( 352B) HELPER_SYNC_UNDO_BTN
+  VA 0x080a9980 ( 204B) CB_UNDO_BTN
+  VA 0x080a9b80 ( 228B) STUB_POLL_FULL_TAIL
+  VA 0x080a9d80 (  16B) STUB_BAR_CLR_FULL
+  VA 0x080a9e00 (  64B) STUB_RF_HSS_HOOK (0x08030C38)
+  VA 0x080a9e40 (  64B) STUB_RF_D5_ALT_HOOK (0x08030CBC)
+  VA 0x080a9e80 ( 168B) HELPER_INIT_UNDO_SLOT (drawer Row 3 right)
+  VA 0x080a7b3e ( 4B) Drawer Row 3 right -> Undo/Redo slot: a4f7befa -> 02f09ff9
+  VA 0x080230f8 ( 4B) RF 0xD5 HOLD gate + shutter_pending (0x19/0x21/0x29): 85f024b8 -> 86f002b9
+  VA 0x08030c38 ( 6B) RF HSS fire HOLD gate + shutter_pending: 70b5f1f70bfc -> 79f0e2b800bf
+  VA 0x08030cbc ( 6B) RF D5 alt fire HOLD gate + shutter_pending: 70b501210620 -> 79f0c0b800bf
+  VA 0x080a855e ( 4B) POLL_LOCK exit1 -> POLL_FULL: 7ef737bf -> 01f00fbb
+  VA 0x080a8566 ( 4B) POLL_LOCK exit2 -> POLL_FULL: 7ef733bf -> 01f00bbb
+  VA 0x080a7d8e ( 4B) BAR_PRE_CLR_V20 -> clear UNDO_BTN: fdf737ba -> 01f0f7bf
+Diff vs v2.0_solo_lock: 2314 B | Diff vs stock: 34905 B
+Body MD5: f38f108fde782b861802b1e3e9d6cd75
+Full MD5: f218dc2f87fe41f381d30385dbd3483e

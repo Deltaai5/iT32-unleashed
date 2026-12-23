@@ -1,0 +1,22 @@
+Godox iT32 V1.18 Patch Report — Stage 1: v1.9.2 (X5C/X5C2 Detached TTL FEC Sync + Group A OFF Fix)
+Base: releases/v1.9.1/iT32_V1.18.bin (Body MD5: c6ad5a755e36feaaecb765eae7bdf7d9)
+  f:0x0c0ba0 ( 12B) [X5C] STUB_MODE_INV
+  f:0x0c0bc0 ( 48B) [X5C] STUB_TTL_SYNC
+  f:0x0bc240 ( 2B) [X5C] Keep Group A OFF (disable forced OFF->M): 03d0 -> c046
+  f:0x0bc76a ( 4B) [X5C] Loop 1 invalidate Loop 2 shadow on mode change: 285d3055 -> 04f019fa
+  f:0x0bc77e ( 4B) [X5C] Loop 2 sync TTL FEC via cmd 0xBB: 285d0128 -> 04f01ffa
+  f:0x0dc090 ( 12B) [X5C2] STUB_MODE_INV
+  f:0x0dc0b0 ( 48B) [X5C2] STUB_TTL_SYNC
+  f:0x0d736c ( 2B) [X5C2] Keep Group A OFF (disable forced OFF->M): 02d0 -> c046
+  f:0x0d788e ( 4B) [X5C2] Loop 1 invalidate Loop 2 shadow on mode change: 285d3055 -> 04f0fffb
+  f:0x0d78a2 ( 4B) [X5C2] Loop 2 sync TTL FEC via cmd 0xBB: 285d0128 -> 04f005fc
+  f:0x09ab00 ( 80B) [iT32] STUB_RX_CMD_BB (0xBB+0xB1)
+  f:0x09ab60 ( 19B) [iT32] CANON_FEC_TBL (19B)
+  f:0x09ab80 ( 64B) [iT32] STUB_RX_FEC_FIX (residual delta)
+  f:0x01a90a ( 4B) [iT32] Hook RX dispatcher 0x0802690A -> STUB_RX_CMD_BB: a1f1b000 -> 80f0f9f8
+  f:0x019ef4 ( 4B) [iT32] Hook RX Canon FEC apply 0x08025EF4 -> STUB_RX_FEC_FIX: e1b21828 -> 80f044be
+X5C  checksum: 0x00366ff7 -> 0x00364ccc
+X5C2 checksum: 0x003b2ab1 -> 0x003b0961
+Diff vs v1.9.1: 307 B | Diff vs stock: 26644 B
+Body MD5: 554181ec613341bde5c292760f62d6a8
+Full MD5: b858a83ea13ddaec92ce253fee4eba28

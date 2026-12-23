@@ -1,0 +1,26 @@
+Godox iT32 V1.18 Patch Report — Stage 3: v2.0_solo_lock (fixed)
+Base: beta/v2.0_solo_hold/iT32_V1.18.bin (Body MD5: a244faa3f6bb0bba74dc144c56df5a49)
+  VA 0x080a8200 (   8B) STR_LOCK
+  VA 0x080a8220 ( 184B) HELPER_SYNC_LOCK_BADGE
+  VA 0x080a8320 (  48B) HELPER_UNLOCK_ALL
+  VA 0x080a8380 ( 204B) HELPER_TAP_V20 (0x20000BDE, 400/320ms)
+  VA 0x080a84c0 (  40B) STUB_PM_RST_TAP_V20 (saves r0,r3)
+  VA 0x080a8500 ( 124B) STUB_POLL_LOCK_TAIL (320ms timeout)
+  VA 0x080a85a0 (  22B) STUB_BAR_INIT_LOCK
+  VA 0x0809e220 ( 4B) DOUBLE_TAP -> TAP_V20: 70b50446 -> 0af0aeb8
+  VA 0x0809e2f0 ( 4B) PM_RESET_TAP -> V20: 81f81cc0 -> 0af0e6b8
+  VA 0x080a7de6 ( 4B) POLL_V20 -> LOCK_TAIL: 7ff7f3ba -> 00f08bbb
+  VA 0x0802535a ( 4B) BAR_INIT -> sync LOCK badges: 7ff039ff -> 83f021f9
+  VA 0x080a85e0 (  52B) STUB_EEPROM_PACK_LOCK
+  VA 0x080a8640 (  44B) STUB_EEPROM_UNPK_LOCK
+  VA 0x080a5b3e ( 4B) EEPROM pack bits 25..29: fff78ffb -> 02f04ffd
+  VA 0x080a5b62 ( 4B) EEPROM unpack bits 25..29: fff7bdfb -> 02f06dfd
+  VA 0x080a86a0 (  76B) HELPER_IS_ADJ_BLOCKED_V3 (LOCK+Solo+HOLD)
+  VA 0x080a7f94 ( 6B) IS_SOLO_BLOCKED -> IS_ADJ_BLOCKED_V3: 06b4dff82c10 -> 00f084bb00bf
+  VA 0x080a8700 (  14B) STUB_ALL_OFF_UNLOCK
+  VA 0x080a8740 (  14B) STUB_APPLY_UNLOCK
+  VA 0x080a7e3c ( 4B) ALL OFF force-unlock: faf718bd -> 00f060bc
+  VA 0x080a7e54 ( 4B) Preset Apply force-unlock: 84f716bc -> 00f074bc
+Diff vs v2.0_solo_hold: 857 B | Diff vs stock: 32610 B
+Body MD5: b6ea1d46ace014708033ccc044a7774b
+Full MD5: 3302497ba6bc8f88460f2178358a1107

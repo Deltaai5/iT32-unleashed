@@ -1,0 +1,98 @@
+Godox iT32 V1.18 Patch Report — Stage 2: v2.0_solo_hold (fixed)
+Base: beta/v1.9.2_x5c_ttl_fix/iT32_V1.18.bin (Body MD5: 554181ec613341bde5c292760f62d6a8)
+  VA 0x080a6c00 (  84B) STR_SOLO_CANON
+  VA 0x080a6c54 (  84B) STR_SOLO_NONCANON
+  VA 0x080a6cc0 ( 596B) HELPER_PRESET_SYNC_V20
+  VA 0x080a6f20 ( 712B) HELPER_PRESET_BUILD_V20
+  VA 0x080a7200 ( 152B) CB_PRESET_ACT_V20
+  VA 0x080a5eac ( 4B) STUB_POLL_V19_TAIL -> SYNC_V20: 00f038f8 -> 00f008ff
+  VA 0x080a69aa ( 4B) CB_DRAWER_PRESET_OPEN -> BUILD_V20: fff709fc -> 00f0b9fa
+  VA 0x080a6a42 ( 4B) CB_PRESET_SLOT -> SYNC_V20: fff76dfa -> 00f03df9
+  VA 0x080a6a70 ( 4B) CB_PRESET_ACT -> ACT_V20: f8b50446 -> 00f0c6bb
+  VA 0x080a72c0 (   4B) HELPER_GET_EFF_MODE trampoline
+  VA 0x080a80f0 (  80B) HELPER_EFF_MODE_V2 (TX+base_grp)
+  VA 0x080a7300 ( 304B) HELPER_SYNC_SOLO_BTN (0x200000BC)
+  VA 0x080a7440 (  80B) HELPER_SYNC_SOLO_UI (zero-layer flat dim)
+  VA 0x080a817c ( 132B) HELPER_APPLY_CARD_DIM (0x56/0x20/0x21)
+  VA 0x080a7490 (   8B) STUB_BAR_REDRAW_TAIL
+  VA 0x080a74a0 (  72B) HELPER_SET_SOLO_STATE
+  VA 0x080a7500 (  40B) CB_DRAWER_SOLO
+  VA 0x080a7540 (1732B) HELPER_DRAWER_BUILD_V20
+  VA 0x080a30d2 ( 4B) DRAWER_OPEN -> DRAWER_BUILD_V20: fff775fd -> 04f035fa
+  VA 0x080a7c20 (  10B) STUB_EFF_MODE_R1_R0
+  VA 0x080a7c34 (  10B) STUB_EFF_MODE_R0_R1
+  VA 0x080a7c48 (  40B) STUB_EFF_MODE_POGO
+  VA 0x080a7c80 (  14B) STUB_EFF_MODE_29A52
+  VA 0x080a7c98 (  12B) STUB_EFF_MODE_LOCAL
+  VA 0x080274ba ( 4B) Main poll RF mode sync: 19f80010 -> 80f0b1fb
+  VA 0x080274de ( 4B) Main poll RF shadow write: 19f80010 -> 80f09ffb
+  VA 0x08027512 ( 4B) Main poll RF power sync: 19f80010 -> 80f085fb
+  VA 0x0802725e ( 4B) TEST TX RF mode sync: 18f80010 -> 80f0dffc
+  VA 0x0802729c ( 4B) TEST TX RF power/OFF loop: 18f80010 -> 80f0c0fc
+  VA 0x080272e6 ( 4B) TEST TX MULTI loop: 18f80010 -> 80f09bfc
+  VA 0x08018f4a ( 4B) Full TX RF sync: 18f80100 -> 8ef073fe
+  VA 0x08028778 ( 4B) Pogo 0xD0 pack: 16f81110 -> 7ff066fa
+  VA 0x08029a52 ( 6B) TTL 0xB9 loop: 125c0cf81320 -> 7ef015f900bf
+  VA 0x08013b1c ( 4B) Local flash mode gate: 0978405c -> 94f0bcf8
+  VA 0x080a7cb0 (  52B) STUB_HOLD_GATE_FIRE
+  VA 0x080a7cf0 (  36B) STUB_HOLD_GATE_TEST
+  VA 0x080a8144 (  56B) STUB_HOLD_GATE_D5 (0x080230F8)
+  VA 0x08013a9e ( 4B) HOLD blocks D5 0x19 broadcast: 0a2804d0 -> 94f007f9
+  VA 0x08030410 ( 4B) HOLD blocks physical TEST key: 00780328 -> 77f06efc
+  VA 0x080230f8 ( 4B) HOLD blocks all rf_send_d5 (0x09/0x19): 05494978 -> 85f024b8
+  VA 0x080a7e60 ( 112B) HELPER_RF_A9_FILTER
+  VA 0x080a7ed4 (  32B) STUB_RF_A9_ENTRY
+  VA 0x080a7ef8 (  32B) STUB_RF_A9_FAST_ENTRY
+  VA 0x08022dbc ( 4B) RF A9 universal solo filter: 0c4b5b78 -> 85f08ab8
+  VA 0x08022dfc ( 4B) RF A9 fast universal solo filter: 0c4b5b78 -> 85f07cb8
+  VA 0x080a7f1c (  44B) HELPER_LOCAL_TEST_MUTE
+  VA 0x080a7f4c (  20B) STUB_LTEST_M
+  VA 0x080a7f64 (  20B) STUB_LTEST_MULTI
+  VA 0x080a7f7c (  20B) STUB_LTEST_TTL
+  VA 0x080182bc ( 4B) Local TEST M solo gate: 06f0a6ff -> 8ff046fe
+  VA 0x08018320 ( 4B) Local TEST MULTI solo gate: 08f0e8fd -> 8ff020fe
+  VA 0x08018330 ( 4B) Local TEST TTL solo gate: fef7fcf9 -> 8ff024fe
+  VA 0x080a7f94 (  56B) HELPER_IS_SOLO_BLOCKED
+  VA 0x080a7fd0 (  38B) STUB_SOLO_SLIDER
+  VA 0x080a7ff8 (  26B) STUB_SOLO_PM_BTN
+  VA 0x080a8018 (  24B) STUB_SOLO_DIAL
+  VA 0x080a8034 (  44B) STUB_SOLO_CARD_LP
+  VA 0x080a8064 (  40B) STUB_SOLO_SLD_LP
+  VA 0x080a8090 (  26B) STUB_SOLO_DRW_ALL
+  VA 0x080a80b0 (  26B) STUB_SOLO_STK_ALL_R0
+  VA 0x080a80d0 (  26B) STUB_SOLO_STK_ALL_R4
+  VA 0x080257c8 ( 8B) Slider drag Solo/HOLD gate: 98f8001019f80120 -> 82f002fc00bf00bf
+  VA 0x08024f0e ( 4B) TX - button Solo/HOLD gate: 20780428 -> 83f073f8
+  VA 0x08024f50 ( 4B) TX + button Solo/HOLD gate: 20780428 -> 83f052f8
+  VA 0x0801d948 ( 6B) TX dial Solo/HOLD gate: 042988bff0bd -> 8af066fb00bf
+  VA 0x0802c5b4 ( 4B) Card LP mode Solo/HOLD gate: 1e481f4b -> 7bf03efd
+  VA 0x08025d4a ( 4B) Slider LP mode Solo/HOLD gate: bc714448 -> 82f08bf9
+  VA 0x080a2984 ( 4B) Drawer ALL Pass1 Solo/HOLD gate: 19f80800 -> 05f084fb
+  VA 0x080a2a26 ( 4B) Drawer ALL Pass2 Solo/HOLD gate: 19f80800 -> 05f033fb
+  VA 0x0802e188 ( 4B) Stock ALL loop1 Solo/HOLD gate: 18f80090 -> 79f092ff
+  VA 0x0802e1a4 ( 4B) Stock ALL loop2 Solo/HOLD gate: 18f80090 -> 79f084ff
+  VA 0x0802e206 ( 4B) Stock ALL loop3 Solo/HOLD gate: 18f80400 -> 79f063ff
+  VA 0x0802e282 ( 4B) Stock ALL loop4 Solo/HOLD gate: 18f80400 -> 79f025ff
+  VA 0x080a72c4 (  26B) STUB_POGO_RX_STAGE (0x0801D008)
+  VA 0x080a72e0 (  26B) STUB_POGO_RX_COMMIT (0x0801D392, b.w)
+  VA 0x080a7d14 (  36B) STUB_POGO_RX_SONY (0x0801CFA8)
+  VA 0x0801d008 ( 4B) Pogo RX Canon stage Solo/HOLD/LOCK guard: 03eb4201 -> 8af05cf9
+  VA 0x0801d392 ( 4B) Pogo RX Canon commit Solo/HOLD/LOCK guard: 00eb4002 -> 89f0a5bf
+  VA 0x0801cfa8 ( 4B) Pogo RX Sony M-grp Solo/HOLD/LOCK guard: dff884c1 -> 8af0b4fe
+  VA 0x080a7d40 (  48B) STUB_SCROLL_WATCH
+  VA 0x080a7d80 (  28B) STUB_BAR_PRE_CLR_V20
+  VA 0x080a7da8 (  92B) STUB_POLL_V20_TAIL
+  VA 0x080a7e10 (  18B) STUB_TX_BAR_DIM
+  VA 0x080a7e30 (  16B) STUB_ALL_OFF_RST_SOLO
+  VA 0x080a7e48 (  16B) STUB_APPLY_RST_SOLO
+  VA 0x080a339a ( 4B) STUB_TOUCH_PRESS scroll check: 102818db -> 04f0d1fc
+  VA 0x080a5d6e ( 4B) BAR_PRE_CLR_V19 -> V20: fff747ba -> 02f007b8
+  VA 0x080a5e6e ( 4B) POLL_V19 fast -> V20: 81f7afba -> 01f09bbf
+  VA 0x080a5eb4 ( 4B) POLL_V19 tail -> V20: 81f78cba -> 01f078bf
+  VA 0x0802542a ( 6B) TX bar refresh dim non-solo: 0121d7f80401 -> 82f0f1fc00bf
+  VA 0x08025042 ( 4B) FN_TX_BAR_REDRAW tail -> SYNC_SOLO_UI: bde8f883 -> 82f025ba
+  VA 0x080a35dc ( 4B) ALL OFF resets Solo/HOLD: fff748f9 -> 04f028fc
+  VA 0x080a6898 ( 4B) Preset Apply resets Solo/HOLD: 85f7f4fe -> 01f0d6fa
+Diff vs v1.9.2: 5188 B | Diff vs stock: 31786 B
+Body MD5: a244faa3f6bb0bba74dc144c56df5a49
+Full MD5: da13780aabb1aa0875870c1c73baa54d

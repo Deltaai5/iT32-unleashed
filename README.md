@@ -32,6 +32,17 @@
 | `releases/v1.9/iT32_V1.18.bin` | v1.8.2 全功能 + **6 组全参数预设管理器**（`预设1..6` + 全圆角语义胶囊 `存入/清除/应用` + 放大 `110×34` 左上角返回键；每组完整保存模式/M 功率/跨品牌 TTL FEC/变焦/自定义中文组名/最低功率/造型灯亮灭与亮度，掉电存于 Sector 2 `0x0800BF30` 专属区）+ **TX 造型灯亮灭与亮度掉电记忆** + **屏幕下边缘吞触控彻底修复**（全品牌通用、X5 底座 0 改动） | 26,174 B（较 v1.8.2 增量 `+4,463 B`） | `1847cb227d2bf5bce36724b13a9dc4c7` | **已实机验收通过；5 大验证套件全过（只读）** |
 | **`releases/v1.9.1/iT32_V1.18.bin`** | **【最新全功能正式版】** v1.9 全功能 + **TX 造型灯与最低功率弹窗标题去掉组别字母前缀**（`造型灯`/`Model`/`最低功率`）+ **对齐 `预` 字与原厂 `设` 字的尺寸和基线**（`21×20`, `ofs=(0,-2)`, `adv=22`；0 B 代码/SRAM/X5 改动） | 26,337 B（较 v1.9 增量 `216 B`） | `c6ad5a755e36feaaecb765eae7bdf7d9` | **已实机验收通过（只读）** |
 
+### 1.1 当前开发中的 Beta 测试版（`beta/`，未转正）
+
+以下 4 个阶段构建均为 **Beta 测试版**（尚未转正至 `releases/`），请勿用于正式拍摄环境；日常使用请优先选择 `releases/v1.6.1` 或 `releases/v1.9.1`。
+
+| Beta 版本目录 | 核心功能与阶段关系 | 改动量（较原版） | Body MD5 (`0x000000..0x0E0FFF`) | 当前实机状态 |
+| :--- | :--- | :--- | :--- | :--- |
+| `beta/v1.9.2_x5c_ttl_fix/iT32_V1.18.bin` | **Stage 1（基于 `v1.9.1`）**：佳能分体 `TTL FEC` 数值同步（`cmd 0xBB`）+ `A` 组 `OFF` 闪退/回弹修复 + 差分残余 FEC 实验补丁（`0x08025EF4`） | 26,644 B（较 `v1.9.1` `+307 B`） | `554181ec613341bde5c292760f62d6a8` | **部分通过 / 有未解 Bug（Beta）**：显示同步与 A 组 OFF 已确认有效；**佳能分体 TTL 亮度暴增仍未修复**（见 `handoff.md` 第 3.1 节） |
+| `beta/v2.0_solo_hold/iT32_V1.18.bin` | **Stage 2（基于 Stage 1）**：可滚动三行全局控制台抽屉 + 无损 `Solo / HOLD`（佳能 `A..E`，非佳能 `M,A..D`）+ 零图层无卡顿变灰（移除 `LV_STYLE_OPA`）+ 滑块左右滑动修复 + **Pogo `0xB0` 半按快门防覆写守卫** | 31,786 B（较 Stage 1 `+5,188 B`） | `a244faa3f6bb0bba74dc144c56df5a49` | **Beta（待复测）**：抽屉/Solo/无卡顿/滑块已实机确认；`2026-12-24` 新增 Pogo `0xB0` 半按快门防 `OFF` 守卫（4/4 仿真全过，待实机复测） |
+| `beta/v2.0_solo_lock/iT32_V1.18.bin` | **Stage 3（基于 Stage 2）**：三击 BAR 单组 `LOCK` + 零 SRAM `"LOCK"` 角标 + EEPROM bits `25..29` 掉电记忆 + 长按 `全体OFF`/`应用预设` 强制解锁（统一判定同步免疫 Pogo `0xB0` 半按快门覆写） | 32,610 B（较 Stage 2 `+857 B`） | `b6ea1d46ace014708033ccc044a7774b` | **Beta（待复测）**：三击锁组与持久化已实机确认；已基于最新 Stage 2 重建（3/3 仿真全过，待实机复测） |
+| `beta/v2.0_full/iT32_V1.18.bin` | **Stage 4（基于 Stage 3）**：全 6 参数双槽快门快照 `Undo / Redo`（迁入上滑抽屉第 3 行右下角 `148×64 @ (162, 148)`，`U+E692`/`U+E693` 镜像图标 + `Undo`/`Redo` 文案）+ 完整 TX 快门触发捕获（`0x080230F8`/`0x08030C38`/`0x08030CBC`） | 34,905 B（较 Stage 3 `+2,314 B`） | `f38f108fde782b861802b1e3e9d6cd75` | **Beta（待复测）**：抽屉撤销/重做已实机确认；已基于最新 Stage 2/3 重建（3/3 仿真全过，待实机复测；继承 Stage 1 分体 TTL 亮度未解问题） |
+
 > **严格纪律**：
 > 1. 所有已实机验证通过的稳定版均统一归档在 `releases/v1.0` ~ `releases/v1.9.1`，**绝对禁止覆盖或修改**根目录 `iT32_V1.18.bin` 与 `releases/` 下任何目录。
 > 2. **严禁 Agent 与开发者修改 Roadmap 文档（`iT32-roadmap-*.md`）**：Roadmap 为只读规划基线，任何情况下不得私自编辑、删改或重写。
@@ -48,7 +59,8 @@ it32/
 ├── README.md                      # 本文档：完整逆向知识库与项目说明
 ├── handoff.md                     # 项目交接文档（产物总表、底层资源与开发纪律）
 ├── 固件升级指南.txt                # 面向普通用户的简明选型、用法、风险与救砖教程
-├── iT32-roadmap-2026-12-07.md     # 后续功能路线图参考（保留原样）
+├── iT32-roadmap-2026-12-07.md     # 历史规划参考（只读）
+├── iT32-roadmap-2026-12-22.md     # 当前 Beta 路线图参考（只读，严禁修改）
 ├── .venv/                         # Python 3.14 虚拟环境（已安装 capstone 5.0.9）
 ├── releases/                      # 已实机验证通过的稳定版固件汇总（只读归档）
 │   ├── v1.0/                      # 1/256 解锁版（原 patched_256）
@@ -64,8 +76,12 @@ it32/
 │   ├── v1.8.2/                    # v1.8 + TX 切屏 UI 错位修复 + P0-1 静态 SRAM/EEPROM 资源腾挪基线
 │   ├── v1.9/                      # v1.8.2 + 6 组全参数预设管理器 + TX 造型灯掉电记忆 + 下边缘触控修复
 │   └── v1.9.1/                    # 【最新全功能正式版】v1.9 + TX 造型灯与最低功率弹窗标题去掉组别字母
-├── beta/                          # 新功能开发与测试版固件专用目录（严禁污染 releases/）
-│   └── README.md                  # Beta 开发目录使用规范与转正流程
+├── beta/                          # 新功能开发与测试版专用目录（严禁污染 releases/）
+│   ├── README.md                  # Beta 开发目录使用规范与当前测试版总表
+│   ├── v1.9.2_x5c_ttl_fix/        # Stage 1 Beta：佳能分体 TTL 同步与 A 组 OFF 修复（亮度暴增待解）
+│   ├── v2.0_solo_hold/            # Stage 2 Beta：滚动抽屉 + Solo/HOLD + 零图层变灰 + Pogo 0xB0 守卫
+│   ├── v2.0_solo_lock/            # Stage 3 Beta：三击锁组 + EEPROM bits 25..29 + 强制解锁
+│   └── v2.0_full/                 # Stage 4 Beta：抽屉右下角 Undo/Redo 全 6 参数快门快照
 └── tools/
     ├── fwtool.py                  # 反汇编与字面量池/引用搜索辅助库
     ├── patch_256.py               # 构建 v1.0 (1/256)
@@ -91,7 +107,15 @@ it32/
     ├── patch_v182_p0_infra.py / verify_v182_p0_infra.py       # v1.8.2 P0-1 SRAM/EEPROM 资源腾挪与验证
     ├── patch_v19_preset.py        # 构建 v1.9 (+ 6 组全参数预设管理器 + 造型灯掉电记忆 + 下边缘触控修复)
     ├── verify_v19_preset.py       # v1.9 机器码与 64 KB CCM 压测验证（5 大套件）
-    └── patch_v191_modlamp_title.py # 构建 v1.9.1（造型灯与最低功率弹窗标题去掉组别字母前缀）
+    ├── patch_v191_modlamp_title.py # 构建 v1.9.1（造型灯与最低功率弹窗标题去掉组别字母前缀）
+    ├── patch_v192_x5c_ttl_fix.py  # 构建 Beta Stage 1（佳能分体 TTL 同步 + A 组 OFF 修复）
+    ├── verify_v192_x5c_ttl_fix.py # Beta Stage 1 验证套件（4 大套件）
+    ├── patch_v20_solo_hold.py     # 构建 Beta Stage 2（滚动抽屉 + Solo/HOLD + 零图层变灰 + Pogo 0xB0 守卫）
+    ├── verify_v20_solo_hold.py    # Beta Stage 2 验证套件（4 大套件）
+    ├── patch_v20_solo_lock.py     # 构建 Beta Stage 3（三击锁组 + EEPROM + 强制解锁）
+    ├── verify_v20_solo_lock.py    # Beta Stage 3 验证套件（3 大套件）
+    ├── patch_v20_full.py          # 构建 Beta Stage 4（抽屉 Undo/Redo 全 6 参数快门快照）
+    └── verify_v20_full.py         # Beta Stage 4 验证套件（3 大套件）
 ```
 
 运行环境（Windows PowerShell）：
@@ -116,7 +140,7 @@ it32/
       - `0x0809D200 .. 0x0809D287`：已分配给 `0.1 档` 滚轮防误触切换 V2 三跳板（`STUB_BATCH_END` + `STUB_WHEEL_DN` + `STUB_WHEEL_UP` + 8 B 字面量池）。
       - `0x0809D300 .. 0x0809D31B`：已分配给 `TX 后帘同步 Phase 2` 合体 Pogo `0xB7 -> 0x2A` 跳板（28 B）。
       - `0x0809D400 .. 0x0809E303`：已分配给 `v1.5 造型灯全功能版`（物理 `MENU` 长按 + TX 防分裂 + 三行大弹窗 + 官方 `U+E692` 返回键 + `0xD1` 亮度滑块跳板与字符串）。
-      - `0x0809E320 .. 0x080ABFFF`：仍留有约 **55.2 KB** 连续 `0xFF` 空间可供后续功能扩展。
+      - `0x080A6B00 .. 0x080A9F27`：当前由 **Beta v1.9.2 / v2.0** 四个阶段占用（Stage 1 `0x080A6B00..0x080A6BBF`、Stage 2 `0x080A6C00..0x080A81FF`、Stage 3 `0x080A8200..0x080A874D`、Stage 4 `0x080A9000..0x080A9F27`）；尾部仍留 **`0x080A9F28 .. 0x080ABFFF`（8,408 B，其中 `0x080AA800..0x080ABFFF` 整段 6,144 B 未动）** 连续 `0xFF` 空间。
   - `0x0A0000 .. 0x0E0FFF`：内嵌的多品牌 **X5 热靴底座子固件镜像**（Cortex-M0+ / Thumb，运行基址 **`0x08002000`**，底座前 8 KB `0x08000000..0x08001FFF` 为底座独立 Bootloader）：
     - `X5N`（尼康）：`0x0A0000 .. 0x0A7FFF`（32 KB）
     - `X5O`（OM/松下）：`0x0A8000 .. 0x0AFFFF`（32 KB）
@@ -270,6 +294,8 @@ it32/
 - **严禁直接改公共寄存器常量**：例如 `0x080557BC` 中的 `sl (=4)` 同时用于 `GROUP_D`/`GROUP_E` 索引赋值，`0x0805583C` 中的 `r3 (=3)` 同时用于 `GROUP_C` 赋值，修改常量前必须审计整段寄存器生命周期。
 - **物理滚轮加速表 (`0x08061FEE = [0, 1, 8, 16, 20, 24, 26, 30]`)**：`0x08014434` 在单次轮询窗口内会根据编码器格数查加速表并循环调用 `0x0801D860` 多达 `8~30` 次。任何挂钩在滚轮事件内的状态翻转逻辑，都必须配合轮询尾（`0x08014528`）重置的 `batch_lock` 限频及切换后锁存机制，否则快速旋转会在同一帧内触发偶数次翻转（`8/20/24/26/30 ÷ 3` 均为偶数）导致表面“完全没变化”。
 - **展开回调容易漏网**：除常见的点击/滑块主回调外，`0x080256D8` 函数尾部 `0x08025CFE` 还藏着一处独立的滑块长按展开匹配块，后续如需扩至 6 组须同步检查全部 5 处回调。
+- **LVGL v8.2 `LV_STYLE_OPA (0x60 / 0x0804FE4C) < 0xFF` 触发严重掉帧**：逆向 `lv_obj_calculate_layer_type (0x0804F180..0x0804F1C6)` 证实，对包含多个子控件的容器设置整体 `opa < 0xFF` 会触发 `LV_LAYER_TYPE_SIMPLE`，迫使 STM32 每帧分配离屏缓冲做 CPU 软混色；卡片变灰必须改用零图层 `selector=0` 样式（可继承 `text_opa 0x56` + `bg_color 0x20` + `bg_opa 0x21`）。
+- **佳能 Pogo RX 提交循环 `0x0801D392` 复用 `lr` 作为数据指针**：`0x0801D386` 将 `0x20000B26` 载入 `lr` 并在 `0x0801D3C4` 执行 `strb.w r2, [lr, r0]`；挂钩 `0x0801D392` **严禁使用 `bl`**，必须使用 **`b.w`** 并在跳板内以 `push/pop.w {r0, lr}` 严格保护 `r0` 与 `lr`。
 
 ---
 
@@ -295,6 +321,70 @@ it32/
 ## 7. 修改日志 (Changelog)
 
 > 规范：自 `2026-12-04` 起，**每一次代码修改均同步在此记录**，保持文档、脚本与二进制产物严格一致。
+
+### `2026-12-24`（Beta Stage 2→3→4 修复：Solo/HOLD 半按快门被 Pogo `0xB0` 回传覆写为 OFF）— `beta/v2.0_solo_hold` / `beta/v2.0_solo_lock` / `beta/v2.0_full`
+- **根因**：Stage 2 的 `STUB_EFF_MODE_POGO @ 0x08028778` 在发往 `X5C` 的 Pogo TX `0xD0` 包中将 Solo 静音组或 `HOLD` 全部组伪装为 `mode = 2 (OFF)`；用户半按快门对焦时，`X5C` 经 SPI 与机身交互后向 iT32 回传 Pogo RX `0xB0` 状态包（`0x08028E94 -> bl 0x0801CD24 -> bl 0x0801D13C`），`0x0801D008`（暂存循环写 `0x2001FC00`）、`0x0801D392`（提交循环写回 `0x20000AFA/0B05/0B26`）与索尼单组 M 路径 `0x0801CFA8` 会无条件把回传的 `OFF` 覆写回真实组模式，导致静音组永久变 `OFF`。
+- **修复（复用 Stage 2 既有空闲 `0xFF` 间隙，零地址位移，0 B X5 子固件改动，启动 SRAM 上限 `0x0809D11C == 0x2001FF78` 不变）**：
+  - `STUB_POGO_RX_STAGE @ 0x080A72C4`（26 B，挂钩 `0x0801D008`，`bl`）：调用 `0x080A7F94`（Stage 3 自动升级为 `LOCK+Solo+HOLD` 统一判断），若该组受保护则跳至 `0x0801D088` 跳过写入 `0x2001FC00`。
+  - `STUB_POGO_RX_COMMIT @ 0x080A72E0`（26 B，挂钩 `0x0801D392`，**`b.w`** 保留循环内数据指针 `lr = 0x20000B26`）：`push/pop.w {r0, lr}` 保护 `r0` 与 `lr`，受保护组跳至 `0x0801D3C8` 跳过覆写 `0x20000AFA`/`0x20000B05`/`0x20000B26`。
+  - `STUB_POGO_RX_SONY @ 0x080A7D14`（36 B，挂钩 `0x0801CFA8`，`bl`）：保护 `[0x200000C8]` 对应的 M 组，受保护时跳至 `0x0801D0C8`，允许时恢复 `ip = 0x20000AFA` 与原 `r0`。
+- **级联重建与验证结果**：
+  - `beta/v2.0_solo_hold/iT32_V1.18.bin`：Body MD5 `a244faa3f6bb0bba74dc144c56df5a49`｜Full MD5 `da13780aabb1aa0875870c1c73baa54d`｜`verify_v20_solo_hold.py` 4/4 PASS（新增真实 Thumb-2 循环仿真覆盖 `Solo B`/`HOLD`/`Solo:OFF`/索尼 `0x0801CFA8` 及 `lr == 0x20000B26` 完整性）。
+  - `beta/v2.0_solo_lock/iT32_V1.18.bin`：Body MD5 `b6ea1d46ace014708033ccc044a7774b`｜Full MD5 `3302497ba6bc8f88460f2178358a1107`｜`verify_v20_solo_lock.py` 3/3 PASS（新增 `LOCK` 组同样免疫 Pogo `0xB0` 覆写仿真）。
+  - `beta/v2.0_full/iT32_V1.18.bin`：Body MD5 `f38f108fde782b861802b1e3e9d6cd75`｜Full MD5 `f218dc2f87fe41f381d30385dbd3483e`｜`verify_v20_full.py` 3/3 PASS（较 Stage 3 `2,314 B`，较原版 `34,905 B`，净增 `+100 B`；待实机验收）。
+
+### `2026-12-23`（Beta Stage 4 v2.0_full：继承佳能差分 FEC 修复 + 抽屉右下角 Undo/Redo + 零图层无卡顿）— `beta/v2.0_full`
+- **构建脚本与验证**：`tools/patch_v20_full.py`、`tools/verify_v20_full.py`（基于重建版 `beta/v2.0_solo_lock/iT32_V1.18.bin` `92d282b6aa62df2296fab7cb0097e399`）。
+- **核心改动（Flash `0x080A9000..0x080A9F27`，`0x080AA800..0x080ABFFF` 仍全 `0xFF`，启动清零上限 `0x0809D11C == 0x2001FF78` 不变，7 份 X5 子固件较 Stage 3 0 B 改动）**：
+  - 完整继承 Stage 1 差分残余 FEC 修复（`0x08025EF4 -> b.w 0x080A6B80`、`0x0802690A -> bl 0x080A6B00`）。
+  - **撤销/重做迁入上滑抽屉第 3 行右下角大按钮（`148×64 px @ (162, 148)`）**：挂钩 `HELPER_DRAWER_BUILD_V20 @ 0x080A7B3E`（`a4f7befa -> bl 0x080A9E80`），直接复用原预留占位框，新增 `HELPER_INIT_UNDO_SLOT @ 0x080A9E80`（168 B）保留 `CLICKABLE`、绑定 `CB_UNDO_BTN`，创建图标子标签（`VA_FONT_UNDO_ICON @ LEFT_MID(24,0)`）与文字子标签（原厂 `0x0806FFD0 @ LEFT_MID(58,0)`，新增 `"Undo"`/`"Redo"` 字符串于 `0x080A9008`/`0x080A9010`）。
+  - **三态显示同步（无顶栏控件创建，`selector=0`）**：`HELPER_SYNC_UNDO_BTN @ 0x080A9780`（352 B）按 `SRAM_SYS_FLAGS` 刷新三态——未拍摄禁用（bg `#1A1A1A` / border `#282828` / 文字与箭头 `#555555`）、可撤销（bg `#242424` / border `#3A3A3A` / 白箭头 `U+E692` + `"Undo"`）、可重做（bg `#3D2B00` / border `#FFAA00` / 琥珀箭头 `U+E693` + `"Redo"`）。
+  - **抽屉关闭句柄清理与全快门捕获**：`STUB_POLL_FULL_TAIL @ 0x080A9B80`（228 B，挂接 `0x080A855E`/`0x080A8566`）在 `[SRAM_DRAWER_BG]==0` 时同步清零 `SRAM_UNDO_BTN`（移除原顶栏懒创建逻辑）；保留 `0x080230F8`（`0x19`/`0x21`/`0x29` 触发、`0x09` 排除）、`0x08030C38`（`0x080A9E00`）与 `0x08030CBC`（`0x080A9E40`）三处 `HOLD` 门禁+快门捕获，以及零图层无卡顿 Solo 变灰与滑块 `r0` 保护。
+- **验证结果**：`verify_v20_full.py` 3 大套件全部 PASS（含 `0x08025EF4 -> 0x080A6B80` & `0x0802690A -> 0x080A6B00` 核验、`0x080A7B3E` 挂钩、原厂 `0x08047A94`/`0x08047998` 字库仿真、`0x080A6C00..0x080AA800` 零 `0x0804FE4C` 调用、抽屉未开时零 LVGL 调用、`INIT_UNDO_SLOT` 与三态样式、`POLL_FULL` 关抽屉清零 `SRAM_UNDO_BTN` 及撤销/重做全流程）。
+- **构建产物 (`beta/v2.0_full/iT32_V1.18.bin`)**：
+  - Body MD5：`f5ff7afe82fb948e0be478b3de7cec58`
+  - Full MD5：`0383e198fde07745f0d0f39dd30216ab`
+  - 改动字节：较 `v2.0_solo_lock` `2,314 B`｜较原版 `34,805 B`（待实机验收）。
+
+### `2026-12-23`（Beta Stage 3 v2.0_solo_lock 重建版：基于最新 Stage 2）— `beta/v2.0_solo_lock`
+- **构建脚本与验证**：`tools/patch_v20_solo_lock.py`、`tools/verify_v20_solo_lock.py`（基于重建版 `beta/v2.0_solo_hold/iT32_V1.18.bin` `16dc7c81979d06fc23f8798be95efcbc`）。
+- **修复根因与核心改动（Flash `0x080A8200..0x080A874D`，0 B 新增静态 SRAM，`0x080A9000..0x080ABFFF` 仍全 `0xFF`，7 份 X5 子固件较 Stage 2 0 B 改动）**：
+  - **三击/双击彻底失灵根因修复**：`HELPER_TAP_V20 @ 0x080A8380` 原先误读 `0x20000BDC`（非零 UI 结构体指针，导致入口恒早退），现改为原厂 `0x0809E278` 使用的 `0x20000BDE`（菜单打开标志）；并将窗口调整为贴合原厂习惯的双击 `≤400ms`、三击/延迟弹窗 `≤320ms`。
+  - **`STUB_PM_RST_TAP_V20 @ 0x080A84C0` 寄存器保护**：新增 `push/pop {r0, r3}`（调用点 `0x08024E8C` 紧接读取 `r3` 与 `r0`）。
+  - **统一禁调入口（零重复挂钩）**：将 Stage 2 的 `VA_HELPER_IS_SOLO_BLOCKED @ 0x080A7F94` 重定向至 `HELPER_IS_ADJ_BLOCKED_V3 @ 0x080A86A0`，单点同时拦截 `grp_lock_mask` 与 `Solo/HOLD`。
+  - 保留零 SRAM `"LOCK"` 角标（`0x080A8220`）、`STUB_POLL_LOCK_TAIL @ 0x080A8500`、EEPROM bits `25..29` 持久化（`0x080A85E0`/`0x080A8640`）与长按 `全体OFF`/`应用预设` 强制解锁（`0x080A8700`/`0x080A8740`）。
+- **验证结果**：`verify_v20_solo_lock.py` 3 大套件全部 PASS。
+- **构建产物 (`beta/v2.0_solo_lock/iT32_V1.18.bin`)**：
+  - Body MD5：`92d282b6aa62df2296fab7cb0097e399`
+  - Full MD5：`ee31eb07afa1e323f859b6a00f57c998`
+  - 改动字节：较 `v2.0_solo_hold` `857 B`｜较原版 `32,510 B`（待实机验收）。
+
+### `2026-12-23`（Beta Stage 2 v2.0_solo_hold 重建版：基于最新 Stage 1 + 零图层无卡顿变灰 + 滑块修复）— `beta/v2.0_solo_hold`
+- **构建脚本与验证**：`tools/patch_v20_solo_hold.py`、`tools/verify_v20_solo_hold.py`（基于差分 FEC 修复版 `beta/v1.9.2_x5c_ttl_fix/iT32_V1.18.bin` `554181ec613341bde5c292760f62d6a8`）。
+- **修复根因与核心改动（Flash `0x080A6C00..0x080A81FF`，`0x080A8200..0x080ABFFF` 仍全 `0xFF`，启动清零上限 `0x0809D11C == 0x2001FF78` 不变，7 份 X5 子固件较 Stage 1 0 B 改动）**：
+  - **Solo/HOLD 变卡根因彻底修复（零图层平面变灰）**：逆向 `lv_obj_calculate_layer_type (0x0804F180..0x0804F1C6)` 证实设置 `LV_STYLE_OPA (0x60 / 0x0804FE4C) != 0xFF` 会触发 `LV_LAYER_TYPE_SIMPLE`，迫使 STM32 对 4–5 张 `316×69` 多子控件卡片逐帧分配离屏缓冲并做 CPU 软混色；现已彻底移除所有 `0x0804FE4C` 调用，改为零图层 `selector=0` 组合：`HELPER_SYNC_SOLO_UI @ 0x080A7440`（80 B）+ `HELPER_APPLY_CARD_DIM @ 0x080A817C`（132 B），使用可继承 `text_opa (0x56 / 0x0804FF22)`（变灰 `0x45` / 正常 `0xFF`）、`bg_color (0x20 / 0x0804FDC8)`（变灰 `0x1082` / OFF `0x2945` / 激活 `0x39C7`）与圆点 `bg_opa (0x21 / 0x0804FDE0)`（变灰 `0x28` / OFF `0x4C` / 激活 `0xFF`），并新增 `STUB_BAR_REDRAW_TAIL @ 0x080A7490`（8 B，挂接 `0x08025042`）在原厂 `FN_TX_BAR_REDRAW` 退出时自动维持 Solo/HOLD 视觉态。
+  - **佳能品牌判定修复**：`HELPER_SYNC_SOLO_BTN` 读取原厂 `[0x200000BC] == 1`（佳能显示 `Solo:A..E`，非佳能显示 `Solo:M,A..D`）。
+  - **Solo/HOLD 发射全路径生效**：`HELPER_EFF_MODE_V2 @ 0x080A80F0` 增加 TX 模式门禁与 `[0x200000C9]` 组偏移归一化；补挂主轮询影子写 `0x080274DE` 与 `TEST` TX 双循环 `0x0802729C`/`0x080272E6`；新增通用 RF 后备拦截 `0x08022DBC`/`0x08022DFC`（`HELPER_RF_A9_FILTER @ 0x080A7E60`）；补挂 `0x080230F8` HOLD 门禁（`STUB_HOLD_GATE_D5 @ 0x080A8144`）与本机 `TEST` 闪光三出口（`0x080182BC`/`0x08018320`/`0x08018330`）。
+  - **禁止调整无关组别与滑块 `r0` 保护**：`HELPER_IS_SOLO_BLOCKED @ 0x080A7F94` 挂接全部 6 条 TX 调节路径与抽屉/原厂 ALL，且 `STUB_SOLO_SLIDER @ 0x080A7FD0` 保留 `push/pop {r0, r1, lr}` 修复左右滑动调功率失效。
+- **验证结果**：`verify_v20_solo_hold.py` 4 大套件全部 PASS。
+- **构建产物 (`beta/v2.0_solo_hold/iT32_V1.18.bin`)**：
+  - Body MD5：`16dc7c81979d06fc23f8798be95efcbc`
+  - Full MD5：`8c131f238519689bdcdd0b13dac5947a`
+  - 改动字节：较 `v1.9.2_x5c_ttl_fix` `5,088 B`｜较原版 `31,686 B`（待实机验收）。
+
+### `2026-12-23`（Beta Stage 1 v1.9.2_x5c_ttl_fix 修复版：佳能分体 TTL 差分残余 FEC 消除双重叠加 + 数值同步 + A 组 OFF 修复）— `beta/v1.9.2_x5c_ttl_fix`
+- **构建脚本与验证**：`tools/patch_v192_x5c_ttl_fix.py`、`tools/verify_v192_x5c_ttl_fix.py`（基于只读 `releases/v1.9.1/iT32_V1.18.bin`）。
+- **核心改动（0 B 额外 `X5C`/`X5C2` 改动，不破坏 V480 等副灯兼容性）**：
+  - **双倍 FEC 叠加实验补丁（差分残余算法，实测未根治亮度暴增）**：`X5C/X5C2` 原生已在 `0xB9` 能量包内减去相机 FEC，原假设旧版 `iT32 RX` 在 `0x08025EF4` 又减一次显示值 `[0x20000B2C]` 导致翻倍。现分配 1 B 独立空闲 SRAM `SRAM_RX_CAM_FEC = 0x2001FE82`（位于开机清零区，与 `0x2001FE7C` 字隔离无竞态）：
+    - `STUB_RX_CMD_BB @ 0x080A6B00`（80 B，挂接 `0x0802690A`）：收到 `0xBB` 时同步写原始佳能字节至 `0x2001FE82`、写本机映射值至 `0x20000B2C`；收到 `0xB1`（切模式）时清零 `0x2001FE82` 防止残留。
+    - `STUB_RX_FEC_FIX @ 0x080A6B80`（64 B，挂接 `0x08025EF4`）：RX 模式下仅施加本地残余增量 `delta = (int8_t)disp_fec - (int8_t)[0x2001FE82]`（`res = clamp(r4 - delta, 0, 0xE0)`）。
+    - **实机复测结论（`2026-12-23` 晚间补充）**：该补丁**未修复佳能分体 TTL 亮度暴增问题**（详见 `handoff.md` 第 3.1 节）：合体/机顶 `+3.0` 三种方式亮度一致（1:1 正常）；分体 `X5C` 引闪原厂 `V480` 且相机 `+3.0` 时，`V480` 亮度暴增（**略大于分体 iT32 相机 `+2.0`，明显小于分体 iT32 相机 `+3.0`**）；分体 `iT32 RX` 相机 `+1.0` 仍接近手动离机 `+3.0`——说明除接收端外，`X5C` 分体发射路径本身也存在待排查问题（按用户要求本轮未修改 TTL 代码）。
+  - `X5C`/`X5C2` MCU1（校验和不变：`X5C 0x00364ccc`、`X5C2 0x003b0961`）：保留 `STUB_MODE_INV`、`STUB_TTL_SYNC` 与 A 组 OFF→M 钳位移除。
+- **验证结果**：`verify_v192_x5c_ttl_fix.py` 4 大套件全部 PASS（含 `0xB1` 清零、`0xBB` 双写与 9 组差分残余 FEC 仿真用例：同步 `+1/+3/-2` 零翻倍、相机 `0`+灯 `+3` 精确 1×、相机 `+1`+灯 `+2` 差值 `+1`、上下溢出钳位与非 RX 隔离）。
+- **构建产物 (`beta/v1.9.2_x5c_ttl_fix/iT32_V1.18.bin`)**：
+  - Body MD5：`554181ec613341bde5c292760f62d6a8`
+  - Full MD5：`b858a83ea13ddaec92ce253fee4eba28`
+  - 改动字节：较 `v1.9.1` `307 B`｜较原版 `26,644 B`（待实机验收）。
 
 ### `2026-12-20`（Release v1.9.1 正式版更新：TX 造型灯/最低功率弹窗标题去字母 + `预` 字对齐原厂 `设` 字）— `releases/v1.9.1`
 - **背景与更新**：在 `v1.9.1` 字符串去字母基础上，将自定义字库 `FONT_PRESET_20 (0x080A5480)` 中 `gid=7`（`预`）重新以 `px_height=22` 渲染写入字库尾部空闲区 `0x080A5A1C`（210 B），并更新其描述符为 `box=21×20, ofs=(0,-2), adv=22.0, y=[-2,18]`，与原厂 `设`（`22×20, ofs=(0,-2), adv=22.0, y=[-2,18]`）严格对齐。
