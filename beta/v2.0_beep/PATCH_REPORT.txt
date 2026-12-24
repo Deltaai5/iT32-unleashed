@@ -1,0 +1,32 @@
+Godox iT32 V1.18 Patch Report — Stage 5: v2.0_beep
+Base: beta/v2.0_full/iT32_V1.18.bin (Body MD5: f38f108fde782b861802b1e3e9d6cd75)
+  VA 0x080aa000 (   8B) STR_BEEP
+  VA 0x080aa010 (  52B) HELPER_BEEP_SEND
+  VA 0x080aa050 ( 136B) HELPER_SYNC_BEEP_UI
+  VA 0x080aa0e0 (  12B) HELPER_POPUP_SYNC_BEEP
+  VA 0x080aa100 (  76B) CB_BEEP_BTN_CLICK
+  VA 0x080aa180 ( 196B) STUB_POPUP_BUILD_BEEP
+  VA 0x080aa280 (  44B) STUB_EEPROM_PACK_BEEP
+  VA 0x080aa2c0 (  48B) STUB_EEPROM_UNPK_BEEP
+  VA 0x080aa300 (  44B) STUB_PRESET_SAVE_BEEP
+  VA 0x080aa340 (  56B) STUB_PRESET_APPLY_BEEP
+  VA 0x080aa3c0 (  20B) STUB_UNDO_CAPTURE_BEEP
+  VA 0x080aa400 (  64B) STUB_UNDO_RESTORE_BEEP
+  VA 0x0809e782 ( 2B) Zoom btn width 124 -> 84: 7c21 -> 5421
+  VA 0x0809e78c ( 4B) Zoom btn x 14 -> 10: 01210e22 -> 01210a22
+  VA 0x080a4588 ( 2B) MinP btn width 124 -> 106: 7c21 -> 6a21
+  VA 0x080a4594 ( 2B) MinP btn x 152 -> 174: 9822 -> ae22
+  VA 0x080a45fa ( 4B) Build popup_beep_btn: a4f707f8 -> 05f0c1fd
+  VA 0x0809eb36 ( 4B) Sync popup_beep_btn on open: 05f0cbfd -> 0bf0d3fa
+  VA 0x080a8602 ( 4B) EEPROM pack beep bits: fcf72dbe -> 01f03dbe
+  VA 0x080a5b62 ( 4B) EEPROM unpack beep bits: 02f06dfd -> 04f0adfb
+  VA 0x080a65da ( 6B) Preset save beep bit: a370dff86000 -> 03f091fe00bf
+  VA 0x080a67de ( 8B) Preset apply beep bit: a078122800d90920 -> 03f0affd00bf00bf
+  VA 0x080a93ec ( 4B) Undo capture beep_mask: 00202070 -> 00f0e8bf
+  VA 0x080a99da (24B) CB_UNDO_BTN 16-byte compare: 017b3a7b914208d1417b7a7b914204d1817bba7b914200d1 -> c168fa68914208d100bf00bf00bf00bf00bf00bf00bf00bf
+  VA 0x080a9bde (24B) POLL_FULL 16-byte compare: 017b3a7b914208d1417b7a7b914204d1817bba7b914200d1 -> c168fa68914208d100bf00bf00bf00bf00bf00bf00bf00bf
+  VA 0x080a95ba ( 4B) Undo restore beep_mask: f9f759f9 -> 00f021ff
+Diff vs v2.0_full: 812 B | Diff vs stock: 35641 B
+Free Flash after Stage 5: 0x080AA440..0x080ABFFF (7104 B)
+Body MD5: fed80416ebb857c2e88f430708bd85a9
+Full MD5: 3012d3aadab4680cdc3a3055ccb644bc

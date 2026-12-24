@@ -1,7 +1,7 @@
 # Godox iT32 V1.18 固件修改交接文档 (Handoff)
 
 > **【当前推荐稳定版】`releases/v1.6.1/iT32_V1.18.bin` 为当前推荐稳定版本，建议所有用户直接升级！**
-> 彻底解决了索尼机身在 `1/512..1/256` 区间调功率重启的重大历史 Bug（已通过 **A7C2 / A9 III / A7M5** 多轮实机测试全部通过），并将 `1/1` 处 `0.1/0.3` 步长切换防误触阈值由 3 格改为 **5 格**；同时包含 `v1.6` 新增的诸多实用功能（单组远程变焦、TX 全局分组 TCM 等）。如需中文灯位别名功能，可选用 `releases/v1.7/iT32_V1.18.bin`；如需上划全局控制台、光比锁、长按 `全体OFF`、每组最低功率限制、**6 组全参数预设管理器**、TX 造型灯掉电记忆及下边缘触控与切屏错位修复，推荐选用最新全功能正式版 **`releases/v1.9.1/iT32_V1.18.bin`**（在 `v1.9` 基础上将 TX 造型灯与最低功率弹窗标题去掉组别字母，统一显示 `造型灯`/`Model` 与 `最低功率`）。目前全部 13 个正式版本 **`releases/v1.0` ~ `releases/v1.9.1`** 均已归档至 `releases/`（只读）。完整逆向架构、内存地图、IGBT 查表与修改日志见 `README.md`。
+> 彻底解决了索尼机身在 `1/512..1/256` 区间调功率重启的重大历史 Bug（已通过 **A7C2 / A9 III / A7M5** 多轮实机测试全部通过），并将 `1/1` 处 `0.1/0.3` 步长切换防误触阈值由 3 格改为 **5 格**；同时包含 `v1.6` 新增的诸多实用功能（单组远程变焦、TX 全局分组 TCM 等）。如需中文灯位别名功能，可选用 `releases/v1.7/iT32_V1.18.bin`；如需上划全局控制台、光比锁、长按 `全体OFF`、每组最低功率限制、**6 组全参数预设管理器**、TX 造型灯掉电记忆及下边缘触控与切屏错位修复，推荐选用最新全功能正式版 **`releases/v1.9.1/iT32_V1.18.bin`**（在 `v1.9` 基础上将 TX 造型灯与最低功率弹窗标题去掉组别字母，统一显示 `造型灯`/`Model` 与 `最低功率`）。**当前全功能尝鲜版为 `beta/v2.0_shoot/iT32_V1.18.bin`**（集成 Solo/HOLD、三击锁组、抽屉 Undo/Redo、Beep 蜂鸣器开关、Roll Call 点名、默认/单拍/群拍切换），可供尝鲜体验，后续将优化现有功能并修复已知 Bug 后再转正为 `releases/`。目前全部 13 个正式版本 **`releases/v1.0` ~ `releases/v1.9.1`** 均已归档至 `releases/`（只读）。完整逆向架构、内存地图、IGBT 查表与修改日志见 `README.md`。
 
 ---
 
@@ -32,10 +32,16 @@
 | `beta/v2.0_solo_hold/iT32_V1.18.bin` | **Stage 2 Beta**（基于 Stage 1）：滚动三行全局控制台 + 无损 `Solo / HOLD`（佳能 `A..E` / 非佳能 `M,A..D`）+ 零图层无卡顿变灰 + 滑块修复 + **Pogo `0xB0` 半按快门防覆写守卫** | **Beta · 4/4 仿真通过，待实机复测半按快门修复** (Body MD5: `a244faa3f6bb0bba74dc144c56df5a49`, Full MD5: `da13780aabb1aa0875870c1c73baa54d`, 较原版 31,786 B) |
 | `beta/v2.0_solo_lock/iT32_V1.18.bin` | **Stage 3 Beta**（基于 Stage 2）：三击 BAR 单组 `LOCK` + 零 SRAM `"LOCK"` 角标 + EEPROM bits `25..29` 持久化 + 强制解锁（含 Pogo `0xB0` 保护） | **Beta · 3/3 仿真通过，待实机复测半按快门修复** (Body MD5: `b6ea1d46ace014708033ccc044a7774b`, Full MD5: `3302497ba6bc8f88460f2178358a1107`, 较原版 32,610 B) |
 | `beta/v2.0_full/iT32_V1.18.bin` | **Stage 4 Beta**（基于 Stage 3）：抽屉第 3 行右下角 `Undo/Redo` 全 6 参数快门快照（`0x080230F8`/`0x08030C38`/`0x08030CBC`）+ 继承 Stage 1~3 全部改动 | **Beta · 3/3 仿真通过，待实机复测半按快门修复（含 Stage 1 未解 TTL 亮度问题）** (Body MD5: `f38f108fde782b861802b1e3e9d6cd75`, Full MD5: `f218dc2f87fe41f381d30385dbd3483e`, 较原版 34,905 B) |
+| `beta/v2.0_beep/iT32_V1.18.bin` | **Stage 5 Beta**（基于 Stage 4）：双击弹窗第 3 行新增引闪组 `Beep` 蜂鸣器开关（灰底白字开 / 灰底灰字关，无线 `0xD4` + 非佳能本机 `0x2000153C`）+ EEPROM bits `32..36` + 预设 `b2` bit 7 + Undo/Redo byte 15 | **Beta · 5/5 仿真通过，待实机验收（含 Stage 1 未解 TTL 亮度问题）** (Body MD5: `fed80416ebb857c2e88f430708bd85a9`, Full MD5: `3012d3aadab4680cdc3a3055ccb644bc`, 较原版 35,641 B) |
+| `beta/v2.0_rollcall/iT32_V1.18.bin` | **Stage 6 Beta**（基于 Stage 5）：上滑抽屉底部 `Roll Call` 长按逐组点名（佳能 `A..E` / 非佳能 `M,A..D`，`0.5 s` 发光、`OFF` 组保留显示不发光、跟随组蜂鸣器设置、点击立即打断） | **Beta · 已实机验收通过（4/4 仿真全过）** (Body MD5: `8bd88524cb0a35849b17132c0d87ebab`, Full MD5: `efd3e651cbeb5c005d0dec645b216a6a`, 较原版 36,696 B) |
+| `beta/v2.0_shoot/iT32_V1.18.bin` | **Stage 7 Beta（当前全功能尝鲜版）**（基于 Stage 6）：抽屉第 4 行右侧 `默认 / 单拍 / 群拍` 切换（5 字常规字库 + EEPROM bits `37..38` 掉电记忆；已修复重开抽屉显示回退 Bug；仅合体 TX 生效，X5 底座 0 B 改动） | **Beta · 已实机验收通过**（4/4 仿真全过；单拍按快门不覆写功率与群拍调参不发包已确认，`TEST` 键按设计保持全量同步；含 Stage 1 未解 TTL 亮度问题） (Body MD5: `a1f8c27732a056f29910880ef84254ec`, Full MD5: `d9a89c0ff1ba27b0956d4ed4f4905f92`, 较原版 38,477 B) |
 | `tools/patch_v192_x5c_ttl_fix.py` / `verify_v192_x5c_ttl_fix.py` | Beta Stage 1 构建与验证脚本（4/4 PASS） | 已同步 |
 | `tools/patch_v20_solo_hold.py` / `verify_v20_solo_hold.py` | Beta Stage 2 构建与验证脚本（4/4 PASS，含 Pogo `0xB0` 循环仿真） | 已同步 |
 | `tools/patch_v20_solo_lock.py` / `verify_v20_solo_lock.py` | Beta Stage 3 构建与验证脚本（3/3 PASS，含 LOCK 组 Pogo `0xB0` 保护仿真） | 已同步 |
 | `tools/patch_v20_full.py` / `verify_v20_full.py` | Beta Stage 4 构建与验证脚本（3/3 PASS，含字库与 Undo/Redo 仿真） | 已同步 |
+| `tools/patch_v20_beep.py` / `verify_v20_beep.py` | Beta Stage 5 构建与验证脚本（5/5 PASS，含弹窗/EEPROM/预设/16B Undo 仿真） | 已同步 |
+| `tools/patch_v20_rollcall.py` / `verify_v20_rollcall.py` | Beta Stage 6 构建与验证脚本（4/4 PASS，含抽屉构建/双品牌点名/打断仿真） | 已同步 |
+| `tools/patch_v20_shoot.py` / `verify_v20_shoot.py` | Beta Stage 7 构建与验证脚本（4/4 PASS，含字库/EEPROM/三模式 RF 矩阵仿真） | 已同步 |
 | `tools/patch_v191_modlamp_title.py` | v1.9.1 造型灯与最低功率弹窗标题去字母一键构建脚本 | 已通过 |
 | `tools/patch_v19_preset.py` | v1.9 6 组预设管理器 + 造型灯掉电记忆 + 下边缘触控修复一键构建脚本 | 已通过 |
 | `tools/verify_v19_preset.py` | v1.9 5 大机器码与真机 64 KB CCM LVGL 验证套件 | 全通过 |
@@ -57,12 +63,12 @@
 
 ## 2. 已确认的关键底层资源与安全边界（新功能开发直接复用）
 
-1. **可用空闲空间（截至 `Beta v2.0_full` 实测）**：
-   - **空闲 Flash**：正式版 `v1.9.1` 占用至 `0x080A6AFF`；当前 Beta Stage 1–4 占用 `0x080A6B00..0x080A9F27`（Stage 1 `0x080A6B00..0x080A6BBF`、Stage 2 `0x080A6C00..0x080A81FF`、Stage 3 `0x080A8200..0x080A874D`、Stage 4 `0x080A9000..0x080A9F27`），仍余 **`0x080A9F28 .. 0x080ABFFF`（`8,408 B`，其中 `0x080AA800..0x080ABFFF` 整段 `6,144 B` 未动）** 连续 `0xFF` 空闲 Flash。
+1. **可用空闲空间（截至 `Beta v2.0_shoot` 实测）**：
+   - **空闲 Flash**：正式版 `v1.9.1` 占用至 `0x080A6AFF`；当前 Beta Stage 1–7 占用 `0x080A6B00..0x080AB33B`（Stage 1 `0x080A6B00..0x080A6BBF`、Stage 2 `0x080A6C00..0x080A81FF`、Stage 3 `0x080A8200..0x080A874D`、Stage 4 `0x080A9000..0x080A9F27`、Stage 5 `0x080AA000..0x080AA43F`、Stage 6 `0x080AA500..0x080AA983`、Stage 7 `0x080AA9A0..0x080AB33B`），仍余 **`0x080AB33C .. 0x080ABFFF`（`3,268 B`）** 连续 `0xFF` 空闲 Flash。
    - **空闲静态 SRAM（开机清零红线维持 `0x0809D11C == 0x2001FF78` 不变）**：
-     - Beta Stage 2 从 `v1.9` 预设管理器干净腾挪 `44 B` 静态 SRAM，Stage 1–4 已分配：`0x2001FC30`（16 B `SRAM_UNDO_SLOT0`）、`0x2001FE7C`（4 B `SRAM_SYS_FLAGS`：bits `0..2` solo、`3..7` lock、`8..10` undo/shutter、`11` resync、`12..13` tap_cnt）、`0x2001FE82`（1 B `SRAM_RX_CAM_FEC`）、`0x2001FEEC`（16 B `SRAM_UNDO_SLOT1`）、`0x2001FEFC`（4 B `SRAM_DRAWER_SCROLL`）、`0x2001FF00`（4 B `SRAM_DRAWER_SOLO_BTN`）、`0x2001FF04`（4 B `SRAM_UNDO_BTN`）。
+     - Beta Stage 2 从 `v1.9` 预设管理器干净腾挪 `44 B` 静态 SRAM，Stage 1–7 已分配：`0x2001FC30`（16 B `SRAM_UNDO_SLOT0`）、`0x2001FE7C`（4 B `SRAM_SYS_FLAGS`：bits `0..2` solo、`3..7` lock、`8..10` undo/shutter、`11` resync、`12..13` tap_cnt、`14..18` beep_off_mask、`19..27` rollcall、`28..29` shoot_mode）、`0x2001FE82`（1 B `SRAM_RX_CAM_FEC`）、`0x2001FEEC`（16 B `SRAM_UNDO_SLOT1`）、`0x2001FEFC`（4 B `SRAM_DRAWER_SCROLL`）、`0x2001FF00`（4 B `SRAM_DRAWER_SOLO_BTN`）、`0x2001FF04`（4 B `SRAM_UNDO_BTN`）、`0x2001FF0A`（2 B `SRAM_ROLL_TICK16`）。
      - 互斥浮层按钮数组 `SRAM_SHARED_OPT_BTNS` (`0x2001FF24..0x2001FF53`, `48 B`) 可继续复用。**严禁覆盖 `0x2001FFF0..0x2001FFFF`（Bootloader 软复位 magic）**。
-   - **原生 80 B EEPROM 扩展池（`v1.8.2` `111-bit` 通用池）**：`v1.9` TX 造型灯占用 bits `0..24`（25b），Beta Stage 3 `grp_lock_mask` 占用 bits `25..29`（5b），共占 `30 bits`，仍余 **`81 bits`** 可直接用于后续掉电开关。
+   - **原生 80 B EEPROM 扩展池（`v1.8.2` `111-bit` 通用池）**：`v1.9` TX 造型灯占用 bits `0..24`（25b），Beta Stage 3 `grp_lock_mask` 占用 bits `25..29`（5b），Beta Stage 5 `beep_off_mask` 占用 bits `32..36`（5b），Beta Stage 7 `shoot_mode` 占用 bits `37..38`（2b，byte `+4` bits `5..6`），共占 `37 bits`，仍余 **`74 bits`** 可直接用于后续掉电开关。
    - **Sector 2 专属预设 Flash 区（`0x0800BF30..0x0800BFFF`, `208 B`）**：6 组预设占 `128 B`（`0x0800BF30..0x0800BFAF`），尾部仍余 **`80 B`**（`0x0800BFB0..0x0800BFFF`）。
    - **LVGL 64 KB CCM RAM (`0x10000000..0x1000FFFF`)**：`Single -> TX` 双屏并发高水位稳定在 `0x1000E8D0`（仍余 **`5,936 B`**，0 增长、0 泄漏）；TX 常态约余 `~24 KB` 供懒加载浮层使用。
 2. **严禁触碰区域**：

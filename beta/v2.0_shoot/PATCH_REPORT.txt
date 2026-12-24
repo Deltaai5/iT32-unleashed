@@ -1,0 +1,29 @@
+Godox iT32 V1.18 Patch Report — Stage 7: v2.0_shoot
+Base: beta/v2.0_rollcall/iT32_V1.18.bin (Body MD5: 8bd88524cb0a35849b17132c0d87ebab)
+  VA 0x080aa9a0 (  24B) STR_SHOOT_MODES[3]
+  VA 0x080aa9c0 (1020B) FONT_SHOOT_20 Regular (5 glyphs: 单,拍,群,认,默)
+  VA 0x080aaf00 ( 204B) HELPER_SYNC_SHOOT_BTN
+  VA 0x080aafe0 ( 104B) CB_SHOOT_BTN
+  VA 0x080ab080 ( 228B) STUB_DRAWER_BUILD_SHOOT
+  VA 0x080ab330 (  12B) STUB_SYNC_ROW4 (sync roll + shoot)
+  VA 0x080ab1a0 (  44B) STUB_EEPROM_PACK_SHOOT
+  VA 0x080ab1e0 (  56B) STUB_EEPROM_UNPK_SHOOT
+  VA 0x080ab220 (  36B) STUB_POLL_SHOOT_GATE
+  VA 0x080ab260 (  32B) STUB_SHUTTER_C0
+  VA 0x080ab290 (  32B) STUB_SHUTTER_DA64
+  VA 0x080ab2c0 (  32B) STUB_SHUTTER_FULLSYNC
+  VA 0x080ab2f0 (  52B) STUB_SHUTTER_BC
+  VA 0x080aa7ce ( 4B) Roll Call btn width 298 -> 142: 40f22a11 -> 8e2100bf
+  VA 0x080aa7c2 ( 4B) Build shoot_btn (child -2): a1f77cfc -> 00f05dfc
+  VA 0x080aa884 ( 4B) Sync Row 4 after both btns exist: fff76cfe -> 00f054fd
+  VA 0x080aa29e ( 4B) EEPROM pack shoot_mode bits 37..38: faf7dfbf -> 00f07fbf
+  VA 0x080a5b62 ( 4B) EEPROM unpack shoot_mode bits 37..38: 04f0adfb -> 05f03dfb
+  VA 0x0802746a ( 4B) Idle poll silence in 群拍: 38780328 -> 83f0d9fe
+  VA 0x0802988e ( 4B) Shutter C0 -> full push in 群拍: f9f795fa -> 81f0e7fc
+  VA 0x080298a6 ( 4B) Shutter DA64 skip in 单拍: 04f0ddf8 -> 81f0f3fc
+  VA 0x08029942 ( 4B) Shutter full_sync skip in 单拍: eff79ffa -> 81f0bdfc
+  VA 0x08029c6e ( 4B) Shutter 0xBC smart skip in 单拍: f9f7a5f8 -> 81f03ffb
+Diff vs v2.0_rollcall: 1796 B | Diff vs stock: 38477 B
+Free Flash after Stage 7: 0x080AB33C..0x080ABFFF (3268 B)
+Body MD5: a1f8c27732a056f29910880ef84254ec
+Full MD5: d9a89c0ff1ba27b0956d4ed4f4905f92

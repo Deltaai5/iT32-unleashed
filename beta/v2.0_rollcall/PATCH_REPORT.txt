@@ -1,0 +1,16 @@
+Godox iT32 V1.18 Patch Report — Stage 6: v2.0_rollcall
+Base: beta/v2.0_beep/iT32_V1.18.bin (Body MD5: fed80416ebb857c2e88f430708bd85a9)
+  VA 0x080aa500 (  12B) STR_ROLL_CALL
+  VA 0x080aa50c (  40B) STR_ROLL_CANON[5]
+  VA 0x080aa534 (  40B) STR_ROLL_OTHER[5]
+  VA 0x080aa560 ( 228B) HELPER_SYNC_ROLL_BTN
+  VA 0x080aa660 (  52B) HELPER_ROLL_STOP
+  VA 0x080aa6a0 ( 216B) CB_ROLL_BTN
+  VA 0x080aa780 ( 296B) STUB_DRAWER_BUILD_ROLL
+  VA 0x080aa8c0 ( 196B) STUB_POLL_ROLL
+  VA 0x080a7b7c ( 4B) Drawer build Row 4 Roll Call: fff7c0fb -> 02f000fe
+  VA 0x080a9c4c ( 4B) Main poll Roll Call state machine: 7df7c0bb -> 00f038be
+Diff vs v2.0_beep: 1062 B | Diff vs stock: 36696 B
+Free Flash after Stage 6: 0x080AA984..0x080ABFFF (5756 B)
+Body MD5: 8bd88524cb0a35849b17132c0d87ebab
+Full MD5: efd3e651cbeb5c005d0dec645b216a6a

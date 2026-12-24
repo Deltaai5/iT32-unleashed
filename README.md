@@ -6,6 +6,7 @@
 > - **功能完整且防误触优化**：包含 `v1.6` 新增的诸多实用功能（`1/512`、5 组、`0.1` 档步长、佳能 TX/分体后帘同步、造型灯三行弹窗与亮度滑块、单组远程变焦、TX 全局分组 TCM），并将 `1/1` 处切换 `0.1/0.3` 步长的波轮触发阈值由 3 格调整为 **5 格**以防误触。
 > - **如需中文灯位别名**：可选用 `releases/v1.7/iT32_V1.18.bin`（在 `v1.6.1` 基础上新增 TX 组别字母长按切换竖排汉字别名；**Tips：建议长按屏幕左边缘更容易触发**）。
 > - **如需全局上划控制台、每组最低功率限制与 6 组全参数预设**：推荐选用最新全功能正式版 `releases/v1.9.1/iT32_V1.18.bin`（在 `v1.9` 基础上将 TX 造型灯与最低功率弹窗标题去掉易错位的组别字母、统一显示 `造型灯`/`Model` 与 `最低功率`；包含 TX 切屏 UI 错位与屏幕下边缘吞触控修复、TX 造型灯亮灭/亮度掉电记忆，以及 `预设1..6` 全 8 项参数保存/清除/一键应用管理器；全品牌通用、X5 底座 0 改动）。
+> - **【全功能尝鲜版】`beta/v2.0_shoot/iT32_V1.18.bin`**：在 `v1.9.1` 基础上集成 `Solo/HOLD`、三击锁组、抽屉 `Undo/Redo`、双击弹窗 `Beep` 蜂鸣器开关、长按 `Roll Call` 逐组点名及 `默认 / 单拍 / 群拍` 切换（单拍按快门不覆写功率与群拍调参不发包均已实机确认）。**可以尝鲜体验，但后续还会优化现有功能并修复已知 Bug（如佳能分体 TTL 亮度暴增）后再转正至 `releases/`**；正式/日常拍摄仍优先推荐 `releases/v1.6.1` 或 `releases/v1.9.1`。
 
 本项目针对 **神牛 Godox iT32（固件版本 V1.18）+ X5 系列磁吸热靴底座（重点含佳能 X5C、索尼 X5S）** 进行深度 ARM Thumb-2 二进制逆向分析、功能解锁、自动化构建与机器码级仿真验证。
 
@@ -34,7 +35,9 @@
 
 ### 1.1 当前开发中的 Beta 测试版（`beta/`，未转正）
 
-以下 4 个阶段构建均为 **Beta 测试版**（尚未转正至 `releases/`），请勿用于正式拍摄环境；日常使用请优先选择 `releases/v1.6.1` 或 `releases/v1.9.1`。
+以下 7 个阶段构建均为 **Beta 测试版**（尚未转正至 `releases/`），请勿用于正式拍摄环境；日常使用请优先选择 `releases/v1.6.1` 或 `releases/v1.9.1`。
+
+> **全功能尝鲜版说明**：当前最新全功能尝鲜版为 **`beta/v2.0_shoot/iT32_V1.18.bin`**，可供尝鲜体验；后续将进一步优化现有功能并修复已知 Bug 后再转正归档至 `releases/`。
 
 | Beta 版本目录 | 核心功能与阶段关系 | 改动量（较原版） | Body MD5 (`0x000000..0x0E0FFF`) | 当前实机状态 |
 | :--- | :--- | :--- | :--- | :--- |
@@ -42,6 +45,9 @@
 | `beta/v2.0_solo_hold/iT32_V1.18.bin` | **Stage 2（基于 Stage 1）**：可滚动三行全局控制台抽屉 + 无损 `Solo / HOLD`（佳能 `A..E`，非佳能 `M,A..D`）+ 零图层无卡顿变灰（移除 `LV_STYLE_OPA`）+ 滑块左右滑动修复 + **Pogo `0xB0` 半按快门防覆写守卫** | 31,786 B（较 Stage 1 `+5,188 B`） | `a244faa3f6bb0bba74dc144c56df5a49` | **Beta（待复测）**：抽屉/Solo/无卡顿/滑块已实机确认；`2026-12-24` 新增 Pogo `0xB0` 半按快门防 `OFF` 守卫（4/4 仿真全过，待实机复测） |
 | `beta/v2.0_solo_lock/iT32_V1.18.bin` | **Stage 3（基于 Stage 2）**：三击 BAR 单组 `LOCK` + 零 SRAM `"LOCK"` 角标 + EEPROM bits `25..29` 掉电记忆 + 长按 `全体OFF`/`应用预设` 强制解锁（统一判定同步免疫 Pogo `0xB0` 半按快门覆写） | 32,610 B（较 Stage 2 `+857 B`） | `b6ea1d46ace014708033ccc044a7774b` | **Beta（待复测）**：三击锁组与持久化已实机确认；已基于最新 Stage 2 重建（3/3 仿真全过，待实机复测） |
 | `beta/v2.0_full/iT32_V1.18.bin` | **Stage 4（基于 Stage 3）**：全 6 参数双槽快门快照 `Undo / Redo`（迁入上滑抽屉第 3 行右下角 `148×64 @ (162, 148)`，`U+E692`/`U+E693` 镜像图标 + `Undo`/`Redo` 文案）+ 完整 TX 快门触发捕获（`0x080230F8`/`0x08030C38`/`0x08030CBC`） | 34,905 B（较 Stage 3 `+2,314 B`） | `f38f108fde782b861802b1e3e9d6cd75` | **Beta（待复测）**：抽屉撤销/重做已实机确认；已基于最新 Stage 2/3 重建（3/3 仿真全过，待实机复测；继承 Stage 1 分体 TTL 亮度未解问题） |
+| `beta/v2.0_beep/iT32_V1.18.bin` | **Stage 5（基于 Stage 4）**：双击弹窗第 3 行新增引闪组蜂鸣器 **`Beep`** 开关（`变焦 84@(10,102)` / `Beep 68@(100,102)` / `最低1/512 106@(174,102)`，灰底白字开 / 灰底灰字关，无线 `0xD4` + 非佳能本机 `0x2000153C`）+ 同步纳入 **EEPROM 掉电记忆（bits `32..36`）**、**6 组预设（`b2` bit 7）** 与 **Undo/Redo 16 字节快照（byte 15）** | 35,641 B（较 Stage 4 `812 B`） | `fed80416ebb857c2e88f430708bd85a9` | **Beta（待实机验收）**：5/5 机器码仿真全过（0 B 新增 SRAM/X5/字库改动；继承 Stage 1 分体 TTL 亮度未解问题） |
+| `beta/v2.0_rollcall/iT32_V1.18.bin` | **Stage 6（基于 Stage 5）**：上滑抽屉底部新增 **`Roll Call`** 长按点名按钮（`298×60 @ (12, 220)`），长按松手黄底 `#FD9F0A` 逐组显示 `Roll:A..E`（佳能）/ `Roll:M,A..D`（非佳能），`0.5 s` 后触发 `0x08030400` 试光（`OFF` 组保留显示不发光；不改 `0xD4`，蜂鸣器跟随组设置），随时点击立即打断并恢复原 Solo 状态 | 36,696 B（较 Stage 5 `1,062 B`） | `8bd88524cb0a35849b17132c0d87ebab` | **Beta · 已实机验收通过**：4/4 机器码仿真全过 |
+| `beta/v2.0_shoot/iT32_V1.18.bin` | **Stage 7（基于 Stage 6 · 当前全功能尝鲜版）**：上滑抽屉第 4 行拆分为左 **`Roll Call` (`142×60`)** + 右 **`默认 / 单拍 / 群拍` (`148×60`)** 切换开关（5 字常规 4bpp 字库 `单,拍,群,认,默` + **EEPROM bits `37..38` 掉电记忆**；已修复重开抽屉显示回退为`默认`的同步时序 Bug；仅合体 TX 生效，X5 底座 0 B 改动） | 38,477 B（较 Stage 6 `1,796 B`） | `a1f8c27732a056f29910880ef84254ec` | **Beta · 已实机验收通过**：4/4 机器码仿真全过；单拍按快门不覆写功率与群拍调参不发包已实机确认，`TEST` 键按设计保持全量同步（继承 Stage 1 分体 TTL 亮度未解问题） |
 
 > **严格纪律**：
 > 1. 所有已实机验证通过的稳定版均统一归档在 `releases/v1.0` ~ `releases/v1.9.1`，**绝对禁止覆盖或修改**根目录 `iT32_V1.18.bin` 与 `releases/` 下任何目录。
@@ -81,7 +87,10 @@ it32/
 │   ├── v1.9.2_x5c_ttl_fix/        # Stage 1 Beta：佳能分体 TTL 同步与 A 组 OFF 修复（亮度暴增待解）
 │   ├── v2.0_solo_hold/            # Stage 2 Beta：滚动抽屉 + Solo/HOLD + 零图层变灰 + Pogo 0xB0 守卫
 │   ├── v2.0_solo_lock/            # Stage 3 Beta：三击锁组 + EEPROM bits 25..29 + 强制解锁
-│   └── v2.0_full/                 # Stage 4 Beta：抽屉右下角 Undo/Redo 全 6 参数快门快照
+│   ├── v2.0_full/                 # Stage 4 Beta：抽屉右下角 Undo/Redo 全 6 参数快门快照
+│   ├── v2.0_beep/                 # Stage 5 Beta：双击弹窗 Beep 蜂鸣器开关 + 预设/撤销重做/掉电记忆
+│   ├── v2.0_rollcall/             # Stage 6 Beta：上滑抽屉底部 Roll Call 长按逐组点名与打断
+│   └── v2.0_shoot/                # Stage 7 Beta：抽屉第 4 行右侧 默认/单拍/群拍 切换 + 掉电记忆
 └── tools/
     ├── fwtool.py                  # 反汇编与字面量池/引用搜索辅助库
     ├── patch_256.py               # 构建 v1.0 (1/256)
@@ -115,7 +124,13 @@ it32/
     ├── patch_v20_solo_lock.py     # 构建 Beta Stage 3（三击锁组 + EEPROM + 强制解锁）
     ├── verify_v20_solo_lock.py    # Beta Stage 3 验证套件（3 大套件）
     ├── patch_v20_full.py          # 构建 Beta Stage 4（抽屉 Undo/Redo 全 6 参数快门快照）
-    └── verify_v20_full.py         # Beta Stage 4 验证套件（3 大套件）
+    ├── verify_v20_full.py         # Beta Stage 4 验证套件（3 大套件）
+    ├── patch_v20_beep.py          # 构建 Beta Stage 5（双击弹窗 Beep 蜂鸣器开关 + 预设/撤销/掉电）
+    ├── verify_v20_beep.py         # Beta Stage 5 验证套件（5 大套件）
+    ├── patch_v20_rollcall.py      # 构建 Beta Stage 6（抽屉底部 Roll Call 长按逐组点名与打断）
+    ├── verify_v20_rollcall.py     # Beta Stage 6 验证套件（4 大套件）
+    ├── patch_v20_shoot.py         # 构建 Beta Stage 7（默认/单拍/群拍 切换 + EEPROM 掉电记忆）
+    └── verify_v20_shoot.py        # Beta Stage 7 验证套件（4 大套件）
 ```
 
 运行环境（Windows PowerShell）：
@@ -140,7 +155,7 @@ it32/
       - `0x0809D200 .. 0x0809D287`：已分配给 `0.1 档` 滚轮防误触切换 V2 三跳板（`STUB_BATCH_END` + `STUB_WHEEL_DN` + `STUB_WHEEL_UP` + 8 B 字面量池）。
       - `0x0809D300 .. 0x0809D31B`：已分配给 `TX 后帘同步 Phase 2` 合体 Pogo `0xB7 -> 0x2A` 跳板（28 B）。
       - `0x0809D400 .. 0x0809E303`：已分配给 `v1.5 造型灯全功能版`（物理 `MENU` 长按 + TX 防分裂 + 三行大弹窗 + 官方 `U+E692` 返回键 + `0xD1` 亮度滑块跳板与字符串）。
-      - `0x080A6B00 .. 0x080A9F27`：当前由 **Beta v1.9.2 / v2.0** 四个阶段占用（Stage 1 `0x080A6B00..0x080A6BBF`、Stage 2 `0x080A6C00..0x080A81FF`、Stage 3 `0x080A8200..0x080A874D`、Stage 4 `0x080A9000..0x080A9F27`）；尾部仍留 **`0x080A9F28 .. 0x080ABFFF`（8,408 B，其中 `0x080AA800..0x080ABFFF` 整段 6,144 B 未动）** 连续 `0xFF` 空间。
+      - `0x080A6B00 .. 0x080AB33B`：当前由 **Beta v1.9.2 / v2.0** 七个阶段占用（Stage 1 `0x080A6B00..0x080A6BBF`、Stage 2 `0x080A6C00..0x080A81FF`、Stage 3 `0x080A8200..0x080A874D`、Stage 4 `0x080A9000..0x080A9F27`、Stage 5 `0x080AA000..0x080AA43F`、Stage 6 `0x080AA500..0x080AA983`、Stage 7 `0x080AA9A0..0x080AB33B`）；尾部仍留 **`0x080AB33C .. 0x080ABFFF`（3,268 B）** 连续 `0xFF` 空间。
   - `0x0A0000 .. 0x0E0FFF`：内嵌的多品牌 **X5 热靴底座子固件镜像**（Cortex-M0+ / Thumb，运行基址 **`0x08002000`**，底座前 8 KB `0x08000000..0x08001FFF` 为底座独立 Bootloader）：
     - `X5N`（尼康）：`0x0A0000 .. 0x0A7FFF`（32 KB）
     - `X5O`（OM/松下）：`0x0A8000 .. 0x0AFFFF`（32 KB）
@@ -321,6 +336,64 @@ it32/
 ## 7. 修改日志 (Changelog)
 
 > 规范：自 `2026-12-04` 起，**每一次代码修改均同步在此记录**，保持文档、脚本与二进制产物严格一致。
+
+### `2026-12-25`（Beta Stage 7 v2.0_shoot 实机验收通过 & 设为当前全功能尝鲜版）— `beta/v2.0_shoot`
+- **实机验收结论**：
+  - 用户确认此前误用机身 `TEST` 键测试单拍模式（`0x0803042A -> 0x08027230` 按设计保留全量 `0xB1 + 0xBC` 同步）；改按相机快门实测后，**`单拍` 模式按快门不再覆写从灯功率**，**`群拍` 模式平时调参数不发包**，重开抽屉显示状态亦正常。
+  - 二进制产物无改动（仍为 `a1f8c27732a056f29910880ef84254ec` / `d9a89c0ff1ba27b0956d4ed4f4905f92`）。
+- **文档同步**：同步更新 `README.md`、`handoff.md`、`beta/README.md` 与 `固件升级指南.txt`，明确将 `beta/v2.0_shoot/iT32_V1.18.bin` 标注为当前**全功能尝鲜版**（可供尝鲜，后续优化现有功能并修复已知 Bug 后再转正至 `releases/`），并推送 Stage 5–7 全部变更至 GitHub。
+
+### `2026-12-24`（Beta Stage 7 v2.0_shoot 修复：重开上拉抽屉后 `单拍/群拍` 按钮显示回退为 `默认`）— `beta/v2.0_shoot`
+- **根因**：原 `STUB_DRAWER_BUILD_SHOOT @ 0x080AB080` 在 `roll_btn` 创建前提前调用了 `VA_HELPER_SYNC_SHOOT_BTN`，导致其 `lv_obj_get_child(scroll, -2)` 命中垫片而非 `shoot_btn`，重开抽屉时新建的按钮停留在硬编码初始文案 `"默认"`（实际 `SRAM_SYS_FLAGS` bits `28..29` 状态未丢）。
+- **修复**：移除 `STUB_DRAWER_BUILD_SHOOT` 内提前调用；新增 `STUB_SYNC_ROW4 @ 0x080AB330`（12 B），挂钩 `STUB_DRAWER_BUILD_ROLL` 末尾 `0x080AA884`（待 `shoot_btn` [`child -2`] 与 `roll_btn` [`child -1`] 均创建完成后再顺序调用 `VA_HELPER_SYNC_ROLL_BTN` 与 `VA_HELPER_SYNC_SHOOT_BTN`）。
+- **验证与产物**：`verify_v20_shoot.py` 新增 `单拍`/`群拍` 重开抽屉回归测试，4/4 套件全部 PASS。
+  - Body MD5：`a1f8c27732a056f29910880ef84254ec`｜Full MD5：`d9a89c0ff1ba27b0956d4ed4f4905f92`
+  - 改动字节：较 `v2.0_rollcall` `1,796 B`｜较原版 `38,477 B`｜剩余空闲 Flash：`0x080AB33C..0x080ABFFF`（`3,268 B`）。
+
+### `2026-12-24`（Beta Stage 7 v2.0_shoot：抽屉第 4 行新增 `默认 / 单拍 / 群拍` 切换 + EEPROM 掉电记忆）— `beta/v2.0_shoot`
+- **构建脚本与验证**：`tools/patch_v20_shoot.py`、`tools/verify_v20_shoot.py`（基于已实机验收通过的 `beta/v2.0_rollcall/iT32_V1.18.bin` `8bd88524cb0a35849b17132c0d87ebab`，输出至独立目录 `beta/v2.0_shoot/iT32_V1.18.bin`）。
+- **核心改动（Flash `0x080AA9A0..0x080AB323`，0 B 新增静态 SRAM 上限、0 B X5 底座改动、启动清零上限 `0x0809D11C == 0x2001FF78` 不变）**：
+  - **状态与掉电记忆**：在 `SRAM_SYS_FLAGS (0x2001FE7C)` bits `28..29` (`0x30000000`) 存储 `shoot_mode`（`0=默认`, `1=单拍`, `2=群拍`），并持久化至 `v1.8.2` 原生 EEPROM 扩展池 bits `37..38`（`[0x2001FEDC+4]` bits `5..6`；挂钩 `0x080AA29E` 打包与 `0x080A5B62` 解包，非法值 `3` 钳位至 `0`）。
+  - **抽屉第 4 行拆分与字库（纯 `selector=0`、零 `LV_STYLE_OPA`）**：将 `roll_btn` 宽度由 `298` 缩至 `142` (`0x080AA7CE`)，挂钩 `0x080AA7C2 -> STUB_DRAWER_BUILD_SHOOT @ 0x080AB080` 在 `roll_btn` 创建前插入 `shoot_btn`（`148×60 @ (162,220)`，`drawer_scroll` `child -2`，保持 `roll_btn` 为 `child -1`）；新增 5 字常规细体 4bpp 字库 `VA_FONT_SHOOT_20 @ 0x080AA9C0`（`单,拍,群,认,默`，`1,020 B`，`fallback=0x0806FFD0`）。点击循环 `默认 (#242424/#3A3A3A) → 单拍 (#1A332A/#2ECC71) → 群拍 (#3D2B00/#FD9F0A) → 默认`，从 `群拍` 切回 `默认`/`单拍` 时自动失效 RF 影子缓存（`0x20000854`/`0x20000859` 置 `0xFE`）以补发待同步改动。
+  - **合体 TX 发包行为（分体 X5 模式 100% 保持原样）**：
+    - `0x0802746A -> STUB_POLL_SHOOT_GATE @ 0x080AB220`：`群拍` 下静默主循环待机差分同步（保留 APSR 供 `it ne; popne.w` 正常退出；显式操作 `TEST/Roll Call/造型灯/变焦/Beep/预设/Undo` 仍实时生效）。
+    - `0x0802988E -> STUB_SHUTTER_C0 @ 0x080AB260`：`群拍` 下快门触发 `0x0802DA64` 全量下发 `0xC0` + 所有 `0xB1` 模式（自动兼容 `Solo/HOLD`）。
+    - `0x080298A6 -> STUB_SHUTTER_DA64 @ 0x080AB290` & `0x08029942 -> STUB_SHUTTER_FULLSYNC @ 0x080AB2C0`：`单拍` 下跳过冗余 `0x0802DA64` 与 `tx_full_sync (0x08018E84)`。
+    - `0x08029C6E -> STUB_SHUTTER_BC @ 0x080AB2F0`：`单拍` 下若 `[0x20000859+grp] == pwr` 则跳过冗余 `0xBC` 包，否则更新影子缓存并立即补发。TTL `0xB9` 与触发帧 `0xD5 0x19` 在三模式下均照常发送。
+- **验证结果**：`verify_v20_shoot.py` 4/4 套件全部 PASS（完整性/MD5/0 B X5 差异/9 处钩子/几何与字库 ABI/零 `LV_STYLE_OPA`；抽屉拆分 `child -2/-1` 与点击循环；EEPROM 四字段共存无串扰与非法值钳位；三模式 RF 行为矩阵）。
+- **构建产物 (`beta/v2.0_shoot/iT32_V1.18.bin`)**：
+  - Body MD5：`f8b3aad13226e0619ea3b06ba94c9f2d`
+  - Full MD5：`83f1713a74d737057aff0dd580632c2c`
+  - 改动字节：较 `v2.0_rollcall` `1,785 B`｜较原版 `38,469 B`｜剩余空闲 Flash：`0x080AB324..0x080ABFFF`（`3,292 B`）（待实机验收）。
+
+### `2026-12-24`（Beta Stage 6 v2.0_rollcall：上滑抽屉底部 `Roll Call` 长按逐组点名模式）— `beta/v2.0_rollcall`
+- **构建脚本与验证**：`tools/patch_v20_rollcall.py`、`tools/verify_v20_rollcall.py`（基于 `beta/v2.0_beep/iT32_V1.18.bin` `fed80416ebb857c2e88f430708bd85a9`，输出至独立目录 `beta/v2.0_rollcall/iT32_V1.18.bin`）。
+- **核心改动（Flash `0x080AA500..0x080AA983`，0 B 新增静态 SRAM 上限、0 B 新字库、0 B X5 底座改动、启动清零上限 `0x0809D11C == 0x2001FF78` 不变）**：
+  - **状态存储**：复用 `SRAM_SYS_FLAGS (0x2001FE7C)` bits `19..27` (`0x0FF80000`) 存放 `rc_state`（bits `19..20`：`0=IDLE, 1=ARMED, 2=ACTIVE, 3=ABORT_WAIT`）、`rc_grp`（bits `21..23`）、`rc_phase`（bit `24`）及 `rc_saved_solo`（bits `25..27`）；16 位毫秒时间戳存于既定清零空隙 `0x2001FF0A`（`u16`，支持 16 位回绕）；`roll_btn` 为 `drawer_scroll` 最后一个子控件（0 B 控件指针 SRAM）。
+  - **抽屉第 4 行布局（纯 `selector=0`、零 `LV_STYLE_OPA`）**：挂钩 `0x080A7B7C -> STUB_DRAWER_BUILD_ROLL @ 0x080AA780`，先创建 `1×10 @ (0,286)` 底部垫片，再创建 `roll_btn` (`298×60 @ (12,220)`)，复用原厂字库 `0x0806FFD0` 显示 `"Roll Call"`（闲置 `#242424/#3A3A3A`，`ARMED/ACTIVE` 为 `#FD9F0A` 黄底反馈；佳能显示 `"Roll:A..E"`，非佳能显示 `"Roll:M,A..D"`）。
+  - **长按启动、时序与打断**：`CB_ROLL_BTN @ 0x080AA6A0` 使用 LVGL v8.2 实际事件码（`PRESSED=1`, `PRESS_LOST=3`, `LONG_PRESSED=5`, `RELEASED=8`）；长按变黄进入 `ARMED`、松手保存原 Solo 状态并启动 `ACTIVE`；`STUB_POLL_ROLL @ 0x080AA8C0`（挂钩 `0x080A9C4C`）每组先切换 Solo 并显示 `"Roll:X"`，`500 ms` 后若 `[0x20000AFA+g] != 2 (OFF)` 则调用 `FN_TEST_FLASH (0x08030400)`（使用 `0xD5 0x09` 不污染 Undo/Redo，不发 `0xD4` 故蜂鸣器跟随各组实际设置），`OFF` 组保持不发光但保留 UI 显示完整 `1.0 s`；中途任意时刻按下按钮立即中止、恢复原 `saved_solo` 并进入 `ABORT_WAIT` 防误触重入；关闭抽屉或离开 TX 模式自动中止并恢复。
+- **验证结果**：`verify_v20_rollcall.py` 4/4 套件全部 PASS（完整性/MD5/0 B X5 差异/钩子/字符串/零 `LV_STYLE_OPA`；抽屉构建与 `r4..r9` 保护；佳能 `A..E` 与非佳能 `M,A..D` 全流程含 `OFF` 跳过发光、16 位时间戳回绕、零 `0xD4`；短按忽略、`PRESS_LOST` 取消、点击打断与 `ABORT_WAIT`、关抽屉自动中止）。
+- **构建产物 (`beta/v2.0_rollcall/iT32_V1.18.bin`)**：
+  - Body MD5：`8bd88524cb0a35849b17132c0d87ebab`
+  - Full MD5：`efd3e651cbeb5c005d0dec645b216a6a`
+  - 改动字节：较 `v2.0_beep` `1,062 B`｜较原版 `36,696 B`｜剩余空闲 Flash：`0x080AA984..0x080ABFFF`（`5,756 B`）（待实机验收）。
+
+### `2026-12-24`（Beta Stage 5 v2.0_beep：双击弹窗新增引闪组 `Beep` 蜂鸣器开关 + 预设/撤销重做/掉电记忆）— `beta/v2.0_beep`
+- **构建脚本与验证**：`tools/patch_v20_beep.py`、`tools/verify_v20_beep.py`（基于 `beta/v2.0_full/iT32_V1.18.bin` `f38f108fde782b861802b1e3e9d6cd75`，输出至独立目录 `beta/v2.0_beep/iT32_V1.18.bin`）。
+- **核心改动（Flash `0x080AA000..0x080AA43F`，0 B 新增静态 SRAM、0 B 新字库、0 B X5 底座改动、启动清零上限 `0x0809D11C == 0x2001FF78` 不变）**：
+  - **状态与协议**：在 `SRAM_SYS_FLAGS (0x2001FE7C)` 分配 bits `14..18` (`0x0007C000`) 保存 5 组 `beep_off_mask`（`0 = Beep ON` 默认，`1 = Beep OFF`，天然兼容旧 EEPROM/预设/零初始化 SRAM）。`HELPER_BEEP_SEND @ 0x080AA010`：无线组下发 `FN_RF_SEND_A9(grp, 0xD4, beep_off ^ 1)`（`0x08022DBC`），非佳能本机 M 组（`grp==0 && [0x200000BC]!=1`）直接写 `[0x2000153C]`（`0x2000152C+0x10`）。
+  - **双击弹窗第 3 行三键并排（`popup_card 290×152 px`, `y=102, h=38`, 总宽 `10+84+6+68+6+106+10=290`）**：
+    - `popup_zoom_btn`：`0x0809E782` (`7c21→5421`, 宽 `124→84`)、`0x0809E78C` (`01210e22→01210a22`, `x 14→10`)。
+    - `popup_minp_btn`：`0x080A4588` (`7c21→6a21`, 宽 `124→106`)、`0x080A4594` (`9822→ae22`, `x 152→174`)。
+    - `popup_beep_btn`（`68×38 @ (100,102)`，作为 `popup_card` 最后一个子控件，0 B SRAM）：挂钩 `0x080A45FA -> STUB_POPUP_BUILD_BEEP @ 0x080AA180`、`0x0809EB36 -> HELPER_POPUP_SYNC_BEEP @ 0x080AA0E0`；灰底 `#2D2D2D`，复用原厂字库 `0x0806FFD0` 显示 `"Beep"`（`#FFFFFF` 开 / `#666666` 关，纯 `selector=0`、零 `LV_STYLE_OPA`），点击回调 `CB_BEEP_BTN_CLICK @ 0x080AA100` 即时翻转状态、发送 `0xD4`/写本机并置 EEPROM 脏标。
+  - **掉电记忆（v1.8.2 原生 EEPROM 扩展池 bits `32..36` = `[0x2001FEDC+4]` bits `0..4`）**：挂钩 `0x080A8602 -> STUB_EEPROM_PACK_BEEP @ 0x080AA280` 与 `0x080A5B62 -> STUB_EEPROM_UNPK_BEEP @ 0x080AA2C0`（开机不主动发 RF）。
+  - **6 组全参数预设（`b2` bit 7，零额外 Sector 2 字节、兼容旧 v1.9 预设）**：挂钩 `0x080A65DA -> STUB_PRESET_SAVE_BEEP @ 0x080AA300`（显式装载 `0x2001FEBA`）与 `0x080A67DE -> STUB_PRESET_APPLY_BEEP @ 0x080AA340`（应用时恢复标志并实时下发 `0xD4`/写本机）。
+  - **Undo/Redo 16 字节快照（byte 15，零额外 SRAM）**：挂钩 `0x080A93EC -> STUB_UNDO_CAPTURE_BEEP @ 0x080AA3C0`、`0x080A95BA -> STUB_UNDO_RESTORE_BEEP @ 0x080AA400`，并将 `CB_UNDO_BTN (0x080A99DA)` 与 `POLL_FULL (0x080A9BDE)` 升级为完整 16 字节（4 word）比较以捕获纯 `Beep` 变动。
+- **验证结果**：`verify_v20_beep.py` 5/5 套件全部 PASS（完整性/MD5/0 B X5 差异/Row 3 几何/零 `LV_STYLE_OPA`；弹窗创建/同步/点击无线 `0xD4` 与本机 `0x2000153C`；EEPROM 三字段共存无串扰；预设保存/应用与 v1.9 兼容性；Undo/Redo 16 字节比较与恢复）。
+- **构建产物 (`beta/v2.0_beep/iT32_V1.18.bin`)**：
+  - Body MD5：`fed80416ebb857c2e88f430708bd85a9`
+  - Full MD5：`3012d3aadab4680cdc3a3055ccb644bc`
+  - 改动字节：较 `v2.0_full` `812 B`｜较原版 `35,641 B`｜剩余空闲 Flash：`0x080AA440..0x080ABFFF`（`7,104 B`）（待实机验收）。
 
 ### `2026-12-24`（Beta Stage 2→3→4 修复：Solo/HOLD 半按快门被 Pogo `0xB0` 回传覆写为 OFF）— `beta/v2.0_solo_hold` / `beta/v2.0_solo_lock` / `beta/v2.0_full`
 - **根因**：Stage 2 的 `STUB_EFF_MODE_POGO @ 0x08028778` 在发往 `X5C` 的 Pogo TX `0xD0` 包中将 Solo 静音组或 `HOLD` 全部组伪装为 `mode = 2 (OFF)`；用户半按快门对焦时，`X5C` 经 SPI 与机身交互后向 iT32 回传 Pogo RX `0xB0` 状态包（`0x08028E94 -> bl 0x0801CD24 -> bl 0x0801D13C`），`0x0801D008`（暂存循环写 `0x2001FC00`）、`0x0801D392`（提交循环写回 `0x20000AFA/0B05/0B26`）与索尼单组 M 路径 `0x0801CFA8` 会无条件把回传的 `OFF` 覆写回真实组模式，导致静音组永久变 `OFF`。
