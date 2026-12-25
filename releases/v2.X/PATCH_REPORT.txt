@@ -1,0 +1,103 @@
+Godox iT32 V1.18 Patch Report — beta/v2.X (Canon Detached TTL Brightness Surge Fix)
+Base: beta/v2.0_shoot/iT32_V1.18.bin (Body MD5: a1f8c27732a056f29910880ef84254ec)
+  f:0x0c0bf0 ( 24B) [X5C] STUB_TTL_FEC_GUARD (0x20000110)
+  f:0x0bcf24 ( 4B) [X5C] Hook 0x08006F24 -> STUB_TTL_FEC_GUARD: 395d411a -> 03f064fe
+  f:0x0dc0e0 ( 24B) [X5C2] STUB_TTL_FEC_GUARD (0x20000110)
+  f:0x0d8048 ( 4B) [X5C2] Hook 0x08007048 -> STUB_TTL_FEC_GUARD: 395d411a -> 04f04af8
+  f:0x09ab00 (84B / 96B) [iT32] Rebuild STUB_RX_CMD_BB (preserve SRAM_RX_CAM_FEC on 0xB1 val==0)
+  f:0x096bc0 (1248B) [iT32 OPT] Erase dead v1.8 VA_HELPER_DRAWER_BUILD (0x080A2BC0..0x080A309F -> 0xFF)
+  f:0x09f340 ( 44B) [iT32 OPT] HELPER_GET_SCROLL_CHILD (child 5=solo, 6=undo)
+  f:0x09b302 ( 6B) [iT32 OPT] HELPER_SYNC_SOLO_BTN read child 5 (reclaim 0x2001FF00): dff800412468 -> 052104f01cf8
+  f:0x09d782 ( 6B) [iT32 OPT] HELPER_SYNC_UNDO_BTN read child 6 (reclaim 0x2001FF04): dff824010468 -> 062101f0dcfd
+  f:0x09ba80 ( 6B) [iT32 OPT] NOP STUB_DRAWER_BUILD_V20 write 0x2001FF00: dff868010760 -> 00bf00bf00bf
+  f:0x09bd88 ( 6B) [iT32 OPT] NOP STUB_BAR_PRE_CLR_V20 clear 0x2001FF00: dff80c201160 -> 00bf00bf00bf
+  f:0x09bdb8 ( 6B) [iT32 OPT] NOP STUB_POLL_V20_TAIL clear 0x2001FF00: dff838201160 -> 00bf00bf00bf
+  f:0x09de84 ( 6B) [iT32 OPT] NOP HELPER_INIT_UNDO_SLOT write 0x2001FF04: dff890100c60 -> 00bf00bf00bf
+  f:0x09db8a ( 6B) [iT32 OPT] NOP STUB_POLL_FULL clear 0x2001FF04: dff8c8201160 -> 00bf00bf00bf
+  f:0x09dd82 ( 6B) [iT32 OPT] NOP STUB_BAR_CLR_FULL clear 0x2001FF04: dff808201160 -> 00bf00bf00bf
+X5C  checksum: 0x00364ccc -> 0x00363ba9
+X5C2 checksum: 0x003b0961 -> 0x003af81f
+STUB_RX_CMD_BB size: 84 B / 96 B
+X5C_STUB_TTL_FEC_GUARD size: 24 B @ 0x0800ABF0
+X5C2_STUB_TTL_FEC_GUARD size: 24 B @ 0x0800B0E0
+Dead Flash reclaimed: 1248 B (0x080A2AF4..0x080A309F = 1,452 B contiguous 0xFF)
+HELPER_GET_SCROLL_CHILD size: 44 B @ 0x080AB340
+Static SRAM reclaimed: 8 B contiguous (0x2001FF00..0x2001FF07 = 64 flag bits)
+Diff vs v2.0_shoot: 1350 B | Diff vs stock: 37448 B
+Body MD5: 3f1e9c0d09f42a7ac586575f99439e15
+Full MD5: b9676f9c2039dd05e68426b4031ebdc0
+
+=== v2.X UI Polish Pass ===
+  VA 0x0809C274 (3176B) FONT_DRW_CN_24 (12 CN glyphs, px=23 lh=28, fb->EN_24)
+  VA 0x080AB380 (2336B) FONT_DRW_EN_24 (21 EN glyphs, px=23 lh=28, fb->0x0806FFD0)
+  VA 0x080A2B00 ( 136B) HELPER_STYLE_BACK_BTN (selector=0)
+  VA 0x080A2BC0 (  12B) STUB_BACK v1.5 modlamp back btn (52x36@(6,6))
+  VA 0x0809DCF0 ( 4B) Hook v1.5 modlamp back btn -> boxed: aaf78cfc -> 04f066ff
+  VA 0x080A2BE0 (  12B) STUB_BACK v1.6 zoom back btn (50x32@(4,4))
+  VA 0x0809F272 ( 4B) Hook v1.6 zoom back btn -> boxed: a9f7cbf9 -> 03f0b5fc
+  VA 0x080A2C00 (  12B) STUB_BACK v1.7 alias back btn (52x32@(4,4))
+  VA 0x080A0EFA ( 4B) Hook v1.7 alias back btn -> boxed: a7f787fb -> 01f081fe
+  VA 0x080A2C20 (  12B) STUB_BACK v1.8 minp back btn (56x34@(6,6))
+  VA 0x080A4948 ( 4B) Hook v1.8 minp back btn -> boxed: a3f760fe -> fef76af9
+  VA 0x080A2C40 (  12B) STUB_BACK v2.0 preset back btn (76x30@(10,3))
+  VA 0x080A6FF0 ( 4B) Hook v2.0 preset back btn -> boxed: a1f70cfb -> fbf726fe
+  VA 0x080A7018 ( 6B) v2.0 preset back icon -> CENTER(0,0): 00230e220721 -> 002300220921
+  VA 0x080A2C80 (  36B) STR_SHOOT_MODES_V2[3] (默认拍/单拍/群拍)
+  VA 0x080A2CC0 ( 204B) HELPER_SYNC_SHOOT_V2 (green brd on 单拍/群拍)
+  VA 0x080AAF00 ( 4B) Redirect HELPER_SYNC_SHOOT_BTN -> V2: f8b5dff8 -> f7f7debe
+  VA 0x080A7634 ( 2B) drawer_scroll h 146 -> 156: 9222 -> 9c22
+  VA 0x080A763C ( 2B) drawer_scroll y 26 -> 16: 1a23 -> 1023
+  VA 0x080A7698 ( 4B) all_bar size 180x64 -> 166x54: b4214022 -> a6213622
+  VA 0x080A76A2 ( 2B) all_bar align y 4 -> 0: 0423 -> 0023
+  VA 0x080A7722 ( 4B) all_bar minus 52x60 -> 50x50: 34213c22 -> 32213222
+  VA 0x080A77C2 ( 4B) all_bar plus  52x60 -> 50x50: 34213c22 -> 32213222
+  VA 0x080A784E ( 4B) 光比锁 align (198,25) -> (184,27): 1923c622 -> 1b23b822
+  VA 0x080A785A ( 6B) lock_sw align (256,21) -> (258,27): 152340f20012 -> 1b2340f20212
+  VA 0x080A2C60 (  20B) STUB_CREATE_LOCK_SW (w=53, h=29)
+  VA 0x080A7864 ( 4B) Hook lock_sw create -> STUB_CREATE_LOCK_SW: aff796ff -> fbf7fcf9
+  VA 0x080A7382 ( 6B) Solo active text -> white (#FFFFFF): 00209bf77afb -> 00bf9bf723fc
+  VA 0x080A789A ( 4B) 预设 size -> 144x56: 8e214022 -> 90213822
+  VA 0x080A78A4 ( 4B) 预设 align -> (164,82) [R2R]: 4c230c22 -> 5223a422
+  VA 0x080A794E ( 4B) 全体OFF size -> 144x56: 94214022 -> 90213822
+  VA 0x080A7958 ( 4B) 全体OFF align -> (12,214) [R4L]: 4c23a222 -> d6230c22
+  VA 0x080A7A04 ( 4B) Solo size -> 144x56: 8e214022 -> 90213822
+  VA 0x080A7A0E ( 4B) Solo align -> (12,148) [R3L]: 94230c22 -> 94230c22
+  VA 0x080A7ABE ( 4B) Undo size -> 144x56: 94214022 -> 90213822
+  VA 0x080A7AC8 ( 4B) Undo align -> (12,82) [R2L]: 9423a222 -> 52230c22
+  VA 0x080A9ED0 ( 2B) Undo icon x -> 14: 1822 -> 0e22
+  VA 0x080A9F08 ( 2B) Undo text x -> 46: 3a22 -> 2e22
+  VA 0x080A7B4C ( 2B) spacer h -> 20: 0a22 -> 1422
+  VA 0x080A7B54 ( 2B) spacer y -> 255 (255+20=275, clears R4 y=270): d623 -> ff23
+  VA 0x080AA7CE ( 6B) Roll Call size -> 144x56: 8e2100bf3c22 -> 902100bf3822
+  VA 0x080AA7DA ( 4B) Roll Call align -> (164,148) [R3R]: dc230c22 -> 9423a422
+  VA 0x080AB092 ( 4B) Shoot size -> 144x56: 94213c22 -> 90213822
+  VA 0x080AB09C ( 4B) Shoot align -> (164,214) [R4R]: dc23a222 -> d623a422
+  VA 0x080A76CA ( 2B) all_bar border_w 1 -> 0: 0121 -> 0021
+  VA 0x080A78CC ( 2B) 预设 border_w 1 -> 0: 0121 -> 0021
+  VA 0x080A7980 ( 2B) 全体OFF border_w 1 -> 0: 0121 -> 0021
+  VA 0x080A7A36 ( 2B) Solo border_w 1 -> 0: 0121 -> 0021
+  VA 0x080A7AF0 ( 2B) Undo border_w 1 -> 0: 0121 -> 0021
+  VA 0x080AA802 ( 2B) Roll Call border_w 1 -> 0: 0121 -> 0021
+  VA 0x080AB0C4 ( 2B) Shoot border_w 1 -> 0: 0121 -> 0021
+  VA 0x080A36C0 ( 2B) CB_ALL_OFF release border_w 1 -> 0: 0121 -> 0021
+  VA 0x080A39EE ( 2B) all_bar shake end border_w 1 -> 0: 0121 -> 0021
+  VA 0x080A7BC8 ( 4B) Drawer DRW_20 (光比锁/全体OFF) -> DRW_CN_24: 0x080A1480 -> 0x0809C274
+  VA 0x080A7BDC ( 4B) Drawer PRESET_20 (预设) -> DRW_CN_24: 0x080A5480 -> 0x0809C274
+  VA 0x080A7BF4 ( 4B) Drawer STOCK_24 (Solo/HOLD) -> DRW_CN_24: 0x0806FFD0 -> 0x0809C274
+  VA 0x080A9F24 ( 4B) Undo text STOCK_24 -> DRW_CN_24: 0x0806FFD0 -> 0x0809C274
+  VA 0x080AA8A0 ( 4B) Roll Call STOCK_24 -> DRW_CN_24: 0x0806FFD0 -> 0x0809C274
+  VA 0x080AB15C ( 4B) Shoot SHOOT_20 -> DRW_CN_24: 0x080AA9C0 -> 0x0809C274
+  VA 0x080AB160 ( 4B) Shoot initial label -> 默认拍: 0x080AA9A0 -> 0x080A2C80
+  VA 0x080A8750 (2204B) FONT_CREDIT_15 (25 glyphs, px=15 lh=19, fb->0x0806FFD0)
+  VA 0x080A2DC0 (  67B) STR_LOCK_CREDITS (3 lines UTF-8)
+  VA 0x080A2E20 (  92B) STUB_LOCK_CREDITS (selector=0)
+  VA 0x0805B8C8 ( 4B) Hook lock screen builder -> STUB_LOCK_CREDITS: fef7b0fd -> 47f0aafa
+  VA 0x0805B918 ( 6B) Lock CN prompt -> TOP_LEFT (46,18): 00232e220721 -> 12232e220121
+  VA 0x0805B934 ( 2B) Lock CN prompt line_space 14 -> 8: 0e21 -> 0821
+  VA 0x0805B8EE ( 6B) Lock EN prompt -> TOP_LEFT (26,20): 00231a220721 -> 14231a220121
+  VA 0x0805B90A ( 2B) Lock EN prompt line_space 13 -> 8: 0d21 -> 0821
+FONT_DRW_CN_24: 3176 B @ 0x0809C274 (line_h=28, fb=0x080AB380)
+FONT_DRW_EN_24: 2336 B @ 0x080AB380 (line_h=28, fb=0x0806FFD0)
+UI Polish diff vs TTL+opt base: 7371 B | Diff vs stock: 44723 B
+Body MD5: 03b4ff7cb676dc97ef3adbe8fa318244
+Full MD5: 0aeb61f7e8401d22a9283ce6561a7e71

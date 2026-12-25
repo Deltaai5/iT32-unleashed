@@ -2,21 +2,22 @@
 
 本目录专用于存放**正在开发、实验或尚未完成实机验收的测试版固件**，与根目录官方原版 `iT32_V1.18.bin` 及 `releases/` 中所有已验证稳定版严格物理隔离。
 
-## 当前活跃 Beta 测试版（未转正）
+## 历史 Beta 中间版（`v2.X` 已正式转正至 `releases/v2.X/`）
 
-以下 7 个阶段构建均为 **Beta 测试版**，尚未完成全部转正流程；日常拍摄请优先使用 `releases/v1.6.1` 或 `releases/v1.9.1`。
+`v2.X` 已完成佳能实机验收并正式发布至 **`releases/v2.X/iT32_V1.18.bin`**（Body MD5：`03b4ff7cb676dc97ef3adbe8fa318244`｜Full MD5：`0aeb61f7e8401d22a9283ce6561a7e71`）。
+> **推荐说明**：**佳能用户强烈建议更新 `releases/v2.X`**（已彻底修复佳能分体 TTL 亮度暴增）；**其他品牌用户（索尼 / 尼康 / 富士 / OM / 徕卡）也可以更新 `v2.X`**（X5 底座 `0 B` 改动），但可能存在**未验证但影响很小的 Bug**，若介意可以选择 `releases/v1.9.1`，同时非常欢迎反馈！
 
-> **全功能尝鲜版说明**：当前最新全功能尝鲜版为 **`beta/v2.0_shoot/iT32_V1.18.bin`**（集成 Solo/HOLD、三击锁组、抽屉 Undo/Redo、Beep 蜂鸣器开关、Roll Call 逐组点名、默认/单拍/群拍切换），可供尝鲜体验；后续还会进一步优化现有功能并修复已知 Bug（含 Stage 1 佳能分体 TTL 亮度暴增问题）后再转正归档至 `releases/`。
+以下 7 个目录为 `v2.X` 转正前的阶段中间记录：
 
 | 目录 | 阶段 / 特性摘要 | Body MD5 | Full MD5 | 当前状态 |
 | :--- | :--- | :--- | :--- | :--- |
-| `v1.9.2_x5c_ttl_fix/` | **Stage 1**：佳能分体 TTL FEC 显示同步（`0xBB`）+ A 组 `OFF` 闪退修复 + 差分残余 FEC 实验补丁 | `554181ec613341bde5c292760f62d6a8` | `b858a83ea13ddaec92ce253fee4eba28` | **Beta**：同步与 A 组 OFF 正常；**佳能分体 TTL 亮度暴增仍未解决** |
-| `v2.0_solo_hold/` | **Stage 2**：可滚动三行抽屉 + 无损 `Solo / HOLD` + 零图层无卡顿变灰 + 滑块修复 + Pogo `0xB0` 半按快门守卫 | `a244faa3f6bb0bba74dc144c56df5a49` | `da13780aabb1aa0875870c1c73baa54d` | **Beta**：Pogo `0xB0` 修复仿真 4/4 PASS，待实机复测 |
-| `v2.0_solo_lock/` | **Stage 3**：三击 BAR 单组 `LOCK` + EEPROM bits `25..29` 持久化 + 强制解锁（含 Pogo `0xB0` 保护） | `b6ea1d46ace014708033ccc044a7774b` | `3302497ba6bc8f88460f2178358a1107` | **Beta**：仿真 3/3 PASS，待实机复测 |
-| `v2.0_full/` | **Stage 4**：抽屉右下角 `Undo/Redo` 全 6 参数快门快照 + 完整 TX 快门触发捕获（继承 Stage 1–3） | `f38f108fde782b861802b1e3e9d6cd75` | `f218dc2f87fe41f381d30385dbd3483e` | **Beta**：仿真 3/3 PASS，待实机复测（含 Stage 1 未解 TTL 亮度问题） |
-| `v2.0_beep/` | **Stage 5**：双击弹窗第 3 行新增引闪组 `Beep` 蜂鸣器开关（灰底白字开/灰字关）+ 预设/撤销重做/掉电记忆 | `fed80416ebb857c2e88f430708bd85a9` | `3012d3aadab4680cdc3a3055ccb644bc` | **Beta**：仿真 5/5 PASS，待实机验收（含 Stage 1 未解 TTL 亮度问题） |
+| `v1.9.2_x5c_ttl_fix/` | **Stage 1**：佳能分体 TTL FEC 显示同步（`0xBB`）+ A 组 `OFF` 闪退修复 + 差分残余 FEC 实验补丁 | `554181ec613341bde5c292760f62d6a8` | `b858a83ea13ddaec92ce253fee4eba28` | **Beta**：同步与 A 组 OFF 正常；**佳能分体 TTL 亮度暴增仍未解决**（已在 `releases/v2.X/` 修复） |
+| `v2.0_solo_hold/` | **Stage 2**：可滚动三行抽屉 + 无损 `Solo / HOLD` + 零图层无卡顿变灰 + 滑块修复 + Pogo `0xB0` 半按快门守卫 | `a244faa3f6bb0bba74dc144c56df5a49` | `da13780aabb1aa0875870c1c73baa54d` | **Beta**：Pogo `0xB0` 修复仿真 4/4 PASS |
+| `v2.0_solo_lock/` | **Stage 3**：三击 BAR 单组 `LOCK` + EEPROM bits `25..29` 持久化 + 强制解锁（含 Pogo `0xB0` 保护） | `b6ea1d46ace014708033ccc044a7774b` | `3302497ba6bc8f88460f2178358a1107` | **Beta**：仿真 3/3 PASS |
+| `v2.0_full/` | **Stage 4**：抽屉右下角 `Undo/Redo` 全 6 参数快门快照 + 完整 TX 快门触发捕获（继承 Stage 1–3） | `f38f108fde782b861802b1e3e9d6cd75` | `f218dc2f87fe41f381d30385dbd3483e` | **Beta**：仿真 3/3 PASS |
+| `v2.0_beep/` | **Stage 5**：双击弹窗第 3 行新增引闪组 `Beep` 蜂鸣器开关（灰底白字开/灰字关）+ 预设/撤销重做/掉电记忆 | `fed80416ebb857c2e88f430708bd85a9` | `3012d3aadab4680cdc3a3055ccb644bc` | **Beta**：仿真 5/5 PASS |
 | `v2.0_rollcall/` | **Stage 6**：上滑抽屉底部新增 `Roll Call` 长按逐组点名（`0.5 s` 发光、`OFF` 组保留显示不发光、跟随蜂鸣器设置、点击打断） | `8bd88524cb0a35849b17132c0d87ebab` | `efd3e651cbeb5c005d0dec645b216a6a` | **Beta**：已实机验收通过（仿真 4/4 PASS） |
-| `v2.0_shoot/` | **Stage 7（当前全功能尝鲜版）**：抽屉第 4 行右侧新增 `默认 / 单拍 / 群拍` 切换 + EEPROM 掉电记忆（已修复重开抽屉显示回退 Bug；X5 底座 0 B 改动） | `a1f8c27732a056f29910880ef84254ec` | `d9a89c0ff1ba27b0956d4ed4f4905f92` | **Beta · 已实机验收通过**（4/4 仿真全过；单拍按快门不覆写功率与群拍调参不发包已实机确认，`TEST` 键按设计保持全量同步；继承 Stage 1 未解 TTL 亮度问题） |
+| `v2.0_shoot/` | **Stage 7**：抽屉第 4 行右侧新增 `默认 / 单拍 / 群拍` 切换 + EEPROM 掉电记忆（已修复重开抽屉显示回退 Bug；X5 底座 0 B 改动） | `a1f8c27732a056f29910880ef84254ec` | `d9a89c0ff1ba27b0956d4ed4f4905f92` | **Beta · 已实机验收通过**（作为 `v2.X` 构建基线保留） |
 
 ## 使用规范
 

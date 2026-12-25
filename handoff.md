@@ -1,7 +1,6 @@
 # Godox iT32 V1.18 固件修改交接文档 (Handoff)
 
-> **【当前推荐稳定版】`releases/v1.6.1/iT32_V1.18.bin` 为当前推荐稳定版本，建议所有用户直接升级！**
-> 彻底解决了索尼机身在 `1/512..1/256` 区间调功率重启的重大历史 Bug（已通过 **A7C2 / A9 III / A7M5** 多轮实机测试全部通过），并将 `1/1` 处 `0.1/0.3` 步长切换防误触阈值由 3 格改为 **5 格**；同时包含 `v1.6` 新增的诸多实用功能（单组远程变焦、TX 全局分组 TCM 等）。如需中文灯位别名功能，可选用 `releases/v1.7/iT32_V1.18.bin`；如需上划全局控制台、光比锁、长按 `全体OFF`、每组最低功率限制、**6 组全参数预设管理器**、TX 造型灯掉电记忆及下边缘触控与切屏错位修复，推荐选用最新全功能正式版 **`releases/v1.9.1/iT32_V1.18.bin`**（在 `v1.9` 基础上将 TX 造型灯与最低功率弹窗标题去掉组别字母，统一显示 `造型灯`/`Model` 与 `最低功率`）。**当前全功能尝鲜版为 `beta/v2.0_shoot/iT32_V1.18.bin`**（集成 Solo/HOLD、三击锁组、抽屉 Undo/Redo、Beep 蜂鸣器开关、Roll Call 点名、默认/单拍/群拍切换），可供尝鲜体验，后续将优化现有功能并修复已知 Bug 后再转正为 `releases/`。目前全部 13 个正式版本 **`releases/v1.0` ~ `releases/v1.9.1`** 均已归档至 `releases/`（只读）。完整逆向架构、内存地图、IGBT 查表与修改日志见 `README.md`。
+> **【最新全功能正式版 · 佳能强烈推荐】`releases/v2.X/iT32_V1.18.bin`**：在 `v1.9.1` 基础上集成 `Solo/HOLD`、三击锁组、抽屉 `Undo/Redo`、双击弹窗 `Beep` 蜂鸣器开关、长按 `Roll Call` 逐组点名及 `默认拍/单拍/群拍` 切换，**彻底修复佳能分体 TTL 亮度暴增（2×/3× FEC）**并完成空间优化、UI 精修（`all_bar 166×54`、`光比锁@(184,27)`/`lock_sw@(258,27)`、激活 `Solo` 白字、5 处返回键加框、4 行重排去灰框、统一 `23px/lh=28` 字号、`单拍`/`群拍` 统一绿框）及开机锁屏 3 行署名小字（`15px`）。**佳能用户强烈建议更新 `v2.X`；其他品牌用户（索尼/尼康/富士/OM/徕卡）也可以更新 `v2.X`，但可能存在未验证但影响很小的 Bug，若介意可以选择 `releases/v1.9.1`（或 `releases/v1.6.1`），同时欢迎反馈修复！**目前全部 14 个正式版本 **`releases/v1.0` ~ `releases/v2.X`** 均已归档至 `releases/`（只读）。完整逆向架构、内存地图、IGBT 查表与修改日志见 `README.md`。
 
 ---
 
@@ -22,9 +21,10 @@
 | `releases/v1.8/iT32_V1.18.bin` | v1.7 全功能 + 底部上划跟手全局控制台抽屉（X3 Pro `ALL ±0.3` + 光比锁 + 长按 `全体OFF`）+ 每组独立 `最低功率`（`1/512 / 1/256 / 1/128` 全路径钳位与光比锁联动）+ 自定义组名/最低功率/光比锁全掉电记忆（常规细体、X5 底座 0 改动） | **已实机验收完全通过；6 大验证套件全过（只读）** (Body MD5: `512a5af969fca51978cf1e9b6c872fd9`, Full MD5: `2e8436e0cbd3f4fb397bfc4417d91e63`, 共改 21,344 B) |
 | `releases/v1.8.2/iT32_V1.18.bin` | v1.8 全功能 + TX 切屏 UI 错位崩坏修复 + P0-1 底层资源腾挪（`76 B` 静态 SRAM 腾挪 + `111-bit` 原生 EEPROM 扩展池，X5 底座 0 改动） | **已归档稳定基线；4 大验证套件全过（只读）** (Body MD5: `84e11959a67dd89102bc5de089573a3e`, Full MD5: `dc075d436201ad35a551cd7a86522fce`, 共改 21,761 B) |
 | `releases/v1.9/iT32_V1.18.bin` | v1.8.2 全功能 + **6 组全参数预设管理器**（`预设1..6` + 全圆角语义胶囊 `存入/清除/应用` + `110×34` 放大返回键，全 8 项参数掉电存于 Sector 2 `0x0800BF30`）+ **TX 造型灯亮灭与亮度掉电记忆** + **屏幕下边缘吞触控彻底修复**（全品牌通用、X5 底座 0 改动） | **已实机验收完全通过；5 大验证套件全过（只读）** (Body MD5: `1847cb227d2bf5bce36724b13a9dc4c7`, Full MD5: `e44c8ab0538dd6319f7bc5b49d472e42`, 共改 26,174 B) |
-| **`releases/v1.9.1/iT32_V1.18.bin`** | **【最新全功能正式版】** v1.9 全功能 + TX 造型灯与最低功率弹窗标题去字母（`造型灯` / `Model` / `最低功率`）+ `预` 字对齐原厂 `设` 字（`21×20`, `ofs=(0,-2)`, `adv=22`；0 B 代码/SRAM/X5 改动） | **已实机验收通过（只读）** (Body MD5: `c6ad5a755e36feaaecb765eae7bdf7d9`, Full MD5: `076769063d206d59a263041069512349`, 共改 26,337 B) |
+| `releases/v1.9.1/iT32_V1.18.bin` | v1.9 全功能 + TX 造型灯与最低功率弹窗标题去字母（`造型灯` / `Model` / `最低功率`）+ `预` 字对齐原厂 `设` 字（`21×20`, `ofs=(0,-2)`, `adv=22`；0 B 代码/SRAM/X5 改动） | **已实机验收通过（只读）** (Body MD5: `c6ad5a755e36feaaecb765eae7bdf7d9`, Full MD5: `076769063d206d59a263041069512349`, 共改 26,337 B) |
+| **`releases/v2.X/iT32_V1.18.bin`** | **【最新全功能正式版 · 佳能强烈推荐】** v1.9.1 全功能 + `Solo/HOLD` + 三击 `LOCK` + 抽屉 `Undo/Redo` + `Beep` + 长按 `Roll Call` + `默认拍/单拍/群拍` + **佳能分体 TTL 亮度暴增修复** + 空间优化 + **UI 精修**（`all_bar 166×54`、`光比锁@(184,27)`/`lock_sw@(258,27)`、激活 `Solo` 白字、5 处返回键加框、4 行重排去灰框、统一 `23px/lh=28` 字号、`单拍`/`群拍` 统一绿框、开机锁屏 3 行署名小字 `15px`） | **【最新正式版 · 佳能实机验收通过】佳能用户强烈建议更新；其他品牌也可用（可能存在未验证但影响很小的 Bug，介意可选 `v1.9.1`，欢迎反馈）；6/6 仿真全过（只读）** (Body MD5: `03b4ff7cb676dc97ef3adbe8fa318244`, Full MD5: `0aeb61f7e8401d22a9283ce6561a7e71`, 共改 44,723 B) |
 
-### 1.1 当前开发中的 Beta 测试版（`beta/`，未转正）
+### 1.1 历史 Beta 中间版（`beta/`，`v2.X` 已正式转正至 `releases/v2.X/`）
 
 | 文件路径 | 说明 | 状态 / 校验 |
 | :--- | :--- | :--- |
@@ -34,7 +34,7 @@
 | `beta/v2.0_full/iT32_V1.18.bin` | **Stage 4 Beta**（基于 Stage 3）：抽屉第 3 行右下角 `Undo/Redo` 全 6 参数快门快照（`0x080230F8`/`0x08030C38`/`0x08030CBC`）+ 继承 Stage 1~3 全部改动 | **Beta · 3/3 仿真通过，待实机复测半按快门修复（含 Stage 1 未解 TTL 亮度问题）** (Body MD5: `f38f108fde782b861802b1e3e9d6cd75`, Full MD5: `f218dc2f87fe41f381d30385dbd3483e`, 较原版 34,905 B) |
 | `beta/v2.0_beep/iT32_V1.18.bin` | **Stage 5 Beta**（基于 Stage 4）：双击弹窗第 3 行新增引闪组 `Beep` 蜂鸣器开关（灰底白字开 / 灰底灰字关，无线 `0xD4` + 非佳能本机 `0x2000153C`）+ EEPROM bits `32..36` + 预设 `b2` bit 7 + Undo/Redo byte 15 | **Beta · 5/5 仿真通过，待实机验收（含 Stage 1 未解 TTL 亮度问题）** (Body MD5: `fed80416ebb857c2e88f430708bd85a9`, Full MD5: `3012d3aadab4680cdc3a3055ccb644bc`, 较原版 35,641 B) |
 | `beta/v2.0_rollcall/iT32_V1.18.bin` | **Stage 6 Beta**（基于 Stage 5）：上滑抽屉底部 `Roll Call` 长按逐组点名（佳能 `A..E` / 非佳能 `M,A..D`，`0.5 s` 发光、`OFF` 组保留显示不发光、跟随组蜂鸣器设置、点击立即打断） | **Beta · 已实机验收通过（4/4 仿真全过）** (Body MD5: `8bd88524cb0a35849b17132c0d87ebab`, Full MD5: `efd3e651cbeb5c005d0dec645b216a6a`, 较原版 36,696 B) |
-| `beta/v2.0_shoot/iT32_V1.18.bin` | **Stage 7 Beta（当前全功能尝鲜版）**（基于 Stage 6）：抽屉第 4 行右侧 `默认 / 单拍 / 群拍` 切换（5 字常规字库 + EEPROM bits `37..38` 掉电记忆；已修复重开抽屉显示回退 Bug；仅合体 TX 生效，X5 底座 0 B 改动） | **Beta · 已实机验收通过**（4/4 仿真全过；单拍按快门不覆写功率与群拍调参不发包已确认，`TEST` 键按设计保持全量同步；含 Stage 1 未解 TTL 亮度问题） (Body MD5: `a1f8c27732a056f29910880ef84254ec`, Full MD5: `d9a89c0ff1ba27b0956d4ed4f4905f92`, 较原版 38,477 B) |
+| `beta/v2.0_shoot/iT32_V1.18.bin` | **Stage 7 Beta**（基于 Stage 6）：抽屉第 4 行右侧 `默认 / 单拍 / 群拍` 切换（5 字常规字库 + EEPROM bits `37..38` 掉电记忆；已修复重开抽屉显示回退 Bug；仅合体 TX 生效，X5 底座 0 B 改动） | **Beta · 已实机验收通过**（作为 `v2.X` 构建基线保留） (Body MD5: `a1f8c27732a056f29910880ef84254ec`, Full MD5: `d9a89c0ff1ba27b0956d4ed4f4905f92`, 较原版 38,477 B) |
 | `tools/patch_v192_x5c_ttl_fix.py` / `verify_v192_x5c_ttl_fix.py` | Beta Stage 1 构建与验证脚本（4/4 PASS） | 已同步 |
 | `tools/patch_v20_solo_hold.py` / `verify_v20_solo_hold.py` | Beta Stage 2 构建与验证脚本（4/4 PASS，含 Pogo `0xB0` 循环仿真） | 已同步 |
 | `tools/patch_v20_solo_lock.py` / `verify_v20_solo_lock.py` | Beta Stage 3 构建与验证脚本（3/3 PASS，含 LOCK 组 Pogo `0xB0` 保护仿真） | 已同步 |
@@ -42,6 +42,8 @@
 | `tools/patch_v20_beep.py` / `verify_v20_beep.py` | Beta Stage 5 构建与验证脚本（5/5 PASS，含弹窗/EEPROM/预设/16B Undo 仿真） | 已同步 |
 | `tools/patch_v20_rollcall.py` / `verify_v20_rollcall.py` | Beta Stage 6 构建与验证脚本（4/4 PASS，含抽屉构建/双品牌点名/打断仿真） | 已同步 |
 | `tools/patch_v20_shoot.py` / `verify_v20_shoot.py` | Beta Stage 7 构建与验证脚本（4/4 PASS，含字库/EEPROM/三模式 RF 矩阵仿真） | 已同步 |
+| `tools/patch_v2x_ttl_fix.py` / `verify_v2x_ttl_fix.py` | `v2.X` TTL 修复 + 空间优化构建与验证脚本（4/4 PASS） | 已同步 |
+| `tools/patch_v2x_ui_polish.py` / `verify_v2x_ui_polish.py` | `v2.X` UI 精修与锁屏署名构建与验证脚本（6/6 PASS） | 已同步 |
 | `tools/patch_v191_modlamp_title.py` | v1.9.1 造型灯与最低功率弹窗标题去字母一键构建脚本 | 已通过 |
 | `tools/patch_v19_preset.py` | v1.9 6 组预设管理器 + 造型灯掉电记忆 + 下边缘触控修复一键构建脚本 | 已通过 |
 | `tools/verify_v19_preset.py` | v1.9 5 大机器码与真机 64 KB CCM LVGL 验证套件 | 全通过 |
@@ -63,10 +65,15 @@
 
 ## 2. 已确认的关键底层资源与安全边界（新功能开发直接复用）
 
-1. **可用空闲空间（截至 `Beta v2.0_shoot` 实测）**：
-   - **空闲 Flash**：正式版 `v1.9.1` 占用至 `0x080A6AFF`；当前 Beta Stage 1–7 占用 `0x080A6B00..0x080AB33B`（Stage 1 `0x080A6B00..0x080A6BBF`、Stage 2 `0x080A6C00..0x080A81FF`、Stage 3 `0x080A8200..0x080A874D`、Stage 4 `0x080A9000..0x080A9F27`、Stage 5 `0x080AA000..0x080AA43F`、Stage 6 `0x080AA500..0x080AA983`、Stage 7 `0x080AA9A0..0x080AB33B`），仍余 **`0x080AB33C .. 0x080ABFFF`（`3,268 B`）** 连续 `0xFF` 空闲 Flash。
+1. **可用空闲空间（截至 `Beta v2.X` 空间优化后实测）**：
+   - **空闲 Flash（合计约 `23.83 KB` = `24,403 B`）**：
+     - 尾部连续：`0x080AB36C .. 0x080ABFFF`（**`3,220 B`**，`VA_HELPER_GET_SCROLL_CHILD` 占用 `0x080AB340..0x080AB36B` `44 B`）。
+     - 前置隐藏连续区：`0x0809C274 .. 0x0809CFFF`（**`3,468 B`**，未动过的原厂 `0xFF`）。
+     - 内部 `>=32 B` 空洞：`112` 处共 **`17,715 B`**（最大：`0x080A874E..0x080A8FFF` `2,226 B`；`v2.X` 擦除 `v1.8` 死代码后合并出的 **`0x080A2AF4..0x080A309F` `1,452 B`**；`0x0809D664..0x0809DBCF` `1,388 B`）。
+   - **X5C / X5C2 底座尾部空闲 Flash**：`X5C` `STUB_TTL_FEC_GUARD` 占用 `0x0800ABF0..0x0800AC07`（`24 B`），余 `0x0800AC08..0x0800AFFF`（`1,016 B`）；`X5C2` MCU1 `STUB_TTL_FEC_GUARD` 占用 `0x0800B0E0..0x0800B0F7`（`24 B`），余 `0x0800B0F8..0x0800B7FF`（`1,800 B`）。
    - **空闲静态 SRAM（开机清零红线维持 `0x0809D11C == 0x2001FF78` 不变）**：
-     - Beta Stage 2 从 `v1.9` 预设管理器干净腾挪 `44 B` 静态 SRAM，Stage 1–7 已分配：`0x2001FC30`（16 B `SRAM_UNDO_SLOT0`）、`0x2001FE7C`（4 B `SRAM_SYS_FLAGS`：bits `0..2` solo、`3..7` lock、`8..10` undo/shutter、`11` resync、`12..13` tap_cnt、`14..18` beep_off_mask、`19..27` rollcall、`28..29` shoot_mode）、`0x2001FE82`（1 B `SRAM_RX_CAM_FEC`）、`0x2001FEEC`（16 B `SRAM_UNDO_SLOT1`）、`0x2001FEFC`（4 B `SRAM_DRAWER_SCROLL`）、`0x2001FF00`（4 B `SRAM_DRAWER_SOLO_BTN`）、`0x2001FF04`（4 B `SRAM_UNDO_BTN`）、`0x2001FF0A`（2 B `SRAM_ROLL_TICK16`）。
+     - `v2.X` 将 `SOLO_BTN`/`UNDO_BTN` 改为 `lv_obj_get_child(SRAM_DRAWER_SCROLL, 5/6)` 查询，**回收 `8 B` 连续 4 字节对齐静态 SRAM（`0x2001FF00..0x2001FF07` = `64` 个标志位）**。
+     - 既有分配：`0x2001FC30`（16 B `SRAM_UNDO_SLOT0`）、`0x2001FE7C`（4 B `SRAM_SYS_FLAGS`，余 bits `30..31`）、`0x2001FE82`（1 B `SRAM_RX_CAM_FEC`）、`0x2001FEEC`（16 B `SRAM_UNDO_SLOT1`）、`0x2001FEFC`（4 B `SRAM_DRAWER_SCROLL`）、`0x2001FF0A`（2 B `SRAM_ROLL_TICK16`）。
      - 互斥浮层按钮数组 `SRAM_SHARED_OPT_BTNS` (`0x2001FF24..0x2001FF53`, `48 B`) 可继续复用。**严禁覆盖 `0x2001FFF0..0x2001FFFF`（Bootloader 软复位 magic）**。
    - **原生 80 B EEPROM 扩展池（`v1.8.2` `111-bit` 通用池）**：`v1.9` TX 造型灯占用 bits `0..24`（25b），Beta Stage 3 `grp_lock_mask` 占用 bits `25..29`（5b），Beta Stage 5 `beep_off_mask` 占用 bits `32..36`（5b），Beta Stage 7 `shoot_mode` 占用 bits `37..38`（2b，byte `+4` bits `5..6`），共占 `37 bits`，仍余 **`74 bits`** 可直接用于后续掉电开关。
    - **Sector 2 专属预设 Flash 区（`0x0800BF30..0x0800BFFF`, `208 B`）**：6 组预设占 `128 B`（`0x0800BF30..0x0800BFAF`），尾部仍余 **`80 B`**（`0x0800BFB0..0x0800BFFF`）。
@@ -84,15 +91,12 @@
 ## 3. 已知待观察现象与新对话开发纪律
 
 ### 3.1 当前已知待解 Bug 与待复测项
-- **【未解决 · Beta Stage 1–4 共有】佳能分体模式 TTL 亮度暴增 / 档位缩放异常**：
-  - `beta/v1.9.2_x5c_ttl_fix`（及继承它的 `v2.0_*`）中 `0x08025EF4` 差分残余 FEC 补丁**未修复该问题**。
-  - **精确对照实测现象（2026-12-23）**：
-    1. **合体/机顶基准完全正常**：`iT32` 机顶调 `+3.0`、`iT32` 合体发射给 `V480`（`iT32` 上调该组 `+3.0`）、同合体发射给 `V480`（佳能相机上调 `+3.0`），三者亮度完全一致（1:1 准确）。
-    2. **分体 `X5C` 单独引闪原厂 `V480`（未改固件、不显示数值）**：相机调 `+3.0` 时，`V480` 亮度异常暴增——**略大于**分体 `iT32 RX` 在相机 `+2.0` 的亮度，并**明显小于**分体 `iT32 RX` 在相机 `+3.0` 的亮度。
-    3. **分体 `X5C` 引闪离机 `iT32 RX`**：相机 `+1.0`（`iT32` 同步显示 `+1.0`）得到的亮度与相机 `0.0` 手动调离机 `iT32 +3.0` 极其相似；相机 `+3.0` 则大幅爆闪。
-  - **下一阶段排查线索（待用户指令再动手研究代码）**：
-    1. 对比合体 `iT32 TX (0x08029BEC)` 的 `[0x20000AC5] == 0` 守卫 vs 分体 `X5C (0x08006F26)` 无条件减去 `[0x2000017C+g]`（核实佳能相机是否已将 FEC 计入测光值 `0x20000188+g`，导致连原厂 `V480` 也中招）。
-    2. 检查 `iT32 RX (0x08025E74)` 的分支条件、`[0x20000B87]`/`[0x20000828]` 与 `0x2001FE82` 生命周期（解释为何分体 `iT32 RX` 在相机 `+3.0` 仍比 `V480` 明显更亮）。
+- **【已佳能实机验收并转正至 `releases/v2.X/`】佳能分体模式 TTL 亮度暴增 / 档位缩放异常**：
+  - **两处根因均已定位并修复**（`releases/v2.X/iT32_V1.18.bin`，Body MD5 `03b4ff7cb676dc97ef3adbe8fa318244`）：
+    1. **Bug #1（原厂 `X5C`/`X5C2` 导致所有副灯 incl. `V480` 2× FEC）**：分体 `0xB9` 发包函数（`X5C 0x08006EE4` / `X5C2 0x08007008`）未检查 `[0x20000110]`（现代佳能 Gr 机身已将分组 FEC 计入测光值 `0x20000188+g`），导致无条件再减一次 `[0x2000017C+g]`。已在 `X5C 0x08006F24`（`STUB_TTL_FEC_GUARD @ 0x0800ABF0`）与 `X5C2 0x08007048`（`STUB_TTL_FEC_GUARD @ 0x0800B0E0`）补齐与合体 `iT32 TX (0x08029BEC)` 一致的守卫逻辑（老机身 `[0x20000110] == 0` 仍保留扣减）。
+    2. **Bug #2（`beta/v1.9.2` 导致离机 `iT32 RX` 3× FEC）**：`STUB_RX_CMD_BB`（`0x080A6B00`）原先在收到任何 `cmd == 0xB1` 时都清零 `SRAM_RX_CAM_FEC (0x2001FE82)`，而分体 `X5C` 预闪/触发前会发送 `0xB1(0)`，导致 `STUB_RX_FEC_FIX` 又扣减了第 3 次。已在 `0x080A6B00` 原地加入 `cmp r2, #0; beq ret_orig`，仅在切离 TTL（`val != 0`）时清零。
+  - **空间优化、UI 精修与锁屏署名**：`releases/v2.X/iT32_V1.18.bin` 同步回收 `1,248 B` 死 Flash 与 `8 B` 连续静态 SRAM，完成全套 UI 精修与开机锁屏 3 行署名小字（`15px`），通过 **6/6** 自动化验证。
+- **【跨品牌兼容说明】`releases/v2.X` 非佳能品牌提醒**：索尼/尼康/富士/OM/徕卡底座均为 `0 B` 改动且主控按跨品牌逻辑编写，**其他品牌用户也可以更新 `v2.X`**，但可能存在**未验证但影响很小的 Bug**（如非佳能半按快门 Pogo `0xB0` 与 `Solo/HOLD/LOCK` 交互、`单拍/群拍` 时序）。若介意可以选择 `releases/v1.9.1`，同时欢迎反馈遇到的问题以便修复。
 - **【待实机复测 · Beta Stage 2–4】Pogo `0xB0` 半按快门防覆写守卫（`2026-12-24`）**：已修复 `Solo B` / `HOLD` / `LOCK` 半按快门被 `X5C` 回传 `0xB0` 覆写为 `OFF` 的问题（`0x080A72C4`/`0x080A72E0`/`0x080A7D14`），全套机器码仿真已通过，待实机复测验收。
 - **已知轻微现象（可选后续排查）**：`v1.2`（原 `patched_512_5grp`）实机运行中观察到 **E 组的长按 UI 反馈与其他组存在略微不同**（暂不影响基本使用，后续如需精修可重点排查长按回调 `0x0802C57A` / `0x08025CFE` 及高亮刷新 `0x08055130` / `0x080552A8`）。
 
