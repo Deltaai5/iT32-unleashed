@@ -1,0 +1,34 @@
+Godox iT32 V1.18 — Beta v2.X_sony Build Report
+================================================================
+Base main/other X5 : releases/v2.X/iT32_V1.18.bin (Body MD5: 03b4ff7cb676dc97ef3adbe8fa318244)
+Sony X5-S source   : Liz-Nozomi/better-godox-sony X5-S P6 (bsdiff: tools/X5-S_iT32_V1.18_P6.bsdiff)
+                     P6 reconstructed SHA-256: a61cd52d9f9f72bb91283e826bff2eeea321b92bc533dc7867982e425c8a0f3b
+Output firmware    : beta/v2.X_sony/iT32_V1.18.bin (921640 bytes)
+Body MD5           : 1127c6fdff33aa59012c976b8dce9113
+Full MD5           : ec0d93c9a1334a670666ae516b6396ed
+Full SHA-256       : f5b6fd4c0e16849e2eee809eced2a331d7546c69bf30c9e22f640eaaa60037b2
+Diff vs stock body : 51879 B
+Diff vs v2.X body  : 7174 B (strictly inside X5S 0x0C1000..0x0CAFFF)
+Diff X5S vs P6     : 32 B (24 B clamp stubs + two 4 B BL hooks)
+
+X5S 32-bit byte-sum checksums (auto-upgrade trigger):
+  stock    : 0x003930b5
+  v2.X     : 0x003928ee
+  P6       : 0x003637b5
+  v2.X_sony: 0x00363b72
+
+Sony 1/512..1/256 (<= 0x50) Anti-Reboot Clamp Patches (X5S Cortex-M0+):
+  STUB_CLAMP_R1 @ VA 0x08005ca2 (file 0x0c4ca2, 12 B): 615c502900d95021cd207047
+    ldrb r1, [r4, r1]; cmp r1, #0x50; bls #0x8005caa; movs r1, #0x50; movs r0, #0xcd; bx lr
+  STUB_CLAMP_R0 @ VA 0x08005cae (file 0x0c4cae, 12 B): 4079502800d95020cd217047
+    ldrb r0, [r0, #5]; cmp r0, #0x50; bls #0x8005cb6; movs r0, #0x50; movs r1, #0xcd; bx lr
+  HOOK_DOCKED_MI @ VA 0x08009a3a (file 0x0c8a3a, 4 B): fcf732f9 (bl #0x08005ca2)
+  HOOK_EXTFL_BF  @ VA 0x0800a256 (file 0x0c9256, 4 B): fbf72afd (bl #0x08005cae)
+
+Credits:
+  X5-S standalone Sony ExtFl/BF menu support merged from:
+  https://github.com/Liz-Nozomi/better-godox-sony (X5-S P6)
+
+Docking Reminder:
+  After flashing iT32, dock X5-S onto iT32 and power on (do NOT mount on camera yet).
+  Wait until the automatic X5-S base upgrade progress bar completes before use.

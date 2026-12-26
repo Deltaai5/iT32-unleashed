@@ -10,3 +10,7 @@ Thumbs.db
 *.swp
 .vscode/
 .idea/
+
+# Local handoff notes (keep local, do not push)
+handoff.md
+*handoff*.md

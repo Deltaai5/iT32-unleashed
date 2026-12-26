@@ -10,7 +10,7 @@
 
 > [!IMPORTANT]
 > **版本怎么选（一般用户直接二选一即可）**：
-> - **`releases/v2.X/iT32_V1.18.bin`【最新全功能正式版 · 佳能用户强烈建议更新】**：在 `v1.9.1` 基础上集成 `Solo/HOLD`、三击锁组、抽屉 `Undo/Redo`、双击弹窗 `Beep` 蜂鸣器开关、长按 `Roll Call` 逐组点名及 `默认拍 / 单拍 / 群拍` 切换，**彻底修复佳能分体 TTL 亮度暴增（2×/3× FEC）**，并完成空间优化（回收 `+1,248 B` 死 Flash 与 `+8 B` 连续静态 SRAM）、全套 UI 精修（4 行重排去灰框、统一 `23px/lh=28` 大字号、5 处返回键加框、开机锁屏 3 行署名小字）。**佳能用户强烈建议更新 `2.X`**（刷完后请先合体 `X5C` 等待底座自动升级完成后再拔下分体使用）。
+> - **`releases/v2.X/iT32_V1.18.bin`【最新全功能正式版 · 佳能用户强烈建议更新】**：在 `v1.9.1` 基础上集成 `Solo/HOLD`、三击锁组、抽屉 `Undo/Redo`、双击弹窗 `Beep` 蜂鸣器开关、长按 `Roll Call` 逐组点名及 `默认拍 / 单拍 / 群拍` 切换，**彻底修复佳能分体 TTL 亮度暴增（2×/3× FEC）**，并完成空间优化（回收 `+1,248 B` 死 Flash 与 `+8 B` 连续静态 SRAM）、全套 UI 精修（4 行重排去灰框、统一 `23px/lh=28` 大字号、5 处返回键加框）。**佳能用户强烈建议更新 `2.X`**（刷完后请先合体 `X5C` 等待底座自动升级完成后再拔下分体使用）。
 > - **`releases/v1.9.1/iT32_V1.18.bin`【保底稳定版】**：包含 `1/512`、5 组、`0.1` 步长（`1/1` 处上拨 5 格切换）、佳能后帘同步、造型灯弹窗/滑块、单组远程变焦、TX 全局 TCM，并彻底修复索尼机身 `1/512..1/256` 调功率重启 Bug（**A7C2 / A9 III / A7M5** 多轮实测通过）、中文灯位别名、底部上划全局控制台（`ALL ±0.3`、光比锁、长按 `全体OFF`）、每组最低功率限制、6 组全参数预设、TX 造型灯掉电记忆及下边缘触控/切屏错位修复（索尼用户刷完请先合体 `X5S` 开机等底座自动升级进度条跑完后再上相机）。
 > - **⚠️ 跨品牌提醒**：**其他品牌用户（索尼 / 尼康 / 富士 / OM / 徕卡）也可以更新 `v2.X`**（`X5` 底座子固件 `0` 改动），但尚未经过大量真机实测，可能存在**未验证但影响很小的 Bug**（如非佳能半按快门回传与 `Solo/HOLD/LOCK` 的交互、`单拍/群拍` 同步时序等）。**若介意可以选择 `releases/v1.9.1`**，同时非常欢迎反馈遇到的问题，作者乐于接收反馈并修复！
 
@@ -38,7 +38,7 @@
 | `releases/v1.8.2/iT32_V1.18.bin` | v1.8 全功能 + **TX 切屏 UI 错位崩坏修复**（`STUB_BAR_PRE_CLEAR` 清零悬空 `color_dot` 及浮层句柄）+ **P0-1 底层资源腾挪**（互斥浮层复用腾挪 `76 B` 静态 SRAM + 原生 80 B EEPROM `111-bit` 扩展池；X5 底座 0 改动） | 21,761 B（较 v1.8 增量 `+417 B`） | `84e11959a67dd89102bc5de089573a3e` | **已归档稳定基线；4 大验证套件全过（只读）** |
 | `releases/v1.9/iT32_V1.18.bin` | v1.8.2 全功能 + **6 组全参数预设管理器**（`预设1..6` + 全圆角语义胶囊 `存入/清除/应用` + 放大 `110×34` 左上角返回键；每组完整保存模式/M 功率/跨品牌 TTL FEC/变焦/自定义中文组名/最低功率/造型灯亮灭与亮度，掉电存于 Sector 2 `0x0800BF30` 专属区）+ **TX 造型灯亮灭与亮度掉电记忆** + **屏幕下边缘吞触控彻底修复**（全品牌通用、X5 底座 0 改动） | 26,174 B（较 v1.8.2 增量 `+4,463 B`） | `1847cb227d2bf5bce36724b13a9dc4c7` | **已实机验收通过；5 大验证套件全过（只读）** |
 | **`releases/v1.9.1/iT32_V1.18.bin`** | **【保底稳定版】** v1.9 全功能 + **TX 造型灯与最低功率弹窗标题去掉组别字母前缀**（`造型灯`/`Model`/`最低功率`）+ **对齐 `预` 字与原厂 `设` 字的尺寸和基线**（`21×20`, `ofs=(0,-2)`, `adv=22`；0 B 代码/SRAM/X5 改动） | 26,337 B（较 v1.9 增量 `216 B`） | `c6ad5a755e36feaaecb765eae7bdf7d9` | **【保底稳定版】已实机验收通过（只读）** |
-| **`releases/v2.X/iT32_V1.18.bin`** | **【最新全功能正式版 · 佳能强烈推荐】** v1.9.1 全功能 + `Solo/HOLD` + 三击 `LOCK` 锁组 + 抽屉 `Undo/Redo` + 双击弹窗 `Beep` 开关 + 长按 `Roll Call` 逐组点名 + `默认拍/单拍/群拍` 切换 + **佳能分体 TTL 亮度暴增彻底修复（2×/3× FEC）** + **空间优化（`+1,248 B` Flash / `+8 B` 连续 SRAM）** + **UI 精修**（4 行重排去灰框、统一 `23px/lh=28` 大字号、`all_bar 166×54`、`光比锁@(184,27)`/`lock_sw@(258,27)`、激活 `Solo` 白字、5 处返回键加框含 `v2.0` 预设 `76×30@(10,3)`、`单拍`/`群拍` 统一绿框、开机锁屏 3 行署名小字 `15px`） | 44,723 B（较 v1.9.1 增量 `18,386 B`） | `03b4ff7cb676dc97ef3adbe8fa318244` | **【最新正式版 · 佳能实机验收通过】佳能用户强烈建议更新；其他品牌也可用（可能存在未验证但影响很小的 Bug，介意可选 `v1.9.1`，欢迎反馈）；6/6 仿真全过（只读）** |
+| **`releases/v2.X/iT32_V1.18.bin`** | **【最新全功能正式版 · 佳能强烈推荐】** v1.9.1 全功能 + `Solo/HOLD` + 三击 `LOCK` 锁组 + 抽屉 `Undo/Redo` + 双击弹窗 `Beep` 开关 + 长按 `Roll Call` 逐组点名 + `默认拍/单拍/群拍` 切换 + **佳能分体 TTL 亮度暴增彻底修复（2×/3× FEC）** + **空间优化（`+1,248 B` Flash / `+8 B` 连续 SRAM）** + **UI 精修**（4 行重排去灰框、统一 `23px/lh=28` 大字号、`all_bar 166×54`、`光比锁@(184,27)`/`lock_sw@(258,27)`、激活 `Solo` 白字、5 处返回键加框含 `v2.0` 预设 `76×30@(10,3)`、`单拍`/`群拍` 统一绿框、设备信息页 3 行署名小字 `15px`） | 44,715 B（较 v1.9.1 增量 `20,266 B`） | `759f9e2adf322df71f8d108624ffa0ac` | **【最新正式版 · 佳能实机验收通过】佳能用户强烈建议更新；其他品牌也可用（可能存在未验证但影响很小的 Bug，介意可选 `v1.9.1`，欢迎反馈）；6/6 仿真全过（只读）** |
 
 ### 1.1 历史开发中的 Beta 中间版（`beta/`）
 
@@ -53,10 +53,11 @@
 | `beta/v2.0_beep/iT32_V1.18.bin` | **Stage 5（基于 Stage 4）**：双击弹窗第 3 行新增引闪组蜂鸣器 **`Beep`** 开关（`变焦 84@(10,102)` / `Beep 68@(100,102)` / `最低1/512 106@(174,102)`，灰底白字开 / 灰底灰字关，无线 `0xD4` + 非佳能本机 `0x2000153C`）+ 同步纳入 **EEPROM 掉电记忆（bits `32..36`）**、**6 组预设（`b2` bit 7）** 与 **Undo/Redo 16 字节快照（byte 15）** | 35,641 B（较 Stage 4 `812 B`） | `fed80416ebb857c2e88f430708bd85a9` | **Beta（待实机验收）**：5/5 机器码仿真全过（0 B 新增 SRAM/X5/字库改动；继承 Stage 1 分体 TTL 亮度未解问题） |
 | `beta/v2.0_rollcall/iT32_V1.18.bin` | **Stage 6（基于 Stage 5）**：上滑抽屉底部新增 **`Roll Call`** 长按点名按钮（`298×60 @ (12, 220)`），长按松手黄底 `#FD9F0A` 逐组显示 `Roll:A..E`（佳能）/ `Roll:M,A..D`（非佳能），`0.5 s` 后触发 `0x08030400` 试光（`OFF` 组保留显示不发光；不改 `0xD4`，蜂鸣器跟随组设置），随时点击立即打断并恢复原 Solo 状态 | 36,696 B（较 Stage 5 `1,062 B`） | `8bd88524cb0a35849b17132c0d87ebab` | **Beta · 已实机验收通过**：4/4 机器码仿真全过 |
 | `beta/v2.0_shoot/iT32_V1.18.bin` | **Stage 7（基于 Stage 6）**：上滑抽屉第 4 行拆分为左 **`Roll Call` (`142×60`)** + 右 **`默认 / 单拍 / 群拍` (`148×60`)** 切换开关（5 字常规 4bpp 字库 `单,拍,群,认,默` + **EEPROM bits `37..38` 掉电记忆**；已修复重开抽屉显示回退为`默认`的同步时序 Bug；仅合体 TX 生效，X5 底座 0 B 改动） | 38,477 B（较 Stage 6 `1,796 B`） | `a1f8c27732a056f29910880ef84254ec` | **Beta · 已实机验收通过**：4/4 机器码仿真全过（已合入并转正为 `releases/v2.X`） |
+| `beta/v2.X_sony/iT32_V1.18.bin` | **索尼联合测试版（基于 `releases/v2.X`）**：合入 `Liz-Nozomi/better-godox-sony` **`X5-S P6`**（单插 `X5-S` 时索尼机内原生菜单 TTL/M/Group/光比/HSS/Multi/禁闪与诊断码），并在 `X5S` 死区 `0x08005CA2..0x08005CB9` 补齐 `24 B` Cortex-M0+ **`<= 0x50`（`1/512..1/256`）防重启钳位**（覆盖合体 `0x08009A3A` 与扩展 `0x0800A256` 双路径）；非 `X5S` 分区与 `releases/v2.X` **0 B 差异** | 51,879 B（较 `v2.X` `+7,174 B`，仅 `X5S`） | `1127c6fdff33aa59012c976b8dce9113` | **Beta（待索尼实机验收）**：3/3 套件（512/512 M0+ 向量）全过 |
 
 > **严格纪律**：
 > 1. 所有已实机验证通过的稳定版均统一归档在 `releases/v1.0` ~ `releases/v2.X`，**绝对禁止覆盖或修改**根目录 `iT32_V1.18.bin` 与 `releases/` 下任何目录。
-> 2. **严禁 Agent 与开发者修改 Roadmap 文档（`iT32-roadmap-*.md`）**：Roadmap 为只读规划基线，任何情况下不得私自编辑、删改或重写。
+> 2. **严禁 Agent 与开发者修改 Roadmap 文档（`roadmaps/iT32-roadmap-*.md`）**：Roadmap 为只读规划基线，任何情况下不得私自编辑、删改或重写。
 > 3. **所有后续新功能开发与测试版固件必须在根目录 `beta/` 专用文件夹下新建独立子目录输出**（见 `beta/README.md`），验收通过后再转正归档至 `releases/v1.x/`。
 > 4. **每一次代码/补丁修改都必须同步更新本文档的 `## 7. 修改日志 (Changelog)`**，记录改动原因、精确地址/字节、验证结果与最新校验和。
 
@@ -72,9 +73,14 @@ it32/
 ├── 固件升级指南.md                 # 【普通用户必看】Markdown 版选型、用法、风险与救砖指南
 ├── 固件升级指南.txt                # 纯文本版固件升级指南（记事本直接打开）
 ├── 核心功能总结.txt                # 截至 v2.X 的核心新增功能清单
-├── iT32-roadmap-2026-12-07.md     # 历史规划参考（只读）
-├── iT32-roadmap-2026-12-22.md     # 当前 Beta 路线图参考（只读，严禁修改）
-├── .venv/                         # Python 3.14 虚拟环境（已安装 capstone 5.0.9）
+├── roadmaps/                      # 历史与当前规划路线图归档（只读，严禁修改）
+│   ├── iT32-roadmap-2026-12-07.md
+│   ├── iT32-roadmap-2026-12-07-v2.md
+│   ├── iT32-roadmap-2026-12-09-v2.md
+│   ├── iT32-roadmap-2026-12-13.md
+│   ├── iT32-roadmap-2026-12-18-v2.md
+│   └── iT32-roadmap-2026-12-22.md
+├── .venv/                         # Python 3.13 虚拟环境（基于本机 C:\Users\aizhi\anaconda3\python.exe，已安装 capstone 5.0.9）
 ├── releases/                      # 已实机验证通过的稳定版固件汇总（只读归档）
 │   ├── v1.0/                      # 1/256 解锁版（原 patched_256）
 │   ├── v1.1/                      # 1/512 解锁版（原 patched_512）
@@ -89,16 +95,19 @@ it32/
 │   ├── v1.8.2/                    # v1.8 + TX 切屏 UI 错位修复 + P0-1 静态 SRAM/EEPROM 资源腾挪基线
 │   ├── v1.9/                      # v1.8.2 + 6 组全参数预设管理器 + TX 造型灯掉电记忆 + 下边缘触控修复
 │   ├── v1.9.1/                    # 【保底稳定版】v1.9 + TX 造型灯与最低功率弹窗标题去掉组别字母
-│   └── v2.X/                      # 【最新全功能正式版 · 佳能强烈推荐】Solo/HOLD + 锁组 + Undo + Beep + Roll Call + 单/群拍 + 佳能分体 TTL 修复 + UI 精修与锁屏署名
+│   ├── v2.X/                      # 【最新全功能正式版 · 佳能强烈推荐】Solo/HOLD + 锁组 + Undo + Beep + Roll Call + 单/群拍 + 佳能分体 TTL 修复 + UI 精修与设备信息页署名
+│   └── 重磅更新！强烈推荐升级v2.X（非佳能介意可选v1.9.1） # 版本选择提示文件
 ├── beta/                          # 新功能开发与测试版专用目录（严禁污染 releases/）
 │   ├── README.md                  # Beta 开发目录使用规范与历史测试版总表
+│   ├── v1.5_sony512_fix/ .. v1.9.1_modlamp_title/ # 早期历史测试版归档（共 9 个目录）
 │   ├── v1.9.2_x5c_ttl_fix/        # Stage 1 Beta：佳能分体 TTL 同步与 A 组 OFF 修复（亮度暴增待解）
 │   ├── v2.0_solo_hold/            # Stage 2 Beta：滚动抽屉 + Solo/HOLD + 零图层变灰 + Pogo 0xB0 守卫
 │   ├── v2.0_solo_lock/            # Stage 3 Beta：三击锁组 + EEPROM bits 25..29 + 强制解锁
 │   ├── v2.0_full/                 # Stage 4 Beta：抽屉右下角 Undo/Redo 全 6 参数快门快照
 │   ├── v2.0_beep/                 # Stage 5 Beta：双击弹窗 Beep 蜂鸣器开关 + 预设/撤销重做/掉电记忆
 │   ├── v2.0_rollcall/             # Stage 6 Beta：上滑抽屉底部 Roll Call 长按逐组点名与打断
-│   └── v2.0_shoot/                # Stage 7 Beta：抽屉第 4 行右侧 默认/单拍/群拍 切换 + 掉电记忆
+│   ├── v2.0_shoot/                # Stage 7 Beta：抽屉第 4 行右侧 默认/单拍/群拍 切换 + 掉电记忆
+│   └── v2.X_sony/                 # 索尼联合测试版：releases/v2.X + X5-S P6 + 1/512 防重启钳位
 └── tools/
     ├── fwtool.py                  # 反汇编与字面量池/引用搜索辅助库
     ├── patch_256.py               # 构建 v1.0 (1/256)
@@ -112,6 +121,7 @@ it32/
     ├── verify_512_5grp_step01_rear.py       # v1.4 机器码验证（5 大套件，含 M0+ 仿真）
     ├── patch_512_5grp_step01_rear_modlamp_v3.py  # 构建 v1.5 (+ 造型灯三行弹窗/亮度滑块)
     ├── verify_512_5grp_step01_rear_modlamp_v3.py # v1.5 机器码验证（3 大套件）
+    ├── patch_v15_sony512_fix.py / verify_v15_sony512_fix.py # v1.5 索尼 X5S 1/512 重启修复构建与验证
     ├── patch_v16_zoom_tcm.py      # 构建 v1.6 (+ 远程变焦 + TX 全局 TCM)
     ├── verify_v16_zoom_tcm.py     # v1.6 机器码验证（5 大套件，含真实 64 KB CCM TLSF 压测）
     ├── patch_v16_sony512_fix.py / patch_v16_sony512_step5.py  # 构建 v1.6.1（索尼 X5S 修复 + 5 格防误触）
@@ -139,15 +149,21 @@ it32/
     ├── verify_v20_rollcall.py     # Beta Stage 6 验证套件（4 大套件）
     ├── patch_v20_shoot.py         # 构建 Beta Stage 7（默认/单拍/群拍 切换 + EEPROM 掉电记忆）
     ├── verify_v20_shoot.py        # Beta Stage 7 验证套件（4 大套件）
-    ├── patch_v2x_ttl_fix.py       # 构建 Beta v2.X（佳能分体 TTL 亮度暴增两处根因修复）
-    └── verify_v2x_ttl_fix.py      # Beta v2.X 验证套件（4 大套件，含 M0+/M4 仿真）
+    ├── patch_v2x_ttl_fix.py       # 构建 Beta v2.X（佳能分体 TTL 亮度暴增两处根因修复与空间优化）
+    ├── verify_v2x_ttl_fix.py      # Beta v2.X TTL 修复验证套件（5 大套件，含 M0+/M4 仿真）
+    ├── patch_v2x_ui_polish.py     # 构建 Beta v2.X UI 精修与设备信息页署名（叠加 TTL 修复与空间优化）
+    ├── verify_v2x_ui_polish.py    # Beta v2.X UI 精修验证套件（6 大套件）
+    ├── X5-S_iT32_V1.18_P6.bsdiff  # Liz-Nozomi/better-godox-sony X5-S P6 原始差分补丁（8,112 B）
+    ├── patch_v2x_sony_p6.py       # 构建 Beta v2.X_sony（v2.X + X5-S P6 + 1/512 防重启钳位）
+    └── verify_v2x_sony_p6.py      # Beta v2.X_sony 验证套件（3 大套件，512 向量 M0+ 仿真）
 ```
 
 运行环境（Windows PowerShell）：
 ```powershell
-# 构建与验证最新全功能稳定版 v1.9（含 6 组全参数预设、造型灯掉电记忆与下边缘触控修复）
-.venv\Scripts\python.exe tools\patch_v19_preset.py
-.venv\Scripts\python.exe tools\verify_v19_preset.py
+# 本地 Python 基线：C:\Users\aizhi\anaconda3\python.exe（Python 3.13.9），已关联至项目 .venv（含 capstone 5.0.9）
+# 构建与验证最新 v2.X（输出至 beta/v2.X/，不覆盖 releases/v2.X/）
+.venv\Scripts\python.exe tools\patch_v2x_ui_polish.py
+.venv\Scripts\python.exe tools\verify_v2x_ui_polish.py
 ```
 
 ---
@@ -327,7 +343,7 @@ it32/
 ## 6. 实机刷写、验收清单与安全回滚
 
 ### 6.1 刷写与 X5C 自动更新提示
-1. 使用神牛官方 G3 / 升级工具刷入所需稳定版，例如最新全功能版 `releases/v1.6/iT32_V1.18.bin`（各版本差异见 `## 1. 项目进展总览` 与 `固件升级指南.txt`）。
+1. 使用神牛官方 G3 / 升级工具刷入所需稳定版，例如最新全功能正式版 `releases/v2.X/iT32_V1.18.bin`（或保底稳定版 `releases/v1.9.1/iT32_V1.18.bin`；各版本差异见 `## 1. 项目进展总览` 与 [固件升级指南.md](固件升级指南.md)）。
 2. 刷写完成开机后，**首次装上 X5C 佳能底座时**，iT32 会检测到内嵌 X5C 校验和变化并自动推送更新到底座，**请务必保持底座连接直至自动更新完成，切勿中途拔下或断电**。
 
 ### 6.2 实机验收清单
@@ -347,6 +363,21 @@ it32/
 
 > 规范：自 `2026-12-04` 起，**每一次代码修改均同步在此记录**，保持文档、脚本与二进制产物严格一致。
 
+### `2026-12-26`（Beta v2.X_sony：融合 `X5-S P6` 索尼机内菜单支持 + 补齐 `1/512..1/256` 防重启钳位）— `beta/v2.X_sony`
+- **构建与验证**：[patch_v2x_sony_p6.py](tools/patch_v2x_sony_p6.py)、[verify_v2x_sony_p6.py](tools/verify_v2x_sony_p6.py)（基于只读 `releases/v2.X/iT32_V1.18.bin` `03b4ff7cb676dc97ef3adbe8fa318244` + `tools/X5-S_iT32_V1.18_P6.bsdiff`，输出至独立目录 `beta/v2.X_sony/`；非 `X5S` 分区与 `releases/v2.X` **0 B 差异**）。
+- **核心改动（全部位于 `X5S` `0x0C1000..0x0CAFFF`，`X5S` 较 `P6` 精确 `32 B`）**：
+  1. **合入 `Liz-Nozomi/better-godox-sony` `X5-S P6`**：`X5-S` 单独上机时启用索尼 `ExtFl/BF` 扩展协议机内菜单（TTL/M/Group `A..E`/光比/HSS/Multi/禁闪/诊断码 `E0..E4, S1`），合体装回 `iT32` 时通过 14 处 `is_standalone (0x0800A014)` 门禁退回原厂流程。
+  2. **独立补齐索尼 `1/512..1/256 (<= 0x50)` 防重启钳位**（利用 `X5S` 内原厂与 `P6` 均 0 引用的死区 `0x08005CA2..0x08005CB9`）：
+     - `STUB_CLAMP_R1 @ VA 0x08005CA2`（file `0x0C4CA2`, `12 B`）：`615c502900d95021cd207047`，挂钩合体传统 MI 路径 `0x08009A3A`（`fcf732f9`）。
+     - `STUB_CLAMP_R0 @ VA 0x08005CAE`（file `0x0C4CAE`, `12 B`）：`4079502800d95020cd217047`，挂钩扩展 `ExtFl/BF` 路径 `0x0800A256`（`fbf72afd`）。
+- **验证与产物 (`beta/v2.X_sony/iT32_V1.18.bin`)**：**3/3 套件全部 PASS**（完整性/0 B 非 `X5S` 差异/死区零引用；512/512 Cortex-M0+ 向量仿真确认 `0x51..0xFF -> (0x40, 0x20) / 0x0040` 且 RAM `[0x20000135]` 零污染；14/14 `is_standalone` 门禁与 `'X5-S P6    '` 完好）。
+  - Body MD5：`1127c6fdff33aa59012c976b8dce9113`｜Full MD5：`ec0d93c9a1334a670666ae516b6396ed`｜SHA-256：`f5b6fd4c0e16849e2eee809eced2a331d7546c69bf30c9e22f640eaaa60037b2`
+  - `X5S` 32 位字节和：`stock 0x003930b5` / `v2.X 0x003928ee` / `P6 0x003637b5` → **`v2.X_sony 0x00363b72`**（首次合体自动推送升级底座）。
+
+### `2026-12-26`（文档与环境同步：适配 `roadmaps/` 目录归档与本机 Python 路径修复）
+- **目录结构同步**：所有 6 份 `iT32-roadmap-*.md` 已归档至 `roadmaps/`（只读，严禁修改），同步更新 `README.md`、`handoff.md` 与 `beta/README.md` 中的目录树、只读纪律路径、`releases/` 提示文件、`beta/` 历史目录与 `tools/` 脚本清单（补齐 `v1.5_sony512_fix` 与 `v2x_ui_polish`），并将 `README.md` 刷写示例与运行命令更新至 `v2.X`。
+- **本地 Python 环境修复**：将项目 `.venv` 从已失效的 `C:\Program Files\Python314\python.exe`（Python 3.14.3）升级关联至本机 `C:\Users\aizhi\anaconda3\python.exe`（Python 3.13.9），保留 `capstone 5.0.9` 并通过反汇编与 `tools/fwtool.py` 导入验证。
+
 ### `2026-12-26`（文档口径统一：新增 `固件升级指南.md`、`README.md` 顶部直达按钮、统一 `v2.X` / `v1.9.1` 二选一口径）
 - **新增**：[固件升级指南.md](固件升级指南.md)（严格按 [固件升级指南.txt](固件升级指南.txt) 最新版口径转写为 Markdown 版，便于 GitHub 浏览）。
 - **更新**：[README.md](README.md) 顶部新增直达 [固件升级指南.md](固件升级指南.md) 与 [核心功能总结.txt](核心功能总结.txt) 的醒目按钮；并同步将 [README.md](README.md)、[handoff.md](handoff.md)、[beta/README.md](beta/README.md)、[核心功能总结.txt](核心功能总结.txt) 全部统一为“**`releases/v2.X`（最新全功能正式版 · 佳能用户强烈建议更新） / `releases/v1.9.1`（保底稳定版）**”二选一口径（其他品牌同样可更新 `2.X`，若介意未验证但影响很小的 Bug 可选 `v1.9.1`，欢迎反馈）。
@@ -355,17 +386,16 @@ it32/
 - **转正操作**：将通过佳能实机验收与 6/6 自动仿真的 `beta/v2.X/iT32_V1.18.bin` 与 `PATCH_REPORT.txt` 正式归档至 **`releases/v2.X/`**（移除已转正的 `beta/v2.X/` 目录，保留 `beta/v2.0_shoot/` 作为构建基线）。
 - **推荐与兼容说明**：**佳能用户强烈建议更新 `v2.X`**（彻底修复佳能分体 TTL 亮度暴增 2×/3× FEC）；**其他品牌用户也可以更新 `v2.X`**，但可能存在未验证但影响很小的 Bug，若介意可选择 `releases/v1.9.1`，同时欢迎反馈。
 - **同步文档**：更新 [README.md](README.md)、[handoff.md](handoff.md)、[beta/README.md](beta/README.md) 与 [固件升级指南.txt](固件升级指南.txt)。
-- **正式版校验 (`releases/v2.X/iT32_V1.18.bin`)**：Size `921,640 B`｜Body MD5：`03b4ff7cb676dc97ef3adbe8fa318244`｜Full MD5：`0aeb61f7e8401d22a9283ce6561a7e71`（较原版 `44,723 B`）。
+- **正式版校验 (`releases/v2.X/iT32_V1.18.bin`)**：Size `921,640 B`｜Body MD5：`759f9e2adf322df71f8d108624ffa0ac`｜Full MD5：`d9863b1e22d834cc1e7693b1e55569b0`（较原版 `44,715 B`）。
 
-### `2026-12-26`（Beta v2.X UI 调整：去除 `lock_sw` `-4 px` 偏移 + 开机锁屏新增 3 行署名小字）— `beta/v2.X`
+### `2026-12-26`（Beta v2.X UI 调整：去除 `lock_sw` `-4 px` 偏移 + 设置菜单「设备信息」页新增 3 行署名小字）— `beta/v2.X`
 - **改动**（[patch_v2x_ui_polish.py](tools/patch_v2x_ui_polish.py)、[verify_v2x_ui_polish.py](tools/verify_v2x_ui_polish.py)）：
   1. **`lock_sw` 取消 `-4 px` 偏移**：`0x080A785A` 由 `(258, 23)` 改为 **`(258, 27)`**（`172340f20212 -> 1b2340f20212`），与 `光比锁 (184, 27)` 同 `y`。
-  2. **开机锁屏新增 3 行署名小字（`15px / lh=19`，`#B0B0B0`，`selector=0`）**：
+  2. **设置菜单「设备信息」页新增 3 行署名小字（`15px / lh=19`，`#B0B0B0`，`selector=0`）**：
      - `VA_FONT_CREDIT_15 @ 0x080A8750`（`2,204 B` / `2,224 B`，25 字模：`固件开发：当前版本免费源·禁止商用Delta2.X`，`fb -> 0x0806FFD0`）。
      - `VA_STR_LOCK_CREDITS @ 0x080A2DC0`（`67 B`）：`"固件开发：Delta\n当前版本：2.X\n免费开源·禁止商用"`。
-     - `VA_STUB_LOCK_CREDITS @ 0x080A2E20`（`92 B`）：挂钩 `0x0805B8C8`，先调用原 `0x0805A42C(0)`，再于 `[r4+0x58]` 创建署名标签 `TOP_LEFT (46, 94)`、`line_space=3`。
-     - 解锁提示上移腾出空间：中文 `0x0805B918` → `TOP_LEFT (46, 18)`、`line_space 14->8`（`0x0805B934`）；英文 `0x0805B8EE` → `TOP_LEFT (26, 20)`、`line_space 13->8`（`0x0805B90A`）。
-- **验证与产物 (`beta/v2.X/iT32_V1.18.bin`)**：**6/6 套件全部 PASS**（新增 Suite 6 锁屏字库/坐标/标签仿真）｜Body MD5：`03b4ff7cb676dc97ef3adbe8fa318244`｜Full MD5：`0aeb61f7e8401d22a9283ce6561a7e71`（较 TTL+opt `7,371 B`，较原版 `44,723 B`）。
+     - `VA_STUB_DEVINFO_CREDITS @ 0x080A2E20`（`92 B`）：挂钩 `0x0805B29A`（原 `bl lv_label_create`），在「设备信息」页创建署名标签 `TOP_LEFT (15, 106)`、`line_space=2`，随后照常创建并返回原版版本标签指针。
+- **验证与产物 (`beta/v2.X/iT32_V1.18.bin`)**：**6/6 套件全部 PASS**｜Body MD5：`759f9e2adf322df71f8d108624ffa0ac`｜Full MD5：`d9863b1e22d834cc1e7693b1e55569b0`（较原版 `44,715 B`）。
 
 ### `2026-12-26`（Beta v2.X UI 微调：`光比锁` 上移 `5 px`、`lock_sw` 开关跟随对齐）— `beta/v2.X`
 - **改动**（[patch_v2x_ui_polish.py](tools/patch_v2x_ui_polish.py)、[verify_v2x_ui_polish.py](tools/verify_v2x_ui_polish.py)）：

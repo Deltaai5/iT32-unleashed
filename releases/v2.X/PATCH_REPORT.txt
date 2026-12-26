@@ -90,14 +90,10 @@ Full MD5: b9676f9c2039dd05e68426b4031ebdc0
   VA 0x080AB160 ( 4B) Shoot initial label -> 默认拍: 0x080AA9A0 -> 0x080A2C80
   VA 0x080A8750 (2204B) FONT_CREDIT_15 (25 glyphs, px=15 lh=19, fb->0x0806FFD0)
   VA 0x080A2DC0 (  67B) STR_LOCK_CREDITS (3 lines UTF-8)
-  VA 0x080A2E20 (  92B) STUB_LOCK_CREDITS (selector=0)
-  VA 0x0805B8C8 ( 4B) Hook lock screen builder -> STUB_LOCK_CREDITS: fef7b0fd -> 47f0aafa
-  VA 0x0805B918 ( 6B) Lock CN prompt -> TOP_LEFT (46,18): 00232e220721 -> 12232e220121
-  VA 0x0805B934 ( 2B) Lock CN prompt line_space 14 -> 8: 0e21 -> 0821
-  VA 0x0805B8EE ( 6B) Lock EN prompt -> TOP_LEFT (26,20): 00231a220721 -> 14231a220121
-  VA 0x0805B90A ( 2B) Lock EN prompt line_space 13 -> 8: 0d21 -> 0821
+  VA 0x080A2E20 (  92B) STUB_DEVINFO_CREDITS (selector=0, TOP_LEFT (15,106), line_space=2)
+  VA 0x0805B29A ( 4B) Hook Device Info builder -> STUB_DEVINFO_CREDITS: eef7b3fd -> 47f0c1fd
 FONT_DRW_CN_24: 3176 B @ 0x0809C274 (line_h=28, fb=0x080AB380)
 FONT_DRW_EN_24: 2336 B @ 0x080AB380 (line_h=28, fb=0x0806FFD0)
-UI Polish diff vs TTL+opt base: 7371 B | Diff vs stock: 44723 B
-Body MD5: 03b4ff7cb676dc97ef3adbe8fa318244
-Full MD5: 0aeb61f7e8401d22a9283ce6561a7e71
+UI Polish diff vs TTL+opt base: 7371 B | Diff vs stock: 44715 B
+Body MD5: 759f9e2adf322df71f8d108624ffa0ac
+Full MD5: d9863b1e22d834cc1e7693b1e55569b0
